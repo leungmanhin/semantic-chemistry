@@ -1,0 +1,50 @@
+{
+  "source": "data/hetionet/hetionet-v1.0.json.bz2",
+  "slice": "clinical-bridge",
+  "include_side_effects": false,
+  "bridge_gene_count": 4577,
+  "uniform_stv": [
+    0.9,
+    0.9
+  ],
+  "holdout_frac": 0.0,
+  "seed": 42,
+  "nodes_total": 9180,
+  "nodes_by_kind": {
+    "Gene": 4577,
+    "Pathway": 1780,
+    "Compound": 1529,
+    "Symptom": 415,
+    "Anatomy": 398,
+    "Pharmacologic Class": 345,
+    "Disease": 136
+  },
+  "raw_kept_edges": 112609,
+  "train_raw_edges": 112609,
+  "train_directed_edges": 119638,
+  "train_directed_by_rel": {
+    "GeneInPathway": 39733,
+    "CompoundDownregulatesGene": 17276,
+    "CompoundUpregulatesGene": 15557,
+    "CompoundResembles": 12972,
+    "CompoundBindsGene": 10281,
+    "DiseaseAssociatesGene": 6767,
+    "DiseaseUpregulatesGene": 3627,
+    "LocalizesIn": 3602,
+    "PresentsSymptom": 3357,
+    "DiseaseDownregulatesGene": 3206,
+    "DiseaseResembles": 1086,
+    "ClassIncludes": 1029,
+    "Treats": 755,
+    "Palliates": 390
+  },
+  "holdout": {
+    "count": 0,
+    "obvious": 0,
+    "non-obvious": 0
+  },
+  "outputs": {
+    "semchem_metta": "data/hetionet/processed/clinical_bridge_semchem.metta",
+    "pettachainer_metta": "data/hetionet/processed/clinical_bridge_pettachainer.metta"
+  }
+}
