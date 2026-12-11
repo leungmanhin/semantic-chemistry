@@ -8,30 +8,37 @@ All 24 metaedges are mapped deterministically below and verified at runtime agai
 Hetionet's official `metaedge_tuples` and `kind_to_abbrev` metadata, so any subset
 (up to the full graph) can be exported via `--slice`.
 
-Default pilot slice (`--slice clinical-bridge`, 14 relations, 112,609 raw edges):
-  Included:
-    - Clinical core (7 relations): Treats, Palliates, PresentsSymptom, LocalizesIn,
-      ClassIncludes, CompoundResembles, DiseaseResembles.
-    - Bridge-gene mechanisms (7 relations) restricted to the 4,577 "bridge" genes
-      connected to BOTH at least one Compound and at least one Disease:
-      CompoundBindsGene, CompoundUpregulatesGene, CompoundDownregulatesGene,
-      DiseaseAssociatesGene, DiseaseUpregulatesGene, DiseaseDownregulatesGene,
-      and GeneInPathway.
-      (In Hetionet, Pathways connect to Compounds/Diseases exclusively through Genes;
-      keeping only Compound<->Disease bridge genes preserves mechanistic repurposing
-      pathways while discarding unbridged genes.)
+Available slices:
+  1. `--slice pilot-6d` (Option 1 — compact, self-contained 6-disease pilot, 10 relations):
+     Designed so 100% of unfiltered `s_int > 0` Shape-A + Shape-C rules can be mined
+     and loaded into PeTTa without hidden rule cutoffs (`--min-strength` / `--top-k`).
+     Seeds 6 interconnected, human-readable diseases spanning 3 systems (customizable
+     via `--seed-diseases`):
+       migraine, epilepsy syndrome (neurological), hypertension (cardiovascular),
+       asthma, rheumatoid arthritis, psoriasis (respiratory / autoimmune).
+     Retains all Compounds treating/palliating those diseases, their Pharmacologic Classes,
+     direct binding bridge Genes (`CompoundBindsGene` ∩ `DiseaseAssociatesGene`),
+     shared Pathways (>= 5 bridge genes), and shared Symptoms/Anatomies (>= 2 seed
+     diseases) — ~722 nodes and ~4,067 directed edges (173 Treats).
+     Skips noisy LINCS/STARGEO Up/Down gene-expression edges and 1-disease leaf
+     symptoms/anatomies/pathways so the entire unfiltered rule soup stays tractable.
 
-  Skipped by default (and why):
-    - CausesSideEffect (138,944 edges): clinically useful, but ~55% of the non-gene
-      graph; opt in via `--include-side-effects`.
-    - Heavy background / technical relations (~85% of full Hetionet):
-      Anatomy->{expresses,upregulates,downregulates}->Gene (726k),
-      Gene->participates->{Biological Process,Molecular Function,Cellular Component} (730k),
-      and dense Gene<->{regulates,interacts,covaries}->Gene (475k).
-      These introduce high-degree generic/noisy biological hubs that slow pilot rule
-      mining and chaining while reducing human readability. Enable them anytime via
-      `--slice bridge-all` (all 24 relations on bridge genes, ~946k edges) or
-      `--slice full` (all 2.25M edges).
+  2. `--slice clinical-bridge` (default, 14 relations, 112,609 raw edges):
+     Included:
+       - Clinical core (7 relations): Treats, Palliates, PresentsSymptom, LocalizesIn,
+         ClassIncludes, CompoundResembles, DiseaseResembles.
+       - Bridge-gene mechanisms (7 relations) restricted to the 4,577 "bridge" genes
+         connected to BOTH at least one Compound and at least one Disease:
+         CompoundBindsGene, CompoundUpregulatesGene, CompoundDownregulatesGene,
+         DiseaseAssociatesGene, DiseaseUpregulatesGene, DiseaseDownregulatesGene,
+         and GeneInPathway.
+     Skipped by default (and why):
+       - CausesSideEffect (138,944 edges): opt in via `--include-side-effects`.
+       - Heavy background / technical relations (~85% of full Hetionet):
+         Anatomy->{expresses,upregulates,downregulates}->Gene (726k),
+         Gene->participates->{Biological Process,Molecular Function,Cellular Component} (730k),
+         and dense Gene<->{regulates,interacts,covaries}->Gene (475k).
+         Enable anytime via `--slice bridge-all` (~946k edges) or `--slice full` (2.25M).
 
 Atom Schema (§10.1 of Semantic Chemistry)
 -----------------------------------------
@@ -148,12 +155,91 @@ def edge_meta_key(edge: dict) -> tuple[str, str, str, str]:
     return (edge["source_id"][0], edge["target_id"][0], edge["kind"], edge["direction"])
 
 
+DEFAULT_PILOT_6D_DISEASES = (
+    "migraine",
+    "epilepsy syndrome",
+    "hypertension",
+    "asthma",
+    "rheumatoid arthritis",
+    "psoriasis",
+)
+
+PILOT_6D_RELS = CLINICAL_CORE_RELS | {
+    "CompoundBindsGene", "DiseaseAssociatesGene", "GeneInPathway",
+}
+
+
 def select_edges(
     edges: list[dict],
+    nodes: list[dict],
     slice_mode: str,
     include_side_effects: bool,
+    seed_diseases: list[str] | None = None,
 ) -> tuple[list[dict], int]:
     """Filter Hetionet edges according to slice_mode. Returns (kept_edges, bridge_gene_count)."""
+    if slice_mode == "pilot-6d":
+        target_names = [s.strip().lower() for s in (seed_diseases or DEFAULT_PILOT_6D_DISEASES)]
+        name_to_dkey = {n["name"].lower(): (n["kind"], n["identifier"]) for n in nodes if n["kind"] == "Disease"}
+        missing = [nm for nm in target_names if nm not in name_to_dkey]
+        if missing:
+            raise ValueError(f"Unknown seed diseases in Hetionet: {missing}")
+        d_set = {name_to_dkey[nm] for nm in target_names}
+
+        c_set = {
+            tuple(e["source_id"]) for e in edges
+            if METAEDGE_MAP[edge_meta_key(e)][0] in ("Treats", "Palliates") and tuple(e["target_id"]) in d_set
+        }
+        cg = {
+            tuple(e["target_id"]) for e in edges
+            if METAEDGE_MAP[edge_meta_key(e)][0] == "CompoundBindsGene" and tuple(e["source_id"]) in c_set
+        }
+        dg = {
+            tuple(e["target_id"]) for e in edges
+            if METAEDGE_MAP[edge_meta_key(e)][0] == "DiseaseAssociatesGene" and tuple(e["source_id"]) in d_set
+        }
+        g_set = cg & dg
+
+        pw_deg = Counter(
+            tuple(e["target_id"]) for e in edges
+            if METAEDGE_MAP[edge_meta_key(e)][0] == "GeneInPathway" and tuple(e["source_id"]) in g_set
+        )
+        pw_set = {pw for pw, cnt in pw_deg.items() if cnt >= 5}
+
+        sym_deg = Counter(
+            tuple(e["target_id"]) for e in edges
+            if METAEDGE_MAP[edge_meta_key(e)][0] == "PresentsSymptom" and tuple(e["source_id"]) in d_set
+        )
+        sym_set = {s for s, cnt in sym_deg.items() if cnt >= 2}
+
+        ana_deg = Counter(
+            tuple(e["target_id"]) for e in edges
+            if METAEDGE_MAP[edge_meta_key(e)][0] == "LocalizesIn" and tuple(e["source_id"]) in d_set
+        )
+        ana_set = {a for a, cnt in ana_deg.items() if cnt >= 2}
+
+        pc_set = {
+            tuple(e["source_id"]) for e in edges
+            if METAEDGE_MAP[edge_meta_key(e)][0] == "ClassIncludes" and tuple(e["target_id"]) in c_set
+        }
+
+        allowed_nodes = d_set | c_set | g_set | pw_set | sym_set | ana_set | pc_set
+        allowed_rels = set(PILOT_6D_RELS)
+        if include_side_effects:
+            allowed_rels.add("CausesSideEffect")
+            se_set = {
+                tuple(e["target_id"]) for e in edges
+                if METAEDGE_MAP[edge_meta_key(e)][0] == "CausesSideEffect" and tuple(e["source_id"]) in c_set
+            }
+            allowed_nodes |= se_set
+
+        kept = [
+            e for e in edges
+            if METAEDGE_MAP[edge_meta_key(e)][0] in allowed_rels
+            and tuple(e["source_id"]) in allowed_nodes
+            and tuple(e["target_id"]) in allowed_nodes
+        ]
+        return kept, len(g_set)
+
     comp_genes = {tuple(e["target_id"]) for e in edges if e["source_id"][0] == "Compound" and e["target_id"][0] == "Gene"}
     dis_genes = {tuple(e["target_id"]) for e in edges if e["source_id"][0] == "Disease" and e["target_id"][0] == "Gene"}
     bridge_genes = comp_genes & dis_genes
@@ -349,14 +435,19 @@ def main() -> None:
     ap.add_argument("--out-dir", type=Path, default=Path("data/hetionet/processed"))
     ap.add_argument(
         "--slice",
-        choices=("clinical", "clinical-bridge", "bridge-all", "full"),
+        choices=("pilot-6d", "clinical", "clinical-bridge", "bridge-all", "full"),
         default="clinical-bridge",
-        help="Subgraph slice to extract (default: clinical-bridge).",
+        help="Subgraph slice to extract (default: clinical-bridge; use pilot-6d for compact Option-1 pilot).",
+    )
+    ap.add_argument(
+        "--seed-diseases",
+        default=None,
+        help="Comma-separated disease names for --slice pilot-6d (overrides the default 6-disease cluster).",
     )
     ap.add_argument(
         "--include-side-effects",
         action="store_true",
-        help="Include Compound -causes-> Side Effect (138,944 edges) in clinical/clinical-bridge slices.",
+        help="Include Compound -causes-> Side Effect in pilot-6d/clinical/clinical-bridge slices.",
     )
     ap.add_argument("--strength", type=float, default=0.9, help="Uniform observation STV strength (default: 0.9).")
     ap.add_argument("--confidence", type=float, default=0.9, help="Uniform observation STV confidence (default: 0.9).")
@@ -370,13 +461,21 @@ def main() -> None:
     ap.add_argument("--kb-name", default="hetionetKb", help="KB identifier for PeTTaChainer output.")
     args = ap.parse_args()
 
+    args.out_dir.mkdir(parents=True, exist_ok=True)
+    tag = args.slice.replace("-", "_") + ("_with_se" if args.include_side_effects and args.slice in ("pilot-6d", "clinical", "clinical-bridge") else "")
+    semchem_path = args.out_dir / f"{tag}_semchem.metta"
+    pc_path = args.out_dir / f"{tag}_pettachainer.metta"
+    manifest_path = args.out_dir / f"{tag}_manifest.json"
+    manifest_path.touch()
+
     with bz2.open(args.input, "rt", encoding="utf-8") as f:
         data = json.load(f)
 
     verify_metaedge_map(data)
     node_by_key = {(n["kind"], n["identifier"]): n for n in data["nodes"]}
 
-    kept_edges, bridge_gene_count = select_edges(data["edges"], args.slice, args.include_side_effects)
+    seed_list = [s.strip() for s in args.seed_diseases.split(",") if s.strip()] if args.seed_diseases else None
+    kept_edges, bridge_gene_count = select_edges(data["edges"], data["nodes"], args.slice, args.include_side_effects, seed_list)
     train_edges, holdout_labeled = split_treats_holdout(kept_edges, args.holdout_frac, args.seed)
 
     # Collect all nodes referenced by kept edges (train + holdout so node metadata covers eval targets)
@@ -390,12 +489,6 @@ def main() -> None:
     )
 
     train_directed = expand_directed_edges(train_edges)
-
-    args.out_dir.mkdir(parents=True, exist_ok=True)
-    tag = args.slice.replace("-", "_") + ("_with_se" if args.include_side_effects and args.slice in ("clinical", "clinical-bridge") else "")
-    semchem_path = args.out_dir / f"{tag}_semchem.metta"
-    pc_path = args.out_dir / f"{tag}_pettachainer.metta"
-    manifest_path = args.out_dir / f"{tag}_manifest.json"
 
     write_semchem_metta(nodes_used, train_directed, semchem_path, args.strength, args.confidence)
     write_pettachainer_metta(train_directed, pc_path, args.kb_name, args.strength, args.confidence)

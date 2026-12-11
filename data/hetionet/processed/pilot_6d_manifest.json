@@ -1,0 +1,46 @@
+{
+  "source": "data/hetionet/hetionet-v1.0.json.bz2",
+  "slice": "pilot-6d",
+  "include_side_effects": false,
+  "bridge_gene_count": 182,
+  "uniform_stv": [
+    0.9,
+    0.9
+  ],
+  "holdout_frac": 0.0,
+  "seed": 42,
+  "nodes_total": 722,
+  "nodes_by_kind": {
+    "Compound": 192,
+    "Gene": 182,
+    "Pathway": 162,
+    "Pharmacologic Class": 69,
+    "Anatomy": 58,
+    "Symptom": 53,
+    "Disease": 6
+  },
+  "raw_kept_edges": 3740,
+  "train_raw_edges": 3740,
+  "train_directed_edges": 4067,
+  "train_directed_by_rel": {
+    "GeneInPathway": 1574,
+    "CompoundBindsGene": 923,
+    "CompoundResembles": 650,
+    "DiseaseAssociatesGene": 263,
+    "ClassIncludes": 179,
+    "Treats": 173,
+    "LocalizesIn": 131,
+    "PresentsSymptom": 121,
+    "Palliates": 49,
+    "DiseaseResembles": 4
+  },
+  "holdout": {
+    "count": 0,
+    "obvious": 0,
+    "non-obvious": 0
+  },
+  "outputs": {
+    "semchem_metta": "data/hetionet/processed/pilot_6d_semchem.metta",
+    "pettachainer_metta": "data/hetionet/processed/pilot_6d_pettachainer.metta"
+  }
+}

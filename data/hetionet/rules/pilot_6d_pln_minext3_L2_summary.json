@@ -1,0 +1,437 @@
+{
+  "kb": "data/hetionet/processed/pilot_6d_semchem.metta",
+  "elapsed_sec": 1.02,
+  "params": {
+    "rule_shapes": "both",
+    "min_ext": 3,
+    "weighting": "pln",
+    "max_lhs_edges": 2,
+    "k": 10.0,
+    "eps": 1e-06,
+    "extensional_tv": true
+  },
+  "shape_a_total_exported": 133334,
+  "shape_a_by_kind": {
+    "Anatomy": {
+      "patterns_passing_min_ext": 6,
+      "exported_rules": 14,
+      "pure_intensional_zero_ext_overlap": 0
+    },
+    "Compound": {
+      "patterns_passing_min_ext": 198,
+      "exported_rules": 26530,
+      "pure_intensional_zero_ext_overlap": 20410
+    },
+    "Disease": {
+      "patterns_passing_min_ext": 48,
+      "exported_rules": 1776,
+      "pure_intensional_zero_ext_overlap": 0
+    },
+    "Gene": {
+      "patterns_passing_min_ext": 304,
+      "exported_rules": 85096,
+      "pure_intensional_zero_ext_overlap": 58002
+    },
+    "Pathway": {
+      "patterns_passing_min_ext": 163,
+      "exported_rules": 19900,
+      "pure_intensional_zero_ext_overlap": 11550
+    },
+    "PharmClass": {
+      "patterns_passing_min_ext": 7,
+      "exported_rules": 6,
+      "pure_intensional_zero_ext_overlap": 0
+    },
+    "Symptom": {
+      "patterns_passing_min_ext": 6,
+      "exported_rules": 12,
+      "pure_intensional_zero_ext_overlap": 0
+    }
+  },
+  "shape_c_total": 31,
+  "samples": {
+    "shape_a_top_overall": [
+      {
+        "lhs": "GeneInPathway(CALM1, ?x)",
+        "rhs": "GeneInPathway(CALM2, ?x)",
+        "s_int": 1.0,
+        "c_int": 0.83871,
+        "s_ext": 1.0,
+        "lhs_ext": 52,
+        "ext_ov": 52
+      },
+      {
+        "lhs": "GeneInPathway(CALM2, ?x)",
+        "rhs": "GeneInPathway(CALM1, ?x)",
+        "s_int": 1.0,
+        "c_int": 0.83871,
+        "s_ext": 1.0,
+        "lhs_ext": 52,
+        "ext_ov": 52
+      },
+      {
+        "lhs": "GeneInPathway(?x, GPCR ligand binding)",
+        "rhs": "GeneInPathway(?x, Class A/1 (Rhodopsin-like receptors))",
+        "s_int": 0.997391,
+        "c_int": 0.772727,
+        "s_ext": 0.941176,
+        "lhs_ext": 34,
+        "ext_ov": 32
+      },
+      {
+        "lhs": "GeneInPathway(?x, GPCR ligand binding)",
+        "rhs": "GeneInPathway(?x, GPCRs, Class A Rhodopsin-like)",
+        "s_int": 0.966925,
+        "c_int": 0.772727,
+        "s_ext": 0.823529,
+        "lhs_ext": 34,
+        "ext_ov": 28
+      },
+      {
+        "lhs": "GeneInPathway(?x, Class A/1 (Rhodopsin-like receptors))",
+        "rhs": "GeneInPathway(?x, GPCRs, Class A Rhodopsin-like)",
+        "s_int": 0.964705,
+        "c_int": 0.761905,
+        "s_ext": 0.875,
+        "lhs_ext": 32,
+        "ext_ov": 28
+      },
+      {
+        "lhs": "GeneInPathway(?x, Neuronal System)",
+        "rhs": "GeneInPathway(?x, Transmission across Chemical Synapses)",
+        "s_int": 0.931241,
+        "c_int": 0.787234,
+        "s_ext": 0.783784,
+        "lhs_ext": 37,
+        "ext_ov": 29
+      },
+      {
+        "lhs": "GeneInPathway(?x, GPCR downstream signaling)",
+        "rhs": "GeneInPathway(?x, Signaling by GPCR)",
+        "s_int": 0.895391,
+        "c_int": 0.803922,
+        "s_ext": 1.0,
+        "lhs_ext": 41,
+        "ext_ov": 41
+      },
+      {
+        "lhs": "GeneInPathway(?x, Class A/1 (Rhodopsin-like receptors))",
+        "rhs": "GeneInPathway(?x, GPCR ligand binding)",
+        "s_int": 0.936476,
+        "c_int": 0.761905,
+        "s_ext": 1.0,
+        "lhs_ext": 32,
+        "ext_ov": 32
+      }
+    ],
+    "shape_a_treats_rhs": [
+      {
+        "lhs": "Treats(?x, psoriasis)",
+        "rhs": "Treats(?x, rheumatoid arthritis)",
+        "s_int": 0.766954,
+        "c_int": 0.677419,
+        "s_ext": 0.380952,
+        "lhs_ext": 21,
+        "ext_ov": 8
+      },
+      {
+        "lhs": "Treats(?x, asthma)",
+        "rhs": "Treats(?x, rheumatoid arthritis)",
+        "s_int": 0.62169,
+        "c_int": 0.787234,
+        "s_ext": 0.189189,
+        "lhs_ext": 37,
+        "ext_ov": 7
+      },
+      {
+        "lhs": "Treats(?x, asthma)",
+        "rhs": "Treats(?x, psoriasis)",
+        "s_int": 0.60911,
+        "c_int": 0.787234,
+        "s_ext": 0.189189,
+        "lhs_ext": 37,
+        "ext_ov": 7
+      },
+      {
+        "lhs": "Treats(?x, rheumatoid arthritis)",
+        "rhs": "Treats(?x, psoriasis)",
+        "s_int": 0.768639,
+        "c_int": 0.6,
+        "s_ext": 0.533333,
+        "lhs_ext": 15,
+        "ext_ov": 8
+      },
+      {
+        "lhs": "CompoundBindsGene(?x, CYP2C19)",
+        "rhs": "Treats(?x, epilepsy syndrome)",
+        "s_int": 0.547095,
+        "c_int": 0.803922,
+        "s_ext": 0.341463,
+        "lhs_ext": 41,
+        "ext_ov": 14
+      },
+      {
+        "lhs": "CompoundBindsGene(?x, SLCO1A2)",
+        "rhs": "Treats(?x, rheumatoid arthritis)",
+        "s_int": 0.69013,
+        "c_int": 0.583333,
+        "s_ext": 0.428571,
+        "lhs_ext": 14,
+        "ext_ov": 6
+      },
+      {
+        "lhs": "ClassIncludes(Decreased Central Nervous System Disorganized Electrical Activity, ?x)",
+        "rhs": "Treats(?x, epilepsy syndrome)",
+        "s_int": 0.689818,
+        "c_int": 0.583333,
+        "s_ext": 1.0,
+        "lhs_ext": 14,
+        "ext_ov": 14
+      },
+      {
+        "lhs": "Treats(?x, psoriasis)",
+        "rhs": "Treats(?x, asthma)",
+        "s_int": 0.498113,
+        "c_int": 0.677419,
+        "s_ext": 0.333333,
+        "lhs_ext": 21,
+        "ext_ov": 7
+      }
+    ],
+    "shape_a_pure_intensional_treats": [
+      {
+        "lhs": "CompoundBindsGene(?x, SCN4A)",
+        "rhs": "Treats(?x, migraine)",
+        "s_int": 0.157428,
+        "c_int": 0.473684,
+        "s_ext": 0.0,
+        "lhs_ext": 9,
+        "ext_ov": 0
+      },
+      {
+        "lhs": "Palliates(?x, migraine)",
+        "rhs": "Treats(?x, migraine)",
+        "s_int": 0.101949,
+        "c_int": 0.705882,
+        "s_ext": 0.0,
+        "lhs_ext": 24,
+        "ext_ov": 0
+      },
+      {
+        "lhs": "CompoundResembles(?x, Phenytoin)",
+        "rhs": "Treats(?x, migraine)",
+        "s_int": 0.201558,
+        "c_int": 0.333333,
+        "s_ext": 0.0,
+        "lhs_ext": 5,
+        "ext_ov": 0
+      },
+      {
+        "lhs": "CompoundBindsGene(?x, SCN2A)",
+        "rhs": "Treats(?x, migraine)",
+        "s_int": 0.158525,
+        "c_int": 0.375,
+        "s_ext": 0.0,
+        "lhs_ext": 6,
+        "ext_ov": 0
+      },
+      {
+        "lhs": "CompoundBindsGene(?x, SCN9A)",
+        "rhs": "Treats(?x, migraine)",
+        "s_int": 0.119129,
+        "c_int": 0.444444,
+        "s_ext": 0.0,
+        "lhs_ext": 8,
+        "ext_ov": 0
+      },
+      {
+        "lhs": "CompoundResembles(?x, Propranolol)",
+        "rhs": "Treats(?x, migraine)",
+        "s_int": 0.126626,
+        "c_int": 0.411765,
+        "s_ext": 0.0,
+        "lhs_ext": 7,
+        "ext_ov": 0
+      },
+      {
+        "lhs": "CompoundBindsGene(?x, SCN3A)",
+        "rhs": "Treats(?x, migraine)",
+        "s_int": 0.135172,
+        "c_int": 0.375,
+        "s_ext": 0.0,
+        "lhs_ext": 6,
+        "ext_ov": 0
+      },
+      {
+        "lhs": "CompoundResembles(?x, Carbamazepine)",
+        "rhs": "Treats(?x, migraine)",
+        "s_int": 0.115907,
+        "c_int": 0.411765,
+        "s_ext": 0.0,
+        "lhs_ext": 7,
+        "ext_ov": 0
+      }
+    ],
+    "shape_c_treats_rhs": [
+      {
+        "lhs": "CompoundResembles(?x, ?z1) ^ Treats(?z1, ?y)",
+        "rhs": "Treats(?x, ?y)",
+        "s_int": 0.844017,
+        "c_int": 0.949749,
+        "s_ext": 0.597884,
+        "lhs_ext": 189,
+        "ext_ov": 113
+      },
+      {
+        "lhs": "CompoundBindsGene(?x, ?z1) ^ DiseaseAssociatesGene(?y, ?z1)",
+        "rhs": "Treats(?x, ?y)",
+        "s_int": 0.65489,
+        "c_int": 0.983306,
+        "s_ext": 0.241087,
+        "lhs_ext": 589,
+        "ext_ov": 142
+      },
+      {
+        "lhs": "Treats(?x, ?z1) ^ DiseaseResembles(?z1, ?y)",
+        "rhs": "Treats(?x, ?y)",
+        "s_int": 0.162269,
+        "c_int": 0.871795,
+        "s_ext": 0.323529,
+        "lhs_ext": 68,
+        "ext_ov": 22
+      },
+      {
+        "lhs": "CompoundResembles(?x, ?z1) ^ Palliates(?z1, ?y)",
+        "rhs": "Treats(?x, ?y)",
+        "s_int": 0.078739,
+        "c_int": 0.888889,
+        "s_ext": 0.1,
+        "lhs_ext": 80,
+        "ext_ov": 8
+      },
+      {
+        "lhs": "Palliates(?x, ?z1) ^ DiseaseResembles(?z1, ?y)",
+        "rhs": "Treats(?x, ?y)",
+        "s_int": 0.034586,
+        "c_int": 0.814815,
+        "s_ext": 0.0,
+        "lhs_ext": 44,
+        "ext_ov": 0
+      }
+    ],
+    "shape_c_other_rhs": [
+      {
+        "lhs": "CompoundResembles(?x, ?z1) ^ CompoundResembles(?z1, ?y)",
+        "rhs": "CompoundResembles(?x, ?y)",
+        "s_int": 0.803936,
+        "c_int": 0.991319,
+        "s_ext": 0.502627,
+        "lhs_ext": 1142,
+        "ext_ov": 574
+      },
+      {
+        "lhs": "CompoundResembles(?x, ?z1) ^ CompoundBindsGene(?z1, ?y)",
+        "rhs": "CompoundBindsGene(?x, ?y)",
+        "s_int": 0.782074,
+        "c_int": 0.993961,
+        "s_ext": 0.286148,
+        "lhs_ext": 1646,
+        "ext_ov": 471
+      },
+      {
+        "lhs": "CompoundResembles(?x, ?z1) ^ Palliates(?z1, ?y)",
+        "rhs": "Palliates(?x, ?y)",
+        "s_int": 0.819357,
+        "c_int": 0.888889,
+        "s_ext": 0.375,
+        "lhs_ext": 80,
+        "ext_ov": 30
+      },
+      {
+        "lhs": "ClassIncludes(?x, ?z1) ^ CompoundResembles(?z1, ?y)",
+        "rhs": "ClassIncludes(?x, ?y)",
+        "s_int": 0.644997,
+        "c_int": 0.964158,
+        "s_ext": 0.390335,
+        "lhs_ext": 269,
+        "ext_ov": 105
+      },
+      {
+        "lhs": "Treats(?z1, ?x) ^ CompoundBindsGene(?z1, ?y)",
+        "rhs": "DiseaseAssociatesGene(?x, ?y)",
+        "s_int": 0.576461,
+        "c_int": 0.969325,
+        "s_ext": 0.417722,
+        "lhs_ext": 316,
+        "ext_ov": 132
+      },
+      {
+        "lhs": "Treats(?x, ?z1) ^ Treats(?y, ?z1)",
+        "rhs": "CompoundResembles(?x, ?y)",
+        "s_int": 0.502624,
+        "c_int": 0.998581,
+        "s_ext": 0.063939,
+        "lhs_ext": 7038,
+        "ext_ov": 450
+      },
+      {
+        "lhs": "Treats(?x, ?z1) ^ DiseaseResembles(?z1, ?y)",
+        "rhs": "Palliates(?x, ?y)",
+        "s_int": 0.47417,
+        "c_int": 0.871795,
+        "s_ext": 0.0,
+        "lhs_ext": 68,
+        "ext_ov": 0
+      },
+      {
+        "lhs": "ClassIncludes(?z1, ?x) ^ ClassIncludes(?z1, ?y)",
+        "rhs": "CompoundResembles(?x, ?y)",
+        "s_int": 0.415154,
+        "c_int": 0.986376,
+        "s_ext": 0.320442,
+        "lhs_ext": 724,
+        "ext_ov": 232
+      },
+      {
+        "lhs": "Treats(?x, ?z1) ^ DiseaseAssociatesGene(?z1, ?y)",
+        "rhs": "CompoundBindsGene(?x, ?y)",
+        "s_int": 0.408874,
+        "c_int": 0.999035,
+        "s_ext": 0.037109,
+        "lhs_ext": 10348,
+        "ext_ov": 384
+      },
+      {
+        "lhs": "CompoundBindsGene(?x, ?z1) ^ CompoundBindsGene(?y, ?z1)",
+        "rhs": "CompoundResembles(?x, ?y)",
+        "s_int": 0.371066,
+        "c_int": 0.998936,
+        "s_ext": 0.064949,
+        "lhs_ext": 9392,
+        "ext_ov": 610
+      },
+      {
+        "lhs": "DiseaseResembles(?x, ?z1) ^ PresentsSymptom(?z1, ?y)",
+        "rhs": "PresentsSymptom(?x, ?y)",
+        "s_int": 0.346101,
+        "c_int": 0.907407,
+        "s_ext": 0.632653,
+        "lhs_ext": 98,
+        "ext_ov": 62
+      },
+      {
+        "lhs": "Palliates(?x, ?z1) ^ DiseaseAssociatesGene(?z1, ?y)",
+        "rhs": "CompoundBindsGene(?x, ?y)",
+        "s_int": 0.283957,
+        "c_int": 0.991087,
+        "s_ext": 0.076439,
+        "lhs_ext": 1112,
+        "ext_ov": 85
+      }
+    ]
+  },
+  "outputs": {
+    "semchem_rules": "data/hetionet/rules/pilot_6d_pln_minext3_L2_semchem_rules.metta",
+    "pettachainer_rules": "data/hetionet/rules/pilot_6d_pln_minext3_L2_pettachainer_rules.metta"
+  }
+}
