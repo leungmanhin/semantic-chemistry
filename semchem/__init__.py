@@ -4,6 +4,17 @@ Provides a backend-neutral, strictly deterministic Pass-1 implementation of the
 Semantic Chemistry reaction chamber over §10.1 MeTTa KBs and mined PLN rules.
 """
 
+from .acs import (
+    ACSDetectionResult,
+    ACSDetector,
+    ACSDetectorConfig,
+    LoggedEvent,
+    build_time_ordered_rule_triggers,
+    compute_maxraf_fixpoint,
+    food_closure_events,
+    load_events_jsonl,
+    tarjan_nontrivial_sccs,
+)
 from .chamber import ChamberConfig, ChamberRunResult, ReactionChamber
 from .pln import (
     STV,
@@ -29,6 +40,15 @@ __all__ = [
     "ChamberConfig",
     "ChamberRunResult",
     "ReactionChamber",
+    "ACSDetectorConfig",
+    "ACSDetectionResult",
+    "ACSDetector",
+    "LoggedEvent",
+    "load_events_jsonl",
+    "tarjan_nontrivial_sccs",
+    "food_closure_events",
+    "build_time_ordered_rule_triggers",
+    "compute_maxraf_fixpoint",
     "stv_to_counts",
     "counts_to_stv",
     "conjunct_stvs",
