@@ -136,9 +136,15 @@ def main() -> None:
         help="Food edges injected into Tick 2+ frontier: 0 (none), N (draw N/tick), or -1/'all' (all seed food).",
     )
 
-    # Causal ablation hooks
+    # Causal ablation & acyclic control hooks
     ap.add_argument("--disable-rules", default=None, help="Comma-separated rule IDs to disable (ablation).")
     ap.add_argument("--disable-rules-file", type=Path, default=None, help="File with rule IDs to disable.")
+    ap.add_argument(
+        "--disable-cycles",
+        action=argparse.BooleanOptionalAction,
+        default=False,
+        help="RQ3 acyclic chamber control: prune all cycle-closing derivations so G_mol stays a strict DAG.",
+    )
 
     # Determinism & output format
     ap.add_argument("--seed", type=int, default=42)
@@ -160,9 +166,10 @@ def main() -> None:
     rules_stem = args.rules.stem.replace("_semchem_rules", "")
     seed_slug = args.seed_mode.replace(":", "_").replace(" ", "_")
     ff_slug = "all" if args.food_feed_per_tick < 0 else str(args.food_feed_per_tick)
+    cyc_slug = "_acyclic" if args.disable_cycles else ""
     default_tag = (
         f"{rules_stem}_{args.select_mode}_B{args.budget_per_tick}_T{args.ticks}"
-        f"_{seed_slug}_ff{ff_slug}_s{args.seed}"
+        f"_{seed_slug}_ff{ff_slug}{cyc_slug}_s{args.seed}"
     )
     out_dir = args.out_dir or (Path("data/hetionet/runs") / (args.tag or default_tag))
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -195,6 +202,7 @@ def main() -> None:
         seed_hops=args.seed_hops,
         food_feed_per_tick=args.food_feed_per_tick,
         max_firings_per_rule_per_tick=args.max_firings_per_rule_per_tick,
+        disable_cycles=args.disable_cycles,
         random_seed=args.seed,
         emit_metta_events=args.emit_metta_events,
         export_derived_metta=args.export_derived_metta,

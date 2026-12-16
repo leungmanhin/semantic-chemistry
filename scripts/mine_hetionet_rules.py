@@ -611,52 +611,80 @@ def write_rules(
     kb_name: str,
     pc_tv_source: str,
     emit_extensional: bool = True,
-) -> None:
-    with semchem_out.open("w", encoding="utf-8") as fs, pc_out.open("w", encoding="utf-8") as fp:
-        fs.write(";; Auto-generated Semantic Chemistry (§10.1) mined intensional implication rules\n")
-        fs.write(";; Pattern variables use symbolic ?-names (as in §4.3/§6.3) so variable identity\n")
-        fs.write(";; is preserved across separate rule-lhs / rule-rhs atoms in PeTTa/Prolog.\n")
-        fp.write(f";; Auto-generated PeTTaChainer baseline rules ({kb_name}, tv={pc_tv_source})\n")
-
-        for idx, r in enumerate(rules_a, start=1):
-            rid = f"R_A_{idx}"
-            lhs_m = shape_a_metta(graph_id, "?e1", "?x", r["lhs_pat"])
-            rhs_m = shape_a_metta(graph_id, "?e2", "?x", r["rhs_pat"])
-            fs.write(f"(sem-rule {rid})\n")
-            fs.write(f"(rule-shape {rid} shape-a)\n")
-            fs.write(f"(rule-lhs {rid} {lhs_m})\n")
-            fs.write(f"(rule-rhs {rid} {rhs_m})\n")
-            fs.write(f"(rule-tv {rid} intensional-implication {r['s_int']} {r['c_int']})\n")
-            if emit_extensional:
-                fs.write(f"(rule-tv {rid} extensional-implication {r['s_ext']} {r['c_ext']})\n")
-
-            s_pc, c_pc = (r["s_int"], r["c_int"]) if pc_tv_source == "intensional" else (r["s_ext"], r["c_ext"])
-            lhs_p = shape_a_pc("$x", r["lhs_pat"])
-            rhs_p = shape_a_pc("$x", r["rhs_pat"])
-            fp.write(f"!(compileadd {kb_name} (: {rid} (Implication {lhs_p} {rhs_p}) (STV {s_pc} {c_pc})))\n")
-
-        for idx, r in enumerate(rules_c, start=1):
-            rid = f"R_C_{idx}"
-            triples_q = shape_c_vars(r["lhs_path"], prefix="?")
-            lhs_edges = " ".join(
-                f"(sem-edge {graph_id} ?e{i} {rel} {a} {b})"
-                for i, (rel, a, b) in enumerate(triples_q, start=1)
+    pc_ext_out: Path | None = None,
+) -> dict[str, int]:
+    """Write §10.1 SemChem rules and PeTTaChainer rule files (preserving identical rule IDs)."""
+    pc_written = 0
+    pc_ext_written = 0
+    fp_ext = pc_ext_out.open("w", encoding="utf-8") if pc_ext_out is not None else None
+    try:
+        if fp_ext is not None:
+            fp_ext.write(
+                f";; Auto-generated PeTTaChainer extensional-only baseline rules ({kb_name}, s_ext > 0)\n"
             )
-            lhs_m = f"(, {lhs_edges})"
-            rhs_m = f"(sem-edge {graph_id} ?e{len(triples_q) + 1} {r['rhs_rel']} ?x ?y)"
-            fs.write(f"(sem-rule {rid})\n")
-            fs.write(f"(rule-shape {rid} shape-c)\n")
-            fs.write(f"(rule-lhs {rid} {lhs_m})\n")
-            fs.write(f"(rule-rhs {rid} {rhs_m})\n")
-            fs.write(f"(rule-tv {rid} intensional-implication {r['s_int']} {r['c_int']})\n")
-            if emit_extensional:
-                fs.write(f"(rule-tv {rid} extensional-implication {r['s_ext']} {r['c_ext']})\n")
+        with semchem_out.open("w", encoding="utf-8") as fs, pc_out.open("w", encoding="utf-8") as fp:
+            fs.write(";; Auto-generated Semantic Chemistry (§10.1) mined intensional implication rules\n")
+            fs.write(";; Pattern variables use symbolic ?-names (as in §4.3/§6.3) so variable identity\n")
+            fs.write(";; is preserved across separate rule-lhs / rule-rhs atoms in PeTTa/Prolog.\n")
+            fp.write(f";; Auto-generated PeTTaChainer baseline rules ({kb_name}, tv={pc_tv_source})\n")
 
-            s_pc, c_pc = (r["s_int"], r["c_int"]) if pc_tv_source == "intensional" else (r["s_ext"], r["c_ext"])
-            triples_d = shape_c_vars(r["lhs_path"], prefix="$")
-            lhs_p = "(And " + " ".join(f"({rel} {a} {b})" for rel, a, b in triples_d) + ")"
-            rhs_p = f"({r['rhs_rel']} $x $y)"
-            fp.write(f"!(compileadd {kb_name} (: {rid} (Implication {lhs_p} {rhs_p}) (STV {s_pc} {c_pc})))\n")
+            for idx, r in enumerate(rules_a, start=1):
+                rid = f"R_A_{idx}"
+                lhs_m = shape_a_metta(graph_id, "?e1", "?x", r["lhs_pat"])
+                rhs_m = shape_a_metta(graph_id, "?e2", "?x", r["rhs_pat"])
+                fs.write(f"(sem-rule {rid})\n")
+                fs.write(f"(rule-shape {rid} shape-a)\n")
+                fs.write(f"(rule-lhs {rid} {lhs_m})\n")
+                fs.write(f"(rule-rhs {rid} {rhs_m})\n")
+                fs.write(f"(rule-tv {rid} intensional-implication {r['s_int']} {r['c_int']})\n")
+                if emit_extensional:
+                    fs.write(f"(rule-tv {rid} extensional-implication {r['s_ext']} {r['c_ext']})\n")
+
+                lhs_p = shape_a_pc("$x", r["lhs_pat"])
+                rhs_p = shape_a_pc("$x", r["rhs_pat"])
+                s_pc, c_pc = (r["s_int"], r["c_int"]) if pc_tv_source == "intensional" else (r["s_ext"], r["c_ext"])
+                if s_pc > 0.0:
+                    fp.write(f"!(compileadd {kb_name} (: {rid} (Implication {lhs_p} {rhs_p}) (STV {s_pc} {c_pc})))\n")
+                    pc_written += 1
+                if fp_ext is not None and r["s_ext"] > 0.0:
+                    fp_ext.write(
+                        f"!(compileadd {kb_name} (: {rid} (Implication {lhs_p} {rhs_p}) (STV {r['s_ext']} {r['c_ext']})))\n"
+                    )
+                    pc_ext_written += 1
+
+            for idx, r in enumerate(rules_c, start=1):
+                rid = f"R_C_{idx}"
+                triples_q = shape_c_vars(r["lhs_path"], prefix="?")
+                lhs_edges = " ".join(
+                    f"(sem-edge {graph_id} ?e{i} {rel} {a} {b})"
+                    for i, (rel, a, b) in enumerate(triples_q, start=1)
+                )
+                lhs_m = f"(, {lhs_edges})"
+                rhs_m = f"(sem-edge {graph_id} ?e{len(triples_q) + 1} {r['rhs_rel']} ?x ?y)"
+                fs.write(f"(sem-rule {rid})\n")
+                fs.write(f"(rule-shape {rid} shape-c)\n")
+                fs.write(f"(rule-lhs {rid} {lhs_m})\n")
+                fs.write(f"(rule-rhs {rid} {rhs_m})\n")
+                fs.write(f"(rule-tv {rid} intensional-implication {r['s_int']} {r['c_int']})\n")
+                if emit_extensional:
+                    fs.write(f"(rule-tv {rid} extensional-implication {r['s_ext']} {r['c_ext']})\n")
+
+                triples_d = shape_c_vars(r["lhs_path"], prefix="$")
+                lhs_p = "(And " + " ".join(f"({rel} {a} {b})" for rel, a, b in triples_d) + ")"
+                rhs_p = f"({r['rhs_rel']} $x $y)"
+                s_pc, c_pc = (r["s_int"], r["c_int"]) if pc_tv_source == "intensional" else (r["s_ext"], r["c_ext"])
+                if s_pc > 0.0:
+                    fp.write(f"!(compileadd {kb_name} (: {rid} (Implication {lhs_p} {rhs_p}) (STV {s_pc} {c_pc})))\n")
+                    pc_written += 1
+                if fp_ext is not None and r["s_ext"] > 0.0:
+                    fp_ext.write(
+                        f"!(compileadd {kb_name} (: {rid} (Implication {lhs_p} {rhs_p}) (STV {r['s_ext']} {r['c_ext']})))\n"
+                    )
+                    pc_ext_written += 1
+    finally:
+        if fp_ext is not None:
+            fp_ext.close()
+    return {"pettachainer_rules_exported": pc_written, "pettachainer_ext_rules_exported": pc_ext_written}
 
 
 def main() -> None:
@@ -686,6 +714,7 @@ def main() -> None:
     tag = args.tag or f"{kb_prefix}_{args.weighting}_minext{args.min_ext}_L{args.max_lhs_edges}"
     semchem_out = args.out_dir / f"{tag}_semchem_rules.metta"
     pc_out = args.out_dir / f"{tag}_pettachainer_rules.metta"
+    pc_ext_out = (args.out_dir / f"{tag}_pettachainer_ext_rules.metta") if args.extensional_tv else None
     summary_out = args.out_dir / f"{tag}_summary.json"
     # Fail fast before mining if output directory is read-only
     summary_out.touch()
@@ -712,7 +741,17 @@ def main() -> None:
             args.min_ext, args.weighting, args.k, args.eps,
         )
 
-    write_rules(graph_id, rules_a, rules_c, semchem_out, pc_out, args.kb_name, args.pc_tv_source, args.extensional_tv)
+    pc_counts = write_rules(
+        graph_id,
+        rules_a,
+        rules_c,
+        semchem_out,
+        pc_out,
+        args.kb_name,
+        args.pc_tv_source,
+        args.extensional_tv,
+        pc_ext_out=pc_ext_out,
+    )
 
     # Highlight informative samples for quick human review
     def top_samples(rlist: list[dict], pred, n: int = 8):
@@ -746,6 +785,7 @@ def main() -> None:
         "shape_a_total_exported": len(rules_a),
         "shape_a_by_kind": kind_stats,
         "shape_c_total": len(rules_c),
+        "pettachainer_exports": pc_counts,
         "samples": {
             "shape_a_top_overall": top_samples(rules_a, lambda r: True, 8),
             "shape_a_treats_rhs": top_samples(rules_a, lambda r: r["rhs_pat"][0] == "Treats", 8),
@@ -758,6 +798,7 @@ def main() -> None:
         "outputs": {
             "semchem_rules": str(semchem_out),
             "pettachainer_rules": str(pc_out),
+            "pettachainer_ext_rules": str(pc_ext_out) if pc_ext_out else None,
         },
     }
     summary_out.write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")

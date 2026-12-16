@@ -16,6 +16,21 @@ from .acs import (
     tarjan_nontrivial_sccs,
 )
 from .chamber import ChamberConfig, ChamberRunResult, ReactionChamber
+from .eval import (
+    TIER_ORDER,
+    HoldoutTarget,
+    build_pettachainer_bench_metta,
+    evaluate_treats_predictions,
+    extract_chamber_novel_treats,
+    extract_train_treats_pairs,
+    load_holdout_targets,
+    merge_novel_treats_predictions,
+    parse_pettachainer_bench_stdout,
+    run_pettachainer_benchmark,
+    select_rq3_upstream_ablation_sets,
+    summarize_target_traces,
+    trace_holdout_derivations,
+)
 from .pln import (
     STV,
     candidate_logit_score,
@@ -56,4 +71,17 @@ __all__ = [
     "safe_logit",
     "candidate_logit_score",
     "softmax_select_without_replacement",
+    "TIER_ORDER",
+    "HoldoutTarget",
+    "load_holdout_targets",
+    "extract_train_treats_pairs",
+    "extract_chamber_novel_treats",
+    "merge_novel_treats_predictions",
+    "evaluate_treats_predictions",
+    "trace_holdout_derivations",
+    "summarize_target_traces",
+    "select_rq3_upstream_ablation_sets",
+    "build_pettachainer_bench_metta",
+    "parse_pettachainer_bench_stdout",
+    "run_pettachainer_benchmark",
 ]

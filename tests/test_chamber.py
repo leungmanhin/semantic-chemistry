@@ -11,6 +11,8 @@ from collections import Counter
 from pathlib import Path
 
 from semchem import (
+    ACSDetector,
+    ACSDetectorConfig,
     ChamberConfig,
     ReactionChamber,
     SpaceIndex,
@@ -296,6 +298,37 @@ class TestChamberMechanics(unittest.TestCase):
             self.assertNotIn("R_C_2HOP", fired_ids)
             self.assertNotIn("R_C_3HOP", fired_ids)
             self.assertIn("N_D1", res.summary["resolved_seed_entity"])
+
+    def test_disable_cycles_enforces_strict_dag(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            tmp = Path(td)
+            (tmp / "cyc").mkdir()
+            (tmp / "dag").mkdir()
+            s_cyc, kb_p, rules_p = self._build_space(tmp / "cyc")
+            s_dag, _, _ = self._build_space(tmp / "dag")
+
+            res_cyc = ReactionChamber(
+                s_cyc,
+                ChamberConfig(ticks=8, select_mode="all", food_feed_per_tick=0, disable_cycles=False),
+            ).run(tmp / "out_cyc", kb_p, rules_p)
+            self.assertGreater(res_cyc.summary["totals"]["cyclic_feedback_firings"], 0)
+
+            res_dag = ReactionChamber(
+                s_dag,
+                ChamberConfig(ticks=8, select_mode="all", food_feed_per_tick=0, disable_cycles=True),
+            ).run(tmp / "out_dag", kb_p, rules_p)
+            self.assertEqual(res_dag.summary["totals"]["cyclic_feedback_firings"], 0)
+            self.assertGreater(res_dag.summary["totals"]["cyclic_candidates_pruned"], 0)
+
+            # Acyclic multi-hop derivations must still succeed
+            self.assertIn(("Treats", "N_C1", "N_D1"), s_dag.molecules)
+            self.assertIn(("Treats", "N_C1", "N_D2"), s_dag.molecules)
+
+            acs_dag = ACSDetector(ACSDetectorConfig(export_metta=False), space=s_dag).run(
+                res_dag.events_path, tmp / "out_dag"
+            )
+            self.assertEqual(acs_dag.report["raf_summary"]["ground_molecule_scc_count"], 0)
+            self.assertEqual(acs_dag.report["raf_summary"]["active_acs_count"], 0)
 
 
 if __name__ == "__main__":

@@ -175,6 +175,7 @@ def select_edges(
     slice_mode: str,
     include_side_effects: bool,
     seed_diseases: list[str] | None = None,
+    min_pathway_genes: int = 5,
 ) -> tuple[list[dict], int]:
     """Filter Hetionet edges according to slice_mode. Returns (kept_edges, bridge_gene_count)."""
     if slice_mode == "pilot-6d":
@@ -203,7 +204,7 @@ def select_edges(
             tuple(e["target_id"]) for e in edges
             if METAEDGE_MAP[edge_meta_key(e)][0] == "GeneInPathway" and tuple(e["source_id"]) in g_set
         )
-        pw_set = {pw for pw, cnt in pw_deg.items() if cnt >= 5}
+        pw_set = {pw for pw, cnt in pw_deg.items() if cnt >= min_pathway_genes}
 
         sym_deg = Counter(
             tuple(e["target_id"]) for e in edges
@@ -464,6 +465,12 @@ def main() -> None:
         help="Comma-separated disease names for --slice pilot-6d (overrides the default 6-disease cluster).",
     )
     ap.add_argument(
+        "--min-pathway-genes",
+        type=int,
+        default=5,
+        help="Minimum bridge genes required to retain a shared Pathway node in --slice pilot-6d (default: 5).",
+    )
+    ap.add_argument(
         "--include-side-effects",
         action="store_true",
         help="Include Compound -causes-> Side Effect in pilot-6d/clinical/clinical-bridge slices.",
@@ -482,7 +489,8 @@ def main() -> None:
     args = ap.parse_args()
 
     args.out_dir.mkdir(parents=True, exist_ok=True)
-    base_tag = args.slice.replace("-", "_") + (
+    pw_suffix = f"_pw{args.min_pathway_genes}" if (args.slice == "pilot-6d" and args.min_pathway_genes != 5) else ""
+    base_tag = args.slice.replace("-", "_") + pw_suffix + (
         "_with_se" if args.include_side_effects and args.slice in ("pilot-6d", "clinical", "clinical-bridge") else ""
     )
     if args.tag:
@@ -504,7 +512,14 @@ def main() -> None:
     node_by_key = {(n["kind"], n["identifier"]): n for n in data["nodes"]}
 
     seed_list = [s.strip() for s in args.seed_diseases.split(",") if s.strip()] if args.seed_diseases else None
-    kept_edges, bridge_gene_count = select_edges(data["edges"], data["nodes"], args.slice, args.include_side_effects, seed_list)
+    kept_edges, bridge_gene_count = select_edges(
+        data["edges"],
+        data["nodes"],
+        args.slice,
+        args.include_side_effects,
+        seed_list,
+        min_pathway_genes=args.min_pathway_genes,
+    )
     train_edges, holdout_labeled = split_treats_holdout(kept_edges, args.holdout_frac, args.seed)
 
     # Collect all nodes referenced by kept edges (train + holdout so node metadata covers eval targets)
@@ -573,6 +588,8 @@ def main() -> None:
     manifest = {
         "source": str(args.input),
         "slice": args.slice,
+        "seed_diseases": seed_list if seed_list is not None else (list(DEFAULT_PILOT_6D_DISEASES) if args.slice == "pilot-6d" else None),
+        "min_pathway_genes": args.min_pathway_genes if args.slice == "pilot-6d" else None,
         "include_side_effects": args.include_side_effects,
         "bridge_gene_count": bridge_gene_count,
         "uniform_stv": [args.strength, args.confidence],

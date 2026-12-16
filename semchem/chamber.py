@@ -68,8 +68,9 @@ class ChamberConfig:
     seed_hops: int = 1
     food_feed_per_tick: int = 50  # 0 = none after tick 1; N > 0 = draw N/tick; -1 = all seed food every tick
 
-    # Optional diversity cap (0 = uncapped, no hidden limit by default)
+    # Optional diversity cap & RQ3 acyclic control
     max_firings_per_rule_per_tick: int = 0
+    disable_cycles: bool = False
 
     # Determinism & output options
     random_seed: int = 42
@@ -113,7 +114,35 @@ class ReactionChamber:
         # so unchanged derivations do not stutter, while boosted premises re-enable cleanly.
         self._last_fired_sig: dict[tuple[str, tuple[EdgeKey, ...]], tuple[tuple[float, float], ...]] = {}
         self._deriv_first_cyclic: dict[tuple[str, tuple[EdgeKey, ...]], bool] = {}
+        self._direct_parents: dict[EdgeKey, set[EdgeKey]] = defaultdict(set)
+        self._cyclic_pruned_in_match: int = 0
         self._seq: int = 0
+
+    def _would_create_cycle(self, prod_key: EdgeKey, premise_keys: tuple[EdgeKey, ...]) -> bool:
+        """Return True iff deriving `prod_key` from `premise_keys` closes a directed cycle in G_mol."""
+        for pk in premise_keys:
+            if pk == prod_key:
+                return True
+        if self.space.get_molecule(prod_key) is None:
+            return False
+        stack: list[EdgeKey] = []
+        for pk in premise_keys:
+            if prod_key in self.space.molecules[pk].ancestors:
+                return True
+            if pk in self._direct_parents:
+                stack.append(pk)
+        if not stack:
+            return False
+        visited: set[EdgeKey] = set(stack)
+        while stack:
+            cur = stack.pop()
+            for par in self._direct_parents.get(cur, ()):
+                if par == prod_key:
+                    return True
+                if par not in visited and par in self._direct_parents:
+                    visited.add(par)
+                    stack.append(par)
+        return False
 
     def _init_seed_pool(self) -> tuple[list[EdgeKey], list[EdgeKey], str | None]:
         """Return (tick1_frontier, recurring_food_pool, resolved_seed_entity)."""
@@ -189,6 +218,8 @@ class ReactionChamber:
     def _match_candidates(self, frontier: list[EdgeKey]) -> list[_Candidate]:
         """Generate canonically ordered, stutter-filtered Shape-A and Shape-C candidates."""
         tv_src = self.config.rule_tv_source
+        no_cycles = self.config.disable_cycles
+        self._cyclic_pruned_in_match = 0
         candidates: list[_Candidate] = []
 
         # 1. Shape A lookup per active frontier edge
@@ -199,6 +230,9 @@ class ReactionChamber:
             for rule, prod in self.space.lookup_shape_a(ek):
                 deriv_key = (rule.rule_id, (ek,))
                 if self._last_fired_sig.get(deriv_key) == sig:
+                    continue
+                if no_cycles and self._would_create_cycle(prod, (ek,)):
+                    self._cyclic_pruned_in_match += 1
                     continue
                 candidates.append(
                     _Candidate(
@@ -218,6 +252,9 @@ class ReactionChamber:
             sig = tuple(_round_stv(st) for st in prem_stvs)
             deriv_key = (rule_c.rule_id, prem_keys)
             if self._last_fired_sig.get(deriv_key) == sig:
+                continue
+            if no_cycles and self._would_create_cycle(prod, prem_keys):
+                self._cyclic_pruned_in_match += 1
                 continue
             candidates.append(
                 _Candidate(
@@ -369,6 +406,7 @@ class ReactionChamber:
                             "tick": tick,
                             "frontier_size": 0,
                             "candidates_matched": 0,
+                            "cyclic_pruned": 0,
                             "firings": 0,
                             "shape_a_firings": 0,
                             "shape_c_firings": 0,
@@ -406,15 +444,21 @@ class ReactionChamber:
                         premise_snaps.append((reactant_records, combined_anc))
 
                     changed_this_tick: set[EdgeKey] = set()
+                    t_firings = 0
                     t_shape_a = 0
                     t_shape_c = 0
                     t_new = 0
                     t_revised = 0
                     t_food_rev = 0
                     t_cyclic = 0
+                    t_cyclic_pruned = self._cyclic_pruned_in_match
                     t_refire = 0
 
                     for cand, (reactant_records, combined_anc) in zip(selected, premise_snaps):
+                        if cfg.disable_cycles and self._would_create_cycle(cand.product_key, cand.premise_keys):
+                            t_cyclic_pruned += 1
+                            continue
+                        t_firings += 1
                         self._seq += 1
                         if cand.rule_shape == "shape-a":
                             t_shape_a += 1
@@ -456,6 +500,7 @@ class ReactionChamber:
                             mol = self.space.create_derived_molecule(prod_key, cand_stv, tick)
                             mol.derivations[deriv_key] = (cand_wp, cand_wm)
                             mol.ancestors.update(combined_anc)
+                            self._direct_parents[prod_key].update(cand.premise_keys)
                             mol.recompute_stv(k=cfg.k_lookahead, c_max=cfg.c_max)
                             stv_after = mol.stv
                             delta_s = stv_after[0]
@@ -473,6 +518,7 @@ class ReactionChamber:
                                 # Replace (not add to) this derivation's entry -> zero double-counting
                                 mol.derivations[deriv_key] = (cand_wp, cand_wm)
                                 mol.ancestors.update(combined_anc)
+                                self._direct_parents[prod_key].update(cand.premise_keys)
                                 stv_after = mol.recompute_stv(k=cfg.k_lookahead, c_max=cfg.c_max)
                                 delta_s = stv_after[0] - stv_before[0]
                                 delta_c = stv_after[1] - stv_before[1]
@@ -523,7 +569,8 @@ class ReactionChamber:
 
                     prev_changed = sorted(changed_this_tick)
                     totals["candidates_matched"] += len(candidates)
-                    totals["firings"] += len(selected)
+                    totals["cyclic_pruned"] += t_cyclic_pruned
+                    totals["firings"] += t_firings
                     totals["shape_a_firings"] += t_shape_a
                     totals["shape_c_firings"] += t_shape_c
                     totals["new_molecules"] += t_new
@@ -536,7 +583,8 @@ class ReactionChamber:
                         "tick": tick,
                         "frontier_size": len(frontier),
                         "candidates_matched": len(candidates),
-                        "firings": len(selected),
+                        "cyclic_pruned": t_cyclic_pruned,
+                        "firings": t_firings,
                         "shape_a_firings": t_shape_a,
                         "shape_c_firings": t_shape_c,
                         "new_molecules": t_new,
@@ -602,6 +650,7 @@ class ReactionChamber:
             "load_stats": dict(self.space.load_stats),
             "totals": {
                 "candidates_matched": totals["candidates_matched"],
+                "cyclic_candidates_pruned": totals["cyclic_pruned"],
                 "firings": totals["firings"],
                 "shape_a_firings": totals["shape_a_firings"],
                 "shape_c_firings": totals["shape_c_firings"],
