@@ -1,0 +1,51 @@
+{
+  "source": "/home/manhin/Dev/semantic-chemistry/data/hetionet/hetionet-v1.0.json.bz2",
+  "slice": "pilot-6d",
+  "include_side_effects": false,
+  "bridge_gene_count": 182,
+  "uniform_stv": [
+    0.9,
+    0.9
+  ],
+  "holdout_frac": 0.2,
+  "seed": 42,
+  "nodes_total": 722,
+  "nodes_by_kind": {
+    "Compound": 192,
+    "Gene": 182,
+    "Pathway": 162,
+    "Pharmacologic Class": 69,
+    "Anatomy": 58,
+    "Symptom": 53,
+    "Disease": 6
+  },
+  "raw_kept_edges": 3740,
+  "train_raw_edges": 3705,
+  "train_directed_edges": 4032,
+  "train_directed_by_rel": {
+    "GeneInPathway": 1574,
+    "CompoundBindsGene": 923,
+    "CompoundResembles": 650,
+    "DiseaseAssociatesGene": 263,
+    "ClassIncludes": 179,
+    "Treats": 138,
+    "LocalizesIn": 131,
+    "PresentsSymptom": 121,
+    "Palliates": 49,
+    "DiseaseResembles": 4
+  },
+  "holdout": {
+    "count": 35,
+    "obvious": 24,
+    "non-obvious": 11,
+    "tier1_obvious": 24,
+    "tier2_direct_2hop": 7,
+    "tier3_distant_creative": 4,
+    "metta_path": "/home/manhin/Dev/semantic-chemistry/data/hetionet/processed/pilot_6d_train80_s42_holdout_semchem.metta",
+    "json_path": "/home/manhin/Dev/semantic-chemistry/data/hetionet/processed/pilot_6d_train80_s42_holdout.json"
+  },
+  "outputs": {
+    "semchem_metta": "/home/manhin/Dev/semantic-chemistry/data/hetionet/processed/pilot_6d_train80_s42_semchem.metta",
+    "pettachainer_metta": "/home/manhin/Dev/semantic-chemistry/data/hetionet/processed/pilot_6d_train80_s42_pettachainer.metta"
+  }
+}

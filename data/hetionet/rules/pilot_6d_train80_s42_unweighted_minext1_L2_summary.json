@@ -1,0 +1,437 @@
+{
+  "kb": "/home/manhin/Dev/semantic-chemistry/data/hetionet/processed/pilot_6d_train80_s42_semchem.metta",
+  "elapsed_sec": 2.12,
+  "params": {
+    "rule_shapes": "both",
+    "min_ext": 1,
+    "weighting": "unweighted",
+    "max_lhs_edges": 2,
+    "k": 10.0,
+    "eps": 1e-06,
+    "extensional_tv": true
+  },
+  "shape_a_total_exported": 496284,
+  "shape_a_by_kind": {
+    "Anatomy": {
+      "patterns_passing_min_ext": 6,
+      "exported_rules": 30,
+      "pure_intensional_zero_ext_overlap": 2
+    },
+    "Compound": {
+      "patterns_passing_min_ext": 402,
+      "exported_rules": 124102,
+      "pure_intensional_zero_ext_overlap": 112550
+    },
+    "Disease": {
+      "patterns_passing_min_ext": 464,
+      "exported_rules": 214832,
+      "pure_intensional_zero_ext_overlap": 131560
+    },
+    "Gene": {
+      "patterns_passing_min_ext": 355,
+      "exported_rules": 125264,
+      "pure_intensional_zero_ext_overlap": 93998
+    },
+    "Pathway": {
+      "patterns_passing_min_ext": 180,
+      "exported_rules": 31220,
+      "pure_intensional_zero_ext_overlap": 21348
+    },
+    "PharmClass": {
+      "patterns_passing_min_ext": 127,
+      "exported_rules": 806,
+      "pure_intensional_zero_ext_overlap": 82
+    },
+    "Symptom": {
+      "patterns_passing_min_ext": 6,
+      "exported_rules": 30,
+      "pure_intensional_zero_ext_overlap": 0
+    }
+  },
+  "shape_c_total": 31,
+  "samples": {
+    "shape_a_top_overall": [
+      {
+        "lhs": "GeneInPathway(?x, Signaling Pathways)",
+        "rhs": "DiseaseAssociatesGene(hypertension, ?x)",
+        "s_int": 0.991342,
+        "c_int": 0.852941,
+        "s_ext": 0.586207,
+        "lhs_ext": 58,
+        "ext_ov": 34
+      },
+      {
+        "lhs": "GeneInPathway(CALM1, ?x)",
+        "rhs": "GeneInPathway(CALM2, ?x)",
+        "s_int": 1.0,
+        "c_int": 0.83871,
+        "s_ext": 1.0,
+        "lhs_ext": 52,
+        "ext_ov": 52
+      },
+      {
+        "lhs": "GeneInPathway(CALM2, ?x)",
+        "rhs": "GeneInPathway(CALM1, ?x)",
+        "s_int": 1.0,
+        "c_int": 0.83871,
+        "s_ext": 1.0,
+        "lhs_ext": 52,
+        "ext_ov": 52
+      },
+      {
+        "lhs": "DiseaseAssociatesGene(epilepsy syndrome, ?x)",
+        "rhs": "DiseaseAssociatesGene(hypertension, ?x)",
+        "s_int": 0.9375,
+        "c_int": 0.891304,
+        "s_ext": 0.231707,
+        "lhs_ext": 82,
+        "ext_ov": 19
+      },
+      {
+        "lhs": "GeneInPathway(PIK3R1, ?x)",
+        "rhs": "GeneInPathway(CALM1, ?x)",
+        "s_int": 0.975207,
+        "c_int": 0.84375,
+        "s_ext": 0.574074,
+        "lhs_ext": 54,
+        "ext_ov": 31
+      },
+      {
+        "lhs": "GeneInPathway(PIK3R1, ?x)",
+        "rhs": "GeneInPathway(CALM2, ?x)",
+        "s_int": 0.975207,
+        "c_int": 0.84375,
+        "s_ext": 0.574074,
+        "lhs_ext": 54,
+        "ext_ov": 31
+      },
+      {
+        "lhs": "GeneInPathway(?x, Signaling by GPCR)",
+        "rhs": "GeneInPathway(?x, Signaling Pathways)",
+        "s_int": 1.0,
+        "c_int": 0.818182,
+        "s_ext": 1.0,
+        "lhs_ext": 45,
+        "ext_ov": 45
+      },
+      {
+        "lhs": "GeneInPathway(?x, Signaling by GPCR)",
+        "rhs": "DiseaseAssociatesGene(hypertension, ?x)",
+        "s_int": 0.990741,
+        "c_int": 0.818182,
+        "s_ext": 0.622222,
+        "lhs_ext": 45,
+        "ext_ov": 28
+      }
+    ],
+    "shape_a_treats_rhs": [
+      {
+        "lhs": "CompoundBindsGene(?x, NR3C1)",
+        "rhs": "Treats(?x, asthma)",
+        "s_int": 0.941176,
+        "c_int": 0.642857,
+        "s_ext": 0.722222,
+        "lhs_ext": 18,
+        "ext_ov": 13
+      },
+      {
+        "lhs": "CompoundResembles(?x, Betamethasone)",
+        "rhs": "Treats(?x, asthma)",
+        "s_int": 1.0,
+        "c_int": 0.6,
+        "s_ext": 0.733333,
+        "lhs_ext": 15,
+        "ext_ov": 11
+      },
+      {
+        "lhs": "CompoundResembles(?x, Mometasone)",
+        "rhs": "Treats(?x, asthma)",
+        "s_int": 1.0,
+        "c_int": 0.6,
+        "s_ext": 0.733333,
+        "lhs_ext": 15,
+        "ext_ov": 11
+      },
+      {
+        "lhs": "CompoundResembles(?x, Triamcinolone)",
+        "rhs": "Treats(?x, asthma)",
+        "s_int": 1.0,
+        "c_int": 0.6,
+        "s_ext": 0.733333,
+        "lhs_ext": 15,
+        "ext_ov": 11
+      },
+      {
+        "lhs": "CompoundResembles(?x, Dexamethasone)",
+        "rhs": "Treats(?x, asthma)",
+        "s_int": 1.0,
+        "c_int": 0.6,
+        "s_ext": 0.733333,
+        "lhs_ext": 15,
+        "ext_ov": 11
+      },
+      {
+        "lhs": "CompoundResembles(?x, Flunisolide)",
+        "rhs": "Treats(?x, asthma)",
+        "s_int": 1.0,
+        "c_int": 0.583333,
+        "s_ext": 0.785714,
+        "lhs_ext": 14,
+        "ext_ov": 11
+      },
+      {
+        "lhs": "CompoundResembles(?x, Methylprednisolone)",
+        "rhs": "Treats(?x, asthma)",
+        "s_int": 1.0,
+        "c_int": 0.583333,
+        "s_ext": 0.714286,
+        "lhs_ext": 14,
+        "ext_ov": 10
+      },
+      {
+        "lhs": "CompoundResembles(?x, Budesonide)",
+        "rhs": "Treats(?x, asthma)",
+        "s_int": 1.0,
+        "c_int": 0.583333,
+        "s_ext": 0.785714,
+        "lhs_ext": 14,
+        "ext_ov": 11
+      }
+    ],
+    "shape_a_pure_intensional_treats": [
+      {
+        "lhs": "ClassIncludes(Adrenergic beta2-Agonists, ?x)",
+        "rhs": "Treats(?x, hypertension)",
+        "s_int": 0.789474,
+        "c_int": 0.411765,
+        "s_ext": 0.0,
+        "lhs_ext": 7,
+        "ext_ov": 0
+      },
+      {
+        "lhs": "Treats(?x, asthma)",
+        "rhs": "Treats(?x, hypertension)",
+        "s_int": 0.373737,
+        "c_int": 0.756098,
+        "s_ext": 0.0,
+        "lhs_ext": 31,
+        "ext_ov": 0
+      },
+      {
+        "lhs": "CompoundResembles(?x, Dexamethasone)",
+        "rhs": "Treats(?x, hypertension)",
+        "s_int": 0.404762,
+        "c_int": 0.6,
+        "s_ext": 0.0,
+        "lhs_ext": 15,
+        "ext_ov": 0
+      },
+      {
+        "lhs": "CompoundResembles(?x, Labetalol)",
+        "rhs": "Treats(?x, hypertension)",
+        "s_int": 0.581395,
+        "c_int": 0.411765,
+        "s_ext": 0.0,
+        "lhs_ext": 7,
+        "ext_ov": 0
+      },
+      {
+        "lhs": "CompoundResembles(?x, Betamethasone)",
+        "rhs": "Treats(?x, hypertension)",
+        "s_int": 0.395833,
+        "c_int": 0.6,
+        "s_ext": 0.0,
+        "lhs_ext": 15,
+        "ext_ov": 0
+      },
+      {
+        "lhs": "CompoundResembles(?x, Mometasone)",
+        "rhs": "Treats(?x, hypertension)",
+        "s_int": 0.395833,
+        "c_int": 0.6,
+        "s_ext": 0.0,
+        "lhs_ext": 15,
+        "ext_ov": 0
+      },
+      {
+        "lhs": "CompoundResembles(?x, Flunisolide)",
+        "rhs": "Treats(?x, hypertension)",
+        "s_int": 0.395833,
+        "c_int": 0.583333,
+        "s_ext": 0.0,
+        "lhs_ext": 14,
+        "ext_ov": 0
+      },
+      {
+        "lhs": "CompoundResembles(?x, Methylprednisolone)",
+        "rhs": "Treats(?x, hypertension)",
+        "s_int": 0.395833,
+        "c_int": 0.583333,
+        "s_ext": 0.0,
+        "lhs_ext": 14,
+        "ext_ov": 0
+      }
+    ],
+    "shape_c_treats_rhs": [
+      {
+        "lhs": "CompoundResembles(?x, ?z1) ^ Treats(?z1, ?y)",
+        "rhs": "Treats(?x, ?y)",
+        "s_int": 0.959049,
+        "c_int": 0.945946,
+        "s_ext": 0.508571,
+        "lhs_ext": 175,
+        "ext_ov": 89
+      },
+      {
+        "lhs": "CompoundBindsGene(?x, ?z1) ^ DiseaseAssociatesGene(?y, ?z1)",
+        "rhs": "Treats(?x, ?y)",
+        "s_int": 0.902523,
+        "c_int": 0.983306,
+        "s_ext": 0.193548,
+        "lhs_ext": 589,
+        "ext_ov": 114
+      },
+      {
+        "lhs": "Treats(?x, ?z1) ^ DiseaseResembles(?z1, ?y)",
+        "rhs": "Treats(?x, ?y)",
+        "s_int": 1.0,
+        "c_int": 0.846154,
+        "s_ext": 0.254545,
+        "lhs_ext": 55,
+        "ext_ov": 14
+      },
+      {
+        "lhs": "CompoundResembles(?x, ?z1) ^ Palliates(?z1, ?y)",
+        "rhs": "Treats(?x, ?y)",
+        "s_int": 0.915033,
+        "c_int": 0.888889,
+        "s_ext": 0.075,
+        "lhs_ext": 80,
+        "ext_ov": 6
+      },
+      {
+        "lhs": "Palliates(?x, ?z1) ^ DiseaseResembles(?z1, ?y)",
+        "rhs": "Treats(?x, ?y)",
+        "s_int": 0.875,
+        "c_int": 0.814815,
+        "s_ext": 0.0,
+        "lhs_ext": 44,
+        "ext_ov": 0
+      }
+    ],
+    "shape_c_other_rhs": [
+      {
+        "lhs": "Treats(?x, ?z1) ^ DiseaseAssociatesGene(?z1, ?y)",
+        "rhs": "CompoundBindsGene(?x, ?y)",
+        "s_int": 0.998525,
+        "c_int": 0.998779,
+        "s_ext": 0.038382,
+        "lhs_ext": 8181,
+        "ext_ov": 314
+      },
+      {
+        "lhs": "CompoundResembles(?x, ?z1) ^ CompoundBindsGene(?z1, ?y)",
+        "rhs": "CompoundBindsGene(?x, ?y)",
+        "s_int": 0.998555,
+        "c_int": 0.993961,
+        "s_ext": 0.286148,
+        "lhs_ext": 1646,
+        "ext_ov": 471
+      },
+      {
+        "lhs": "CompoundResembles(?x, ?z1) ^ CompoundResembles(?z1, ?y)",
+        "rhs": "CompoundResembles(?x, ?y)",
+        "s_int": 1.0,
+        "c_int": 0.991319,
+        "s_ext": 0.502627,
+        "lhs_ext": 1142,
+        "ext_ov": 574
+      },
+      {
+        "lhs": "Palliates(?x, ?z1) ^ DiseaseAssociatesGene(?z1, ?y)",
+        "rhs": "CompoundBindsGene(?x, ?y)",
+        "s_int": 1.0,
+        "c_int": 0.991087,
+        "s_ext": 0.076439,
+        "lhs_ext": 1112,
+        "ext_ov": 85
+      },
+      {
+        "lhs": "Treats(?z1, ?x) ^ CompoundBindsGene(?z1, ?y)",
+        "rhs": "DiseaseAssociatesGene(?x, ?y)",
+        "s_int": 1.0,
+        "c_int": 0.965035,
+        "s_ext": 0.42029,
+        "lhs_ext": 276,
+        "ext_ov": 116
+      },
+      {
+        "lhs": "Palliates(?x, ?z1) ^ Palliates(?y, ?z1)",
+        "rhs": "CompoundResembles(?x, ?y)",
+        "s_int": 0.966759,
+        "c_int": 0.987654,
+        "s_ext": 0.07,
+        "lhs_ext": 800,
+        "ext_ov": 56
+      },
+      {
+        "lhs": "Palliates(?z1, ?x) ^ CompoundBindsGene(?z1, ?y)",
+        "rhs": "DiseaseAssociatesGene(?x, ?y)",
+        "s_int": 1.0,
+        "c_int": 0.935484,
+        "s_ext": 0.17931,
+        "lhs_ext": 145,
+        "ext_ov": 26
+      },
+      {
+        "lhs": "DiseaseResembles(?x, ?z1) ^ DiseaseAssociatesGene(?z1, ?y)",
+        "rhs": "DiseaseAssociatesGene(?x, ?y)",
+        "s_int": 1.0,
+        "c_int": 0.930556,
+        "s_ext": 0.19403,
+        "lhs_ext": 134,
+        "ext_ov": 26
+      },
+      {
+        "lhs": "DiseaseResembles(?x, ?z1) ^ PresentsSymptom(?z1, ?y)",
+        "rhs": "PresentsSymptom(?x, ?y)",
+        "s_int": 1.0,
+        "c_int": 0.907407,
+        "s_ext": 0.632653,
+        "lhs_ext": 98,
+        "ext_ov": 62
+      },
+      {
+        "lhs": "DiseaseResembles(?x, ?z1) ^ LocalizesIn(?z1, ?y)",
+        "rhs": "LocalizesIn(?x, ?y)",
+        "s_int": 1.0,
+        "c_int": 0.904762,
+        "s_ext": 0.715789,
+        "lhs_ext": 95,
+        "ext_ov": 68
+      },
+      {
+        "lhs": "ClassIncludes(?x, ?z1) ^ CompoundResembles(?z1, ?y)",
+        "rhs": "ClassIncludes(?x, ?y)",
+        "s_int": 0.933492,
+        "c_int": 0.964158,
+        "s_ext": 0.390335,
+        "lhs_ext": 269,
+        "ext_ov": 105
+      },
+      {
+        "lhs": "Palliates(?x, ?z1) ^ Treats(?y, ?z1)",
+        "rhs": "CompoundResembles(?x, ?y)",
+        "s_int": 0.90389,
+        "c_int": 0.982143,
+        "s_ext": 0.014545,
+        "lhs_ext": 550,
+        "ext_ov": 8
+      }
+    ]
+  },
+  "outputs": {
+    "semchem_rules": "/home/manhin/Dev/semantic-chemistry/data/hetionet/rules/pilot_6d_train80_s42_unweighted_minext1_L2_semchem_rules.metta",
+    "pettachainer_rules": "/home/manhin/Dev/semantic-chemistry/data/hetionet/rules/pilot_6d_train80_s42_unweighted_minext1_L2_pettachainer_rules.metta"
+  }
+}

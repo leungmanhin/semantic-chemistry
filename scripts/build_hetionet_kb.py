@@ -358,7 +358,17 @@ def split_treats_holdout(
         train_treats_by_d[d].add(c)
         train_treats_by_c[c].add(d)
 
-    labeled_holdout: list[tuple[dict, str]] = []
+    comp_genes: dict[tuple, set[tuple]] = defaultdict(set)
+    dis_genes: dict[tuple, set[tuple]] = defaultdict(set)
+    for e in train_edges:
+        rel, _, _ = METAEDGE_MAP[edge_meta_key(e)]
+        sid, tid = tuple(e["source_id"]), tuple(e["target_id"])
+        if rel in ("CompoundBindsGene", "CompoundUpregulatesGene", "CompoundDownregulatesGene"):
+            comp_genes[sid].add(tid)
+        elif rel in ("DiseaseAssociatesGene", "DiseaseUpregulatesGene", "DiseaseDownregulatesGene"):
+            dis_genes[sid].add(tid)
+
+    labeled_holdout: list[tuple[dict, str, str]] = []
     for idx in sorted(holdout_set):
         e = edges[idx]
         c, d = tuple(e["source_id"]), tuple(e["target_id"])
@@ -366,8 +376,17 @@ def split_treats_holdout(
         same_class = any(comp_classes.get(other_c, set()) & c_cls for other_c in train_treats_by_d[d])
         sim_comp = bool(comp_sim.get(c, set()) & train_treats_by_d[d])
         sim_dis = bool(dis_sim.get(d, set()) & train_treats_by_c[c])
-        label = "obvious" if (same_class or sim_comp or sim_dis) else "non-obvious"
-        labeled_holdout.append((e, label))
+        direct_2hop = bool(comp_genes.get(c, set()) & dis_genes.get(d, set()))
+        if same_class or sim_comp or sim_dis:
+            label = "obvious"
+            tier = "tier1_obvious"
+        elif direct_2hop:
+            label = "non-obvious"
+            tier = "tier2_direct_2hop"
+        else:
+            label = "non-obvious"
+            tier = "tier3_distant_creative"
+        labeled_holdout.append((e, label, tier))
 
     return train_edges, labeled_holdout
 
@@ -458,11 +477,21 @@ def main() -> None:
         help="Fraction of Treats edges to hold out into separate evaluation files (default: 0.0).",
     )
     ap.add_argument("--seed", type=int, default=42, help="Random seed for stratified Treats holdout.")
+    ap.add_argument("--tag", default=None, help="Optional output filename prefix override.")
     ap.add_argument("--kb-name", default="hetionetKb", help="KB identifier for PeTTaChainer output.")
     args = ap.parse_args()
 
     args.out_dir.mkdir(parents=True, exist_ok=True)
-    tag = args.slice.replace("-", "_") + ("_with_se" if args.include_side_effects and args.slice in ("pilot-6d", "clinical", "clinical-bridge") else "")
+    base_tag = args.slice.replace("-", "_") + (
+        "_with_se" if args.include_side_effects and args.slice in ("pilot-6d", "clinical", "clinical-bridge") else ""
+    )
+    if args.tag:
+        tag = args.tag
+    elif args.holdout_frac > 0.0:
+        train_pct = int(round((1.0 - args.holdout_frac) * 100))
+        tag = f"{base_tag}_train{train_pct}_s{args.seed}"
+    else:
+        tag = base_tag
     semchem_path = args.out_dir / f"{tag}_semchem.metta"
     pc_path = args.out_dir / f"{tag}_pettachainer.metta"
     manifest_path = args.out_dir / f"{tag}_manifest.json"
@@ -493,9 +522,16 @@ def main() -> None:
     write_semchem_metta(nodes_used, train_directed, semchem_path, args.strength, args.confidence)
     write_pettachainer_metta(train_directed, pc_path, args.kb_name, args.strength, args.confidence)
 
-    holdout_summary = {"count": 0, "obvious": 0, "non-obvious": 0}
+    holdout_summary = {
+        "count": 0,
+        "obvious": 0,
+        "non-obvious": 0,
+        "tier1_obvious": 0,
+        "tier2_direct_2hop": 0,
+        "tier3_distant_creative": 0,
+    }
     if holdout_labeled:
-        holdout_edges = [e for e, _ in holdout_labeled]
+        holdout_edges = [e for e, _, _ in holdout_labeled]
         holdout_directed = expand_directed_edges(holdout_edges)
         holdout_metta_path = args.out_dir / f"{tag}_holdout_semchem.metta"
         holdout_json_path = args.out_dir / f"{tag}_holdout.json"
@@ -510,7 +546,7 @@ def main() -> None:
             include_header_and_nodes=False,
         )
         records = []
-        for e, label in holdout_labeled:
+        for e, label, tier in holdout_labeled:
             s_node = node_by_key[tuple(e["source_id"])]
             t_node = node_by_key[tuple(e["target_id"])]
             records.append({
@@ -520,12 +556,16 @@ def main() -> None:
                 "dst_sym": node_sym(*e["target_id"]),
                 "dst_label": t_node["name"],
                 "difficulty": label,
+                "tier": tier,
             })
         holdout_json_path.write_text(json.dumps(records, indent=2) + "\n", encoding="utf-8")
         holdout_summary = {
             "count": len(records),
             "obvious": sum(1 for r in records if r["difficulty"] == "obvious"),
             "non-obvious": sum(1 for r in records if r["difficulty"] == "non-obvious"),
+            "tier1_obvious": sum(1 for r in records if r["tier"] == "tier1_obvious"),
+            "tier2_direct_2hop": sum(1 for r in records if r["tier"] == "tier2_direct_2hop"),
+            "tier3_distant_creative": sum(1 for r in records if r["tier"] == "tier3_distant_creative"),
             "metta_path": str(holdout_metta_path),
             "json_path": str(holdout_json_path),
         }
