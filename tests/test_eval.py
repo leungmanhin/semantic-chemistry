@@ -18,11 +18,12 @@ from semchem import (
     load_holdout_targets,
     merge_novel_treats_predictions,
     parse_pettachainer_bench_stdout,
+    run_pettachainer_benchmark,
     select_rq3_upstream_ablation_sets,
     trace_holdout_derivations,
 )
 
-REPO_ROOT = Path("/home/manhin/Dev/semantic-chemistry")
+REPO_ROOT = Path(__file__).resolve().parent.parent
 
 
 class TestEvalMetricsAndTracing(unittest.TestCase):
@@ -249,6 +250,54 @@ class TestEvalMetricsAndTracing(unittest.TestCase):
             )
             self.assertIn("!(set-evidence-confidence-k 10.0)", bwd_script)
             self.assertIn("query-many-refs 8 hetionetKb", bwd_script)  # incremental delta 10 - 2 = 8
+
+            fwd_script = build_pettachainer_bench_metta(
+                script_path=tmp / "sub" / "fwd.metta",
+                pettachainer_metta_dir=Path("/home/manhin/Dev/PeTTaChainer/pettachainer/metta"),
+                pc_kb_path=pc_kb,
+                pc_rules_path=pc_rules,
+                disease_syms=["N_D1", "N_D2"],
+                mode="forward",
+                budgets=[10, 30],
+            )
+            self.assertIn("(if (is-ground $type)", fwd_script)
+            self.assertIn("Implication BiImplication ForAll", fwd_script)
+            self.assertIn("(forward-chain 10 hetionetKb $seeds)", fwd_script)
+            self.assertIn("(forward-chain 20 hetionetKb ())", fwd_script)
+
+            # Verify partial checkpoint salvage on timeout
+            fake_swipl = tmp / "fake_swipl.py"
+            fake_swipl.write_text(
+                "#!/usr/bin/env python3\n"
+                "import sys, time\n"
+                "print('(BENCH_TIME compile_start 1.0)', flush=True)\n"
+                "print('(BENCH_TIME after_kb_facts 1.1)', flush=True)\n"
+                "print('(BENCH_TIME after_rules 1.5)', flush=True)\n"
+                "print('(BENCH_FWD_META cum_units 10 delta_units 10 changed_count 1 t0 1.5 t1 1.7 "
+                "metrics ((query-metric row-computes 10)))', flush=True)\n"
+                "print('(BENCH_ANS 10 N_C1 N_D1 0.36 0.45)', flush=True)\n"
+                "time.sleep(10)\n",
+                encoding="utf-8",
+            )
+            fake_swipl.chmod(0o755)
+            partial_res = run_pettachainer_benchmark(
+                out_dir=tmp / "pc_timeout_salvage",
+                pc_kb_path=pc_kb,
+                pc_rules_path=pc_rules,
+                disease_syms=["N_D1"],
+                holdout_targets=self.targets[:1],
+                train_treats_pairs=set(),
+                mode="forward",
+                budgets=[10, 30],
+                swipl_bin=str(fake_swipl),
+                ulimit_v_kb=0,
+                timeout_sec=1,
+                allow_partial_on_timeout=True,
+            )
+            self.assertEqual(partial_res["status"], "timed_out")
+            self.assertEqual(len(partial_res["checkpoints"]), 1)
+            self.assertEqual(partial_res["checkpoints"][0]["cum_row_computes"], 10)
+            self.assertTrue((tmp / "pc_timeout_salvage" / "pc_forward_result.json").exists())
 
             fake_stdout = (
                 "(BENCH_TIME compile_start 100.0)\n"

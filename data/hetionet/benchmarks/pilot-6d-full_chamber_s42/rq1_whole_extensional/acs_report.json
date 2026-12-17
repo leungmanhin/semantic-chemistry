@@ -1,0 +1,1234 @@
+{
+  "events_source": "/home/manhin/Dev/semantic-chemistry/data/hetionet/benchmarks/pilot-6d-full_chamber_s42/rq1_whole_extensional/events.jsonl",
+  "config": {
+    "activity_threshold": 2,
+    "min_effective_delta": 0.0001,
+    "track_tick_births": true,
+    "max_irrrafs": 0,
+    "export_metta": false
+  },
+  "log_summary": {
+    "total_events": 3000,
+    "max_tick": 15,
+    "unique_rules_observed": 2495,
+    "observed_food_molecules": 1333,
+    "food_reachable_molecules": 3374,
+    "food_grounded_events": 3000,
+    "ungrounded_events_filtered": 0
+  },
+  "raf_summary": {
+    "seeded_maxraf_rule_count": 414,
+    "strict_raw_food_maxraf_rule_count": 358,
+    "maxraf_core_rule_count": 75,
+    "maxraf_downstream_tail_rule_count": 339,
+    "candidate_scc_count": 2,
+    "active_acs_count": 0,
+    "largest_candidate_scc_size": 68,
+    "largest_active_acs_size": 0,
+    "candidates_by_tier": {
+      "multi-step-acs": 2
+    },
+    "ground_molecule_scc_count": 33,
+    "ground_molecule_scc_sizes": [
+      20,
+      10,
+      7,
+      6,
+      6,
+      5,
+      5,
+      4,
+      4,
+      4,
+      4,
+      4,
+      3,
+      3,
+      3
+    ]
+  },
+  "birth_timeline": [
+    {
+      "tick": 3,
+      "event": "birth",
+      "size": 1,
+      "rules": [
+        "R_C_3"
+      ]
+    },
+    {
+      "tick": 7,
+      "event": "growth",
+      "from_size": 1,
+      "to_size": 2,
+      "added_rules": [
+        "R_A_22748"
+      ],
+      "rules": [
+        "R_A_22748",
+        "R_C_3"
+      ]
+    },
+    {
+      "tick": 10,
+      "event": "birth",
+      "size": 2,
+      "rules": [
+        "R_C_6",
+        "R_C_7"
+      ]
+    },
+    {
+      "tick": 10,
+      "event": "birth",
+      "size": 1,
+      "rules": [
+        "R_C_4"
+      ]
+    },
+    {
+      "tick": 11,
+      "event": "growth",
+      "from_size": 2,
+      "to_size": 15,
+      "added_rules": [
+        "R_A_13552",
+        "R_A_14474",
+        "R_A_16656",
+        "R_A_17446",
+        "R_A_18107",
+        "R_A_21311",
+        "R_A_33757",
+        "R_A_42875",
+        "R_A_9115",
+        "R_C_1",
+        "R_C_10",
+        "R_C_5",
+        "R_C_8"
+      ],
+      "rules": [
+        "R_A_13552",
+        "R_A_14474",
+        "R_A_16656",
+        "R_A_17446",
+        "R_A_18107",
+        "R_A_21311",
+        "R_A_22748",
+        "R_A_33757",
+        "R_A_42875",
+        "R_A_9115",
+        "R_C_1",
+        "R_C_10",
+        "R_C_3",
+        "R_C_5",
+        "R_C_8"
+      ]
+    },
+    {
+      "tick": 11,
+      "event": "growth",
+      "from_size": 1,
+      "to_size": 10,
+      "added_rules": [
+        "R_A_115370",
+        "R_A_4533",
+        "R_A_54571",
+        "R_A_57226",
+        "R_A_71722",
+        "R_A_83112",
+        "R_A_83116",
+        "R_A_90438",
+        "R_C_12"
+      ],
+      "rules": [
+        "R_A_115370",
+        "R_A_4533",
+        "R_A_54571",
+        "R_A_57226",
+        "R_A_71722",
+        "R_A_83112",
+        "R_A_83116",
+        "R_A_90438",
+        "R_C_12",
+        "R_C_4"
+      ]
+    },
+    {
+      "tick": 11,
+      "event": "birth",
+      "size": 7,
+      "rules": [
+        "R_A_106470",
+        "R_A_64801",
+        "R_A_72595",
+        "R_A_84556",
+        "R_A_90816",
+        "R_A_92537",
+        "R_A_93064"
+      ]
+    },
+    {
+      "tick": 12,
+      "event": "merge",
+      "merged_count": 2,
+      "from_sizes": [
+        15,
+        10
+      ],
+      "to_size": 31,
+      "added_rules": [
+        "R_A_13536",
+        "R_A_18473",
+        "R_A_27910",
+        "R_A_33843",
+        "R_A_40981",
+        "R_A_9182"
+      ],
+      "rules": [
+        "R_A_115370",
+        "R_A_13536",
+        "R_A_13552",
+        "R_A_14474",
+        "R_A_16656",
+        "R_A_17446",
+        "R_A_18107",
+        "R_A_18473",
+        "R_A_21311",
+        "R_A_22748",
+        "R_A_27910",
+        "R_A_33757",
+        "R_A_33843",
+        "R_A_40981",
+        "R_A_42875",
+        "R_A_4533",
+        "R_A_54571",
+        "R_A_57226",
+        "R_A_71722",
+        "R_A_83112",
+        "R_A_83116",
+        "R_A_90438",
+        "R_A_9115",
+        "R_A_9182",
+        "R_C_1",
+        "R_C_10",
+        "R_C_12",
+        "R_C_3",
+        "R_C_4",
+        "R_C_5",
+        "R_C_8"
+      ]
+    },
+    {
+      "tick": 12,
+      "event": "birth",
+      "size": 3,
+      "rules": [
+        "R_A_131518",
+        "R_A_131680",
+        "R_A_91675"
+      ]
+    },
+    {
+      "tick": 13,
+      "event": "growth",
+      "from_size": 31,
+      "to_size": 33,
+      "added_rules": [
+        "R_A_9193",
+        "R_C_11"
+      ],
+      "rules": [
+        "R_A_115370",
+        "R_A_13536",
+        "R_A_13552",
+        "R_A_14474",
+        "R_A_16656",
+        "R_A_17446",
+        "R_A_18107",
+        "R_A_18473",
+        "R_A_21311",
+        "R_A_22748",
+        "R_A_27910",
+        "R_A_33757",
+        "R_A_33843",
+        "R_A_40981",
+        "R_A_42875",
+        "R_A_4533",
+        "R_A_54571",
+        "R_A_57226",
+        "R_A_71722",
+        "R_A_83112",
+        "R_A_83116",
+        "R_A_90438",
+        "R_A_9115",
+        "R_A_9182",
+        "R_A_9193",
+        "R_C_1",
+        "R_C_10",
+        "R_C_11",
+        "R_C_12",
+        "R_C_3",
+        "R_C_4",
+        "R_C_5",
+        "R_C_8"
+      ]
+    },
+    {
+      "tick": 13,
+      "event": "growth",
+      "from_size": 2,
+      "to_size": 3,
+      "added_rules": [
+        "R_A_24620"
+      ],
+      "rules": [
+        "R_A_24620",
+        "R_C_6",
+        "R_C_7"
+      ]
+    },
+    {
+      "tick": 14,
+      "event": "merge",
+      "merged_count": 3,
+      "from_sizes": [
+        33,
+        3,
+        3
+      ],
+      "to_size": 53,
+      "added_rules": [
+        "R_A_131747",
+        "R_A_4072",
+        "R_A_43047",
+        "R_A_69967",
+        "R_A_74920",
+        "R_A_76798",
+        "R_A_90980",
+        "R_A_90996",
+        "R_A_91586",
+        "R_A_91592",
+        "R_A_91885",
+        "R_A_91904",
+        "R_A_92496",
+        "R_A_93087"
+      ],
+      "rules": [
+        "R_A_115370",
+        "R_A_131518",
+        "R_A_131680",
+        "R_A_131747",
+        "R_A_13536",
+        "R_A_13552",
+        "R_A_14474",
+        "R_A_16656",
+        "R_A_17446",
+        "R_A_18107",
+        "R_A_18473",
+        "R_A_21311",
+        "R_A_22748",
+        "R_A_24620",
+        "R_A_27910",
+        "R_A_33757",
+        "R_A_33843",
+        "R_A_4072",
+        "R_A_40981",
+        "R_A_42875",
+        "R_A_43047",
+        "R_A_4533",
+        "R_A_54571",
+        "R_A_57226",
+        "R_A_69967",
+        "R_A_71722",
+        "R_A_74920",
+        "R_A_76798",
+        "R_A_83112",
+        "R_A_83116",
+        "R_A_90438",
+        "R_A_90980",
+        "R_A_90996",
+        "R_A_9115",
+        "R_A_91586",
+        "R_A_91592",
+        "R_A_91675",
+        "R_A_9182",
+        "R_A_91885",
+        "R_A_91904",
+        "R_A_9193",
+        "R_A_92496",
+        "R_A_93087",
+        "R_C_1",
+        "R_C_10",
+        "R_C_11",
+        "R_C_12",
+        "R_C_3",
+        "R_C_4",
+        "R_C_5",
+        "R_C_6",
+        "R_C_7",
+        "R_C_8"
+      ]
+    },
+    {
+      "tick": 15,
+      "event": "growth",
+      "from_size": 53,
+      "to_size": 68,
+      "added_rules": [
+        "R_A_100117",
+        "R_A_100476",
+        "R_A_100479",
+        "R_A_131472",
+        "R_A_40201",
+        "R_A_70005",
+        "R_A_72886",
+        "R_A_74630",
+        "R_A_85057",
+        "R_A_91275",
+        "R_A_91289",
+        "R_A_91884",
+        "R_A_91888",
+        "R_A_91922",
+        "R_A_92808"
+      ],
+      "rules": [
+        "R_A_100117",
+        "R_A_100476",
+        "R_A_100479",
+        "R_A_115370",
+        "R_A_131472",
+        "R_A_131518",
+        "R_A_131680",
+        "R_A_131747",
+        "R_A_13536",
+        "R_A_13552",
+        "R_A_14474",
+        "R_A_16656",
+        "R_A_17446",
+        "R_A_18107",
+        "R_A_18473",
+        "R_A_21311",
+        "R_A_22748",
+        "R_A_24620",
+        "R_A_27910",
+        "R_A_33757",
+        "R_A_33843",
+        "R_A_40201",
+        "R_A_4072",
+        "R_A_40981",
+        "R_A_42875",
+        "R_A_43047",
+        "R_A_4533",
+        "R_A_54571",
+        "R_A_57226",
+        "R_A_69967",
+        "R_A_70005",
+        "R_A_71722",
+        "R_A_72886",
+        "R_A_74630",
+        "R_A_74920",
+        "R_A_76798",
+        "R_A_83112",
+        "R_A_83116",
+        "R_A_85057",
+        "R_A_90438",
+        "R_A_90980",
+        "R_A_90996",
+        "R_A_9115",
+        "R_A_91275",
+        "R_A_91289",
+        "R_A_91586",
+        "R_A_91592",
+        "R_A_91675",
+        "R_A_9182",
+        "R_A_91884",
+        "R_A_91885",
+        "R_A_91888",
+        "R_A_91904",
+        "R_A_91922",
+        "R_A_9193",
+        "R_A_92496",
+        "R_A_92808",
+        "R_A_93087",
+        "R_C_1",
+        "R_C_10",
+        "R_C_11",
+        "R_C_12",
+        "R_C_3",
+        "R_C_4",
+        "R_C_5",
+        "R_C_6",
+        "R_C_7",
+        "R_C_8"
+      ]
+    }
+  ],
+  "candidates": [
+    {
+      "size": 68,
+      "tier": "multi-step-acs",
+      "is_active_acs": false,
+      "has_ground_closure": true,
+      "directly_food_bootstrapped": false,
+      "rules": [
+        "R_A_100117",
+        "R_A_100476",
+        "R_A_100479",
+        "R_A_115370",
+        "R_A_131472",
+        "R_A_131518",
+        "R_A_131680",
+        "R_A_131747",
+        "R_A_13536",
+        "R_A_13552",
+        "R_A_14474",
+        "R_A_16656",
+        "R_A_17446",
+        "R_A_18107",
+        "R_A_18473",
+        "R_A_21311",
+        "R_A_22748",
+        "R_A_24620",
+        "R_A_27910",
+        "R_A_33757",
+        "R_A_33843",
+        "R_A_40201",
+        "R_A_4072",
+        "R_A_40981",
+        "R_A_42875",
+        "R_A_43047",
+        "R_A_4533",
+        "R_A_54571",
+        "R_A_57226",
+        "R_A_69967",
+        "R_A_70005",
+        "R_A_71722",
+        "R_A_72886",
+        "R_A_74630",
+        "R_A_74920",
+        "R_A_76798",
+        "R_A_83112",
+        "R_A_83116",
+        "R_A_85057",
+        "R_A_90438",
+        "R_A_90980",
+        "R_A_90996",
+        "R_A_9115",
+        "R_A_91275",
+        "R_A_91289",
+        "R_A_91586",
+        "R_A_91592",
+        "R_A_91675",
+        "R_A_9182",
+        "R_A_91884",
+        "R_A_91885",
+        "R_A_91888",
+        "R_A_91904",
+        "R_A_91922",
+        "R_A_9193",
+        "R_A_92496",
+        "R_A_92808",
+        "R_A_93087",
+        "R_C_1",
+        "R_C_10",
+        "R_C_11",
+        "R_C_12",
+        "R_C_3",
+        "R_C_4",
+        "R_C_5",
+        "R_C_6",
+        "R_C_7",
+        "R_C_8"
+      ],
+      "rule_shapes": [
+        "shape-a",
+        "shape-c"
+      ],
+      "relations": [
+        "ClassIncludes",
+        "CompoundBindsGene",
+        "CompoundResembles",
+        "DiseaseAssociatesGene",
+        "GeneInPathway",
+        "Treats"
+      ],
+      "activity": {
+        "min_rule_firings": 1,
+        "total_firings": 348,
+        "internal_trigger_edges": 119,
+        "min_trigger_edge_flux": 1,
+        "active_ticks": 15,
+        "first_fire_tick": 1,
+        "birth_tick": 3,
+        "last_tick": 15,
+        "lifespan_ticks": 13,
+        "cyclic_feedback_events": 10,
+        "refire_events": 2,
+        "rule_firings": {
+          "R_A_100117": 1,
+          "R_A_100476": 1,
+          "R_A_100479": 1,
+          "R_A_115370": 1,
+          "R_A_131472": 1,
+          "R_A_131518": 9,
+          "R_A_131680": 2,
+          "R_A_131747": 2,
+          "R_A_13536": 2,
+          "R_A_13552": 1,
+          "R_A_14474": 1,
+          "R_A_16656": 1,
+          "R_A_17446": 1,
+          "R_A_18107": 1,
+          "R_A_18473": 1,
+          "R_A_21311": 1,
+          "R_A_22748": 1,
+          "R_A_24620": 1,
+          "R_A_27910": 1,
+          "R_A_33757": 1,
+          "R_A_33843": 1,
+          "R_A_40201": 2,
+          "R_A_4072": 1,
+          "R_A_40981": 1,
+          "R_A_42875": 1,
+          "R_A_43047": 2,
+          "R_A_4533": 1,
+          "R_A_54571": 1,
+          "R_A_57226": 1,
+          "R_A_69967": 1,
+          "R_A_70005": 1,
+          "R_A_71722": 1,
+          "R_A_72886": 2,
+          "R_A_74630": 1,
+          "R_A_74920": 1,
+          "R_A_76798": 1,
+          "R_A_83112": 2,
+          "R_A_83116": 1,
+          "R_A_85057": 1,
+          "R_A_90438": 3,
+          "R_A_90980": 1,
+          "R_A_90996": 3,
+          "R_A_9115": 2,
+          "R_A_91275": 1,
+          "R_A_91289": 3,
+          "R_A_91586": 1,
+          "R_A_91592": 3,
+          "R_A_91675": 1,
+          "R_A_9182": 1,
+          "R_A_91884": 1,
+          "R_A_91885": 1,
+          "R_A_91888": 1,
+          "R_A_91904": 1,
+          "R_A_91922": 1,
+          "R_A_9193": 3,
+          "R_A_92496": 2,
+          "R_A_92808": 2,
+          "R_A_93087": 2,
+          "R_C_1": 5,
+          "R_C_10": 4,
+          "R_C_11": 25,
+          "R_C_12": 114,
+          "R_C_3": 44,
+          "R_C_4": 30,
+          "R_C_5": 3,
+          "R_C_6": 10,
+          "R_C_7": 7,
+          "R_C_8": 19
+        }
+      },
+      "ground_closure": {
+        "ground_scc_count": 8,
+        "largest_ground_scc_size": 6,
+        "sample_ground_molecules": [
+          "GeneInPathway(CALM2, DAP12 signaling)",
+          "GeneInPathway(CALM2, Downstream signaling of activated FGFR)",
+          "GeneInPathway(CALM2, Signaling by EGFR)",
+          "GeneInPathway(CALM2, Signaling by EGFR in Cancer)",
+          "GeneInPathway(CALM2, Signaling by ERBB2)",
+          "GeneInPathway(CALM2, Endothelin Pathways)"
+        ]
+      },
+      "downstream_tail_size": 339,
+      "downstream_tail_rules": [
+        "R_A_100451",
+        "R_A_100455",
+        "R_A_100466",
+        "R_A_100522",
+        "R_A_100580",
+        "R_A_100585",
+        "R_A_100590",
+        "R_A_100600",
+        "R_A_101580",
+        "R_A_105111",
+        "R_A_106151",
+        "R_A_106171",
+        "R_A_106307",
+        "R_A_107010",
+        "R_A_107011",
+        "R_A_112214",
+        "R_A_112528",
+        "R_A_11295",
+        "R_A_113079",
+        "R_A_114255",
+        "R_A_114258",
+        "R_A_114260",
+        "R_A_114276",
+        "R_A_114384",
+        "R_A_114648"
+      ],
+      "derived_molecules_total": 217,
+      "derived_molecules_by_rel": {
+        "CompoundResembles": 139,
+        "CompoundBindsGene": 50,
+        "GeneInPathway": 11,
+        "Treats": 8,
+        "DiseaseAssociatesGene": 6,
+        "ClassIncludes": 3
+      },
+      "food_molecules_revised": 118,
+      "minimal_irrrafs": [],
+      "rules_detail": [
+        {
+          "rule_id": "R_A_100117",
+          "shape": "shape-a",
+          "formula": "GeneInPathway(?x, Alzheimers Disease) ==> GeneInPathway(?x, Neurotransmitter Receptor Binding And Downstream Transmission In The Postsynaptic Cell)",
+          "s_int": 0.303437,
+          "c_int": 0.411765,
+          "s_ext": 0.571428
+        },
+        {
+          "rule_id": "R_A_100476",
+          "shape": "shape-a",
+          "formula": "GeneInPathway(?x, Endothelin Pathways) ==> GeneInPathway(?x, DAP12 signaling)",
+          "s_int": 0.836699,
+          "c_int": 0.333333,
+          "s_ext": 0.4
+        },
+        {
+          "rule_id": "R_A_100479",
+          "shape": "shape-a",
+          "formula": "GeneInPathway(?x, Endothelin Pathways) ==> GeneInPathway(?x, Disease)",
+          "s_int": 0.477451,
+          "c_int": 0.333333,
+          "s_ext": 0.4
+        },
+        {
+          "rule_id": "R_A_115370",
+          "shape": "shape-a",
+          "formula": "GeneInPathway(CYP2D6, ?x) ==> GeneInPathway(CYP1A1, ?x)",
+          "s_int": 0.625432,
+          "c_int": 0.444444,
+          "s_ext": 1.0
+        },
+        {
+          "rule_id": "R_A_131472",
+          "shape": "shape-a",
+          "formula": "GeneInPathway(CALM1, ?x) ==> GeneInPathway(CYSLTR1, ?x)",
+          "s_int": 0.239389,
+          "c_int": 0.83871,
+          "s_ext": 0.038462
+        },
+        {
+          "rule_id": "R_A_131518",
+          "shape": "shape-a",
+          "formula": "GeneInPathway(CALM1, ?x) ==> GeneInPathway(CALM2, ?x)",
+          "s_int": 1.0,
+          "c_int": 0.83871,
+          "s_ext": 1.0
+        },
+        {
+          "rule_id": "R_A_131680",
+          "shape": "shape-a",
+          "formula": "GeneInPathway(CALM2, ?x) ==> GeneInPathway(CALM1, ?x)",
+          "s_int": 1.0,
+          "c_int": 0.83871,
+          "s_ext": 1.0
+        },
+        {
+          "rule_id": "R_A_131747",
+          "shape": "shape-a",
+          "formula": "GeneInPathway(CALM2, ?x) ==> GeneInPathway(GABRA5, ?x)",
+          "s_int": 0.36493,
+          "c_int": 0.83871,
+          "s_ext": 0.057692
+        },
+        {
+          "rule_id": "R_A_13536",
+          "shape": "shape-a",
+          "formula": "CompoundResembles(?x, Flunisolide) ==> CompoundBindsGene(?x, NR3C1)",
+          "s_int": 0.918007,
+          "c_int": 0.583333,
+          "s_ext": 1.0
+        },
+        {
+          "rule_id": "R_A_13552",
+          "shape": "shape-a",
+          "formula": "CompoundResembles(?x, Flunisolide) ==> CompoundResembles(?x, Triamcinolone)",
+          "s_int": 0.93024,
+          "c_int": 0.583333,
+          "s_ext": 0.857143
+        },
+        {
+          "rule_id": "R_A_14474",
+          "shape": "shape-a",
+          "formula": "CompoundResembles(?x, Isradipine) ==> CompoundBindsGene(?x, ABCB1)",
+          "s_int": 0.104409,
+          "c_int": 0.333333,
+          "s_ext": 1.0
+        },
+        {
+          "rule_id": "R_A_16656",
+          "shape": "shape-a",
+          "formula": "CompoundResembles(?x, Enalapril) ==> Treats(?x, hypertension)",
+          "s_int": 0.09581,
+          "c_int": 0.473684,
+          "s_ext": 0.666667
+        },
+        {
+          "rule_id": "R_A_17446",
+          "shape": "shape-a",
+          "formula": "CompoundResembles(?x, Nicardipine) ==> Treats(?x, hypertension)",
+          "s_int": 0.122365,
+          "c_int": 0.333333,
+          "s_ext": 1.0
+        },
+        {
+          "rule_id": "R_A_18107",
+          "shape": "shape-a",
+          "formula": "CompoundResembles(?x, Midazolam) ==> Treats(?x, epilepsy syndrome)",
+          "s_int": 0.30119,
+          "c_int": 0.230769,
+          "s_ext": 1.0
+        },
+        {
+          "rule_id": "R_A_18473",
+          "shape": "shape-a",
+          "formula": "CompoundResembles(?x, Hydrocortisone) ==> CompoundResembles(?x, Methylprednisolone)",
+          "s_int": 0.905107,
+          "c_int": 0.545455,
+          "s_ext": 0.75
+        },
+        {
+          "rule_id": "R_A_21311",
+          "shape": "shape-a",
+          "formula": "CompoundResembles(?x, Clobetasol propionate) ==> ClassIncludes(Corticosteroid Hormone Receptor Agonists, ?x)",
+          "s_int": 0.965748,
+          "c_int": 0.583333,
+          "s_ext": 0.714286
+        },
+        {
+          "rule_id": "R_A_22748",
+          "shape": "shape-a",
+          "formula": "CompoundResembles(?x, Budesonide) ==> CompoundResembles(?x, Clobetasol propionate)",
+          "s_int": 0.91414,
+          "c_int": 0.583333,
+          "s_ext": 0.785714
+        },
+        {
+          "rule_id": "R_A_24620",
+          "shape": "shape-a",
+          "formula": "Treats(?x, hypertension) ==> CompoundBindsGene(?x, KCNJ11)",
+          "s_int": 0.048072,
+          "c_int": 0.83871,
+          "s_ext": 0.038462
+        },
+        {
+          "rule_id": "R_A_27910",
+          "shape": "shape-a",
+          "formula": "CompoundBindsGene(Betaxolol, ?x) ==> CompoundBindsGene(Amitriptyline, ?x)",
+          "s_int": 0.109936,
+          "c_int": 0.230769,
+          "s_ext": 0.333333
+        },
+        {
+          "rule_id": "R_A_33757",
+          "shape": "shape-a",
+          "formula": "CompoundBindsGene(Diltiazem, ?x) ==> CompoundBindsGene(Nicardipine, ?x)",
+          "s_int": 0.386066,
+          "c_int": 0.285714,
+          "s_ext": 1.0
+        },
+        {
+          "rule_id": "R_A_33843",
+          "shape": "shape-a",
+          "formula": "CompoundBindsGene(Diltiazem, ?x) ==> CompoundBindsGene(Enalapril, ?x)",
+          "s_int": 0.131724,
+          "c_int": 0.285714,
+          "s_ext": 0.25
+        },
+        {
+          "rule_id": "R_A_40201",
+          "shape": "shape-a",
+          "formula": "CompoundBindsGene(Carbamazepine, ?x) ==> CompoundBindsGene(Eplerenone, ?x)",
+          "s_int": 0.103956,
+          "c_int": 0.411765,
+          "s_ext": 0.142857
+        },
+        {
+          "rule_id": "R_A_4072",
+          "shape": "shape-a",
+          "formula": "CompoundBindsGene(?x, CYP1A1) ==> CompoundBindsGene(?x, HTR1A)",
+          "s_int": 0.134789,
+          "c_int": 0.62963,
+          "s_ext": 0.117647
+        },
+        {
+          "rule_id": "R_A_40981",
+          "shape": "shape-a",
+          "formula": "CompoundBindsGene(Enalapril, ?x) ==> CompoundBindsGene(Carbamazepine, ?x)",
+          "s_int": 0.324274,
+          "c_int": 0.230769,
+          "s_ext": 0.333333
+        },
+        {
+          "rule_id": "R_A_42875",
+          "shape": "shape-a",
+          "formula": "CompoundBindsGene(Nicardipine, ?x) ==> CompoundBindsGene(Diltiazem, ?x)",
+          "s_int": 0.548059,
+          "c_int": 0.52381,
+          "s_ext": 0.363636
+        },
+        {
+          "rule_id": "R_A_43047",
+          "shape": "shape-a",
+          "formula": "CompoundBindsGene(Nicardipine, ?x) ==> GeneInPathway(?x, Signaling by FGFR)",
+          "s_int": 0.400234,
+          "c_int": 0.52381,
+          "s_ext": 0.181818
+        },
+        {
+          "rule_id": "R_A_4533",
+          "shape": "shape-a",
+          "formula": "CompoundBindsGene(?x, CYP2D6) ==> CompoundBindsGene(?x, HTR1A)",
+          "s_int": 0.38112,
+          "c_int": 0.818182,
+          "s_ext": 0.111111
+        },
+        {
+          "rule_id": "R_A_54571",
+          "shape": "shape-a",
+          "formula": "CompoundBindsGene(Naratriptan, ?x) ==> GeneInPathway(?x, Serotonin receptors)",
+          "s_int": 0.632299,
+          "c_int": 0.230769,
+          "s_ext": 1.0
+        },
+        {
+          "rule_id": "R_A_57226",
+          "shape": "shape-a",
+          "formula": "CompoundBindsGene(Isoprenaline, ?x) ==> GeneInPathway(?x, Metabolism)",
+          "s_int": 0.049827,
+          "c_int": 0.333333,
+          "s_ext": 0.4
+        },
+        {
+          "rule_id": "R_A_69967",
+          "shape": "shape-a",
+          "formula": "GeneInPathway(?x, BCR signaling pathway) ==> GeneInPathway(?x, Fc epsilon receptor (FCERI) signaling)",
+          "s_int": 0.916066,
+          "c_int": 0.411765,
+          "s_ext": 1.0
+        }
+      ],
+      "acs_id": "ACS_1"
+    },
+    {
+      "size": 7,
+      "tier": "multi-step-acs",
+      "is_active_acs": false,
+      "has_ground_closure": false,
+      "directly_food_bootstrapped": true,
+      "rules": [
+        "R_A_106470",
+        "R_A_64801",
+        "R_A_72595",
+        "R_A_84556",
+        "R_A_90816",
+        "R_A_92537",
+        "R_A_93064"
+      ],
+      "rule_shapes": [
+        "shape-a"
+      ],
+      "relations": [
+        "DiseaseAssociatesGene",
+        "GeneInPathway"
+      ],
+      "activity": {
+        "min_rule_firings": 1,
+        "total_firings": 11,
+        "internal_trigger_edges": 7,
+        "min_trigger_edge_flux": 1,
+        "active_ticks": 7,
+        "first_fire_tick": 5,
+        "birth_tick": 11,
+        "last_tick": 11,
+        "lifespan_ticks": 1,
+        "cyclic_feedback_events": 2,
+        "refire_events": 0,
+        "rule_firings": {
+          "R_A_106470": 1,
+          "R_A_64801": 1,
+          "R_A_72595": 1,
+          "R_A_84556": 2,
+          "R_A_90816": 3,
+          "R_A_92537": 1,
+          "R_A_93064": 2
+        }
+      },
+      "ground_closure": {
+        "ground_scc_count": 0,
+        "largest_ground_scc_size": 0,
+        "sample_ground_molecules": []
+      },
+      "downstream_tail_size": 27,
+      "downstream_tail_rules": [
+        "R_A_115442",
+        "R_A_117014",
+        "R_A_117057",
+        "R_A_117096",
+        "R_A_123493",
+        "R_A_131565",
+        "R_A_55857",
+        "R_A_55912",
+        "R_A_64753",
+        "R_A_64774",
+        "R_A_64872",
+        "R_A_64887",
+        "R_A_72589",
+        "R_A_72628",
+        "R_A_74084",
+        "R_A_84479",
+        "R_A_84486",
+        "R_A_90673",
+        "R_A_90691",
+        "R_A_90725",
+        "R_A_90777",
+        "R_A_90945",
+        "R_A_91340",
+        "R_A_92499",
+        "R_A_92598"
+      ],
+      "derived_molecules_total": 1,
+      "derived_molecules_by_rel": {
+        "GeneInPathway": 1
+      },
+      "food_molecules_revised": 10,
+      "minimal_irrrafs": [],
+      "rules_detail": [
+        {
+          "rule_id": "R_A_106470",
+          "shape": "shape-a",
+          "formula": "GeneInPathway(?x, Rac1/Pak1/p38/MMP-2 pathway) ==> GeneInPathway(?x, Signaling by GPCR)",
+          "s_int": 0.108025,
+          "c_int": 0.375,
+          "s_ext": 0.333333
+        },
+        {
+          "rule_id": "R_A_64801",
+          "shape": "shape-a",
+          "formula": "DiseaseAssociatesGene(hypertension, ?x) ==> GeneInPathway(?x, DAP12 interactions)",
+          "s_int": 0.310075,
+          "c_int": 0.906542,
+          "s_ext": 0.051546
+        },
+        {
+          "rule_id": "R_A_72595",
+          "shape": "shape-a",
+          "formula": "GeneInPathway(?x, DAP12 interactions) ==> GeneInPathway(?x, Signaling by PDGF)",
+          "s_int": 1.0,
+          "c_int": 0.333333,
+          "s_ext": 1.0
+        },
+        {
+          "rule_id": "R_A_84556",
+          "shape": "shape-a",
+          "formula": "GeneInPathway(?x, NGF signalling via TRKA from the plasma membrane) ==> GeneInPathway(?x, Rac1/Pak1/p38/MMP-2 pathway)",
+          "s_int": 0.420535,
+          "c_int": 0.411765,
+          "s_ext": 0.285714
+        },
+        {
+          "rule_id": "R_A_90816",
+          "shape": "shape-a",
+          "formula": "GeneInPathway(?x, Signaling Pathways) ==> GeneInPathway(?x, NGF signalling via TRKA from the plasma membrane)",
+          "s_int": 0.467557,
+          "c_int": 0.852941,
+          "s_ext": 0.12069
+        },
+        {
+          "rule_id": "R_A_92537",
+          "shape": "shape-a",
+          "formula": "GeneInPathway(?x, Signaling by GPCR) ==> DiseaseAssociatesGene(hypertension, ?x)",
+          "s_int": 0.163285,
+          "c_int": 0.818182,
+          "s_ext": 0.622222
+        },
+        {
+          "rule_id": "R_A_93064",
+          "shape": "shape-a",
+          "formula": "GeneInPathway(?x, Signaling by PDGF) ==> GeneInPathway(?x, Signaling Pathways)",
+          "s_int": 0.109933,
+          "c_int": 0.333333,
+          "s_ext": 1.0
+        }
+      ],
+      "acs_id": "ACS_2"
+    }
+  ],
+  "top_ground_molecule_sccs": [
+    {
+      "size": 20,
+      "relations": [
+        "DiseaseAssociatesGene",
+        "GeneInPathway"
+      ],
+      "molecules": [
+        "DiseaseAssociatesGene(hypertension, PIK3R1)",
+        "GeneInPathway(EGFR, NGF signalling via TRKA from the plasma membrane)",
+        "GeneInPathway(EGFR, Signaling by NGF)",
+        "GeneInPathway(EGFR, Signaling by VEGF)",
+        "GeneInPathway(EGFR, Bladder Cancer)",
+        "GeneInPathway(PTK2B, Signaling Pathways)",
+        "GeneInPathway(PIK3R1, DAP12 interactions)",
+        "GeneInPathway(PIK3R1, DAP12 signaling)",
+        "GeneInPathway(PIK3R1, ErbB1 downstream signaling)",
+        "GeneInPathway(PIK3R1, GPCR downstream signaling)"
+      ]
+    },
+    {
+      "size": 10,
+      "relations": [
+        "CompoundBindsGene",
+        "GeneInPathway"
+      ],
+      "molecules": [
+        "CompoundBindsGene(Nicardipine, CALM1)",
+        "GeneInPathway(CALM1, Activation of NMDA receptor upon glutamate binding and postsynaptic events)",
+        "GeneInPathway(CALM1, BCR signaling pathway)",
+        "GeneInPathway(CALM1, Downstream signaling in na\u00efve CD8+ T cells)",
+        "GeneInPathway(CALM1, Downstream signaling of activated FGFR)",
+        "GeneInPathway(CALM1, Fc epsilon receptor (FCERI) signaling)",
+        "GeneInPathway(CALM1, Neurotransmitter Receptor Binding And Downstream Transmission In The Postsynaptic Cell)",
+        "GeneInPathway(CALM1, Signaling by EGFR in Cancer)",
+        "GeneInPathway(CALM1, Signaling by FGFR)",
+        "GeneInPathway(CALM1, Alzheimers Disease)"
+      ]
+    },
+    {
+      "size": 7,
+      "relations": [
+        "CompoundBindsGene",
+        "DiseaseAssociatesGene",
+        "GeneInPathway",
+        "Treats"
+      ],
+      "molecules": [
+        "CompoundBindsGene(Felodipine, CALM1)",
+        "CompoundBindsGene(Bepridil, CALM1)",
+        "DiseaseAssociatesGene(hypertension, CALM1)",
+        "GeneInPathway(CALM1, Hemostasis)",
+        "GeneInPathway(CALM1, Signaling by EGFR)",
+        "GeneInPathway(CALM1, Signaling by FGFR in disease)",
+        "Treats(Felodipine, hypertension)"
+      ]
+    },
+    {
+      "size": 6,
+      "relations": [
+        "CompoundBindsGene",
+        "GeneInPathway"
+      ],
+      "molecules": [
+        "CompoundBindsGene(Diltiazem, ABCB1)",
+        "CompoundBindsGene(Carbamazepine, ABCB1)",
+        "CompoundBindsGene(Enalapril, ABCB1)",
+        "CompoundBindsGene(Nicardipine, ABCB1)",
+        "CompoundBindsGene(Dexamethasone, ABCB1)",
+        "GeneInPathway(ABCB1, Metabolism of lipids and lipoproteins)"
+      ]
+    },
+    {
+      "size": 6,
+      "relations": [
+        "GeneInPathway"
+      ],
+      "molecules": [
+        "GeneInPathway(CALM2, DAP12 signaling)",
+        "GeneInPathway(CALM2, Downstream signaling of activated FGFR)",
+        "GeneInPathway(CALM2, Signaling by EGFR)",
+        "GeneInPathway(CALM2, Signaling by EGFR in Cancer)",
+        "GeneInPathway(CALM2, Signaling by ERBB2)",
+        "GeneInPathway(CALM2, Endothelin Pathways)"
+      ]
+    },
+    {
+      "size": 5,
+      "relations": [
+        "CompoundResembles"
+      ],
+      "molecules": [
+        "CompoundResembles(Betamethasone, Fluocinolone Acetonide)",
+        "CompoundResembles(Betamethasone, Prednisolone)",
+        "CompoundResembles(Betamethasone, Clobetasol propionate)",
+        "CompoundResembles(Betamethasone, Budesonide)",
+        "CompoundResembles(Prednisolone, Fluocinolone Acetonide)"
+      ]
+    },
+    {
+      "size": 5,
+      "relations": [
+        "GeneInPathway"
+      ],
+      "molecules": [
+        "GeneInPathway(ADRA1A, Amine ligand-binding receptors)",
+        "GeneInPathway(ADRA2A, Amine ligand-binding receptors)",
+        "GeneInPathway(ADRA2B, Amine ligand-binding receptors)",
+        "GeneInPathway(HTR2B, Amine ligand-binding receptors)",
+        "GeneInPathway(OPRD1, Amine ligand-binding receptors)"
+      ]
+    },
+    {
+      "size": 4,
+      "relations": [
+        "CompoundBindsGene",
+        "DiseaseAssociatesGene",
+        "GeneInPathway"
+      ],
+      "molecules": [
+        "CompoundBindsGene(Cholecalciferol, VDR)",
+        "CompoundBindsGene(Dexamethasone, VDR)",
+        "DiseaseAssociatesGene(epilepsy syndrome, VDR)",
+        "GeneInPathway(VDR, Endogenous sterols)"
+      ]
+    },
+    {
+      "size": 4,
+      "relations": [
+        "CompoundBindsGene",
+        "GeneInPathway"
+      ],
+      "molecules": [
+        "CompoundBindsGene(Indomethacin, PTGS2)",
+        "CompoundBindsGene(Doxazosin, PTGS2)",
+        "CompoundBindsGene(Salicylic acid, PTGS2)",
+        "GeneInPathway(PTGS2, Metabolism of lipids and lipoproteins)"
+      ]
+    },
+    {
+      "size": 4,
+      "relations": [
+        "CompoundBindsGene",
+        "GeneInPathway"
+      ],
+      "molecules": [
+        "CompoundBindsGene(Nicardipine, CALM2)",
+        "CompoundBindsGene(Nifedipine, CALM2)",
+        "GeneInPathway(CALM2, Signaling by FGFR)",
+        "GeneInPathway(CALM2, G Protein Signaling Pathways)"
+      ]
+    }
+  ],
+  "outputs": {
+    "acs_report_json": "/home/manhin/Dev/semantic-chemistry/data/hetionet/benchmarks/pilot-6d-full_chamber_s42/rq1_whole_extensional/acs_report.json",
+    "acs_atoms_metta": null
+  }
+}

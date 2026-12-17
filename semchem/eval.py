@@ -657,7 +657,11 @@ def build_pettachainer_bench_metta(
             if first_call:
                 seed_bind = (
                     f"        ($seeds (collapse (match &kb ($type ({kb_name} MAIN Nil) $prf $tv) "
-                    f"($type ({kb_name} MAIN Nil) $prf $tv))))\n"
+                    f"(if (is-ground $type) "
+                    f"(if (head-is-member? $type (Implication BiImplication ForAll Exists "
+                    f"ExistsJudgment ExistentialAlternatives ExistentialClaim And Or Not)) "
+                    f"(empty) ($type ({kb_name} MAIN Nil) $prf $tv)) "
+                    f"(empty)))))\n"
                     f"        ($changed (forward-chain {delta} {kb_name} $seeds))\n"
                 )
                 first_call = False
@@ -796,6 +800,7 @@ def run_pettachainer_benchmark(
     stack_limit: str = "8g",
     ulimit_v_kb: int = 16000000,
     timeout_sec: int = 1800,
+    allow_partial_on_timeout: bool = False,
 ) -> dict[str, Any]:
     """Generate, execute, and evaluate a multi-checkpoint PeTTaChainer benchmark run."""
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -842,6 +847,8 @@ def run_pettachainer_benchmark(
 
     t0 = time.time()
     peak_rss_mb: float | None = None
+    timed_out = False
+    exit_code = -1
     with stdout_path.open("w", encoding="utf-8") as f_out, stderr_path.open("w", encoding="utf-8") as f_err:
         proc = subprocess.Popen(popen_args, stdout=f_out, stderr=f_err, env=env)
         deadline = t0 + timeout_sec
@@ -850,30 +857,30 @@ def run_pettachainer_benchmark(
                 wpid, status, rusage = os.wait4(proc.pid, os.WNOHANG)
                 if wpid == proc.pid:
                     exit_code = os.waitstatus_to_exitcode(status)
+                    proc.returncode = exit_code
                     peak_rss_mb = round(float(rusage.ru_maxrss) / 1024.0, 2)
                     break
                 if time.time() > deadline:
+                    timed_out = True
                     proc.kill()
                     _, _, rusage = os.wait4(proc.pid, 0)
+                    exit_code = -9
+                    proc.returncode = exit_code
                     peak_rss_mb = round(float(rusage.ru_maxrss) / 1024.0, 2)
-                    raise TimeoutError(f"PeTTaChainer {mode} benchmark timed out after {timeout_sec}s")
+                    break
                 time.sleep(0.05)
         else:
             try:
                 exit_code = proc.wait(timeout=timeout_sec)
-            except subprocess.TimeoutExpired as exc:
+            except subprocess.TimeoutExpired:
+                timed_out = True
                 proc.kill()
                 proc.wait()
-                raise TimeoutError(f"PeTTaChainer {mode} benchmark timed out after {timeout_sec}s") from exc
+                exit_code = -9
 
     total_wall_sec = round(time.time() - t0, 3)
     stdout_text = stdout_path.read_text(encoding="utf-8", errors="replace")
     stderr_text = stderr_path.read_text(encoding="utf-8", errors="replace")
-    if exit_code != 0:
-        raise RuntimeError(
-            f"PeTTaChainer {mode} run failed (exit={exit_code}, rss_mb={peak_rss_mb}):\n"
-            f"STDERR:\n{stderr_text[-2000:]}\nSTDOUT tail:\n{stdout_text[-1000:]}"
-        )
 
     parsed = parse_pettachainer_bench_stdout(stdout_text, mode=mode)
     evaluated_checkpoints: list[dict[str, Any]] = []
@@ -888,8 +895,20 @@ def run_pettachainer_benchmark(
             }
         )
 
+    run_status = "timed_out" if timed_out else ("ok" if exit_code == 0 else "error")
+    error_msg: str | None = None
+    if timed_out:
+        error_msg = f"PeTTaChainer {mode} benchmark timed out after {timeout_sec}s"
+    elif exit_code != 0:
+        error_msg = (
+            f"PeTTaChainer {mode} run failed (exit={exit_code}, rss_mb={peak_rss_mb}):\n"
+            f"STDERR:\n{stderr_text[-2000:]}\nSTDOUT tail:\n{stdout_text[-1000:]}"
+        )
+
     result = {
         "mode": mode,
+        "status": run_status,
+        "error": error_msg,
         "exit_code": exit_code,
         "total_wall_sec": total_wall_sec,
         "peak_rss_mb": peak_rss_mb,
@@ -902,4 +921,9 @@ def run_pettachainer_benchmark(
         },
     }
     (out_dir / f"pc_{mode}_result.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
+
+    if timed_out and not allow_partial_on_timeout:
+        raise TimeoutError(error_msg)
+    if exit_code != 0 and not timed_out:
+        raise RuntimeError(error_msg)
     return result

@@ -1,0 +1,120 @@
+{
+  "events_source": "/home/manhin/Dev/semantic-chemistry/data/hetionet/benchmarks/option-a1_s42/rq2_qf_softmax_B374/N_Disease_DOID_2841/events.jsonl",
+  "config": {
+    "activity_threshold": 2,
+    "min_effective_delta": 0.0001,
+    "track_tick_births": true,
+    "max_irrrafs": 0,
+    "export_metta": false
+  },
+  "log_summary": {
+    "total_events": 60,
+    "max_tick": 15,
+    "unique_rules_observed": 45,
+    "observed_food_molecules": 94,
+    "food_reachable_molecules": 129,
+    "food_grounded_events": 60,
+    "ungrounded_events_filtered": 0
+  },
+  "raf_summary": {
+    "seeded_maxraf_rule_count": 4,
+    "strict_raw_food_maxraf_rule_count": 4,
+    "maxraf_core_rule_count": 2,
+    "maxraf_downstream_tail_rule_count": 2,
+    "candidate_scc_count": 1,
+    "active_acs_count": 0,
+    "largest_candidate_scc_size": 2,
+    "largest_active_acs_size": 0,
+    "candidates_by_tier": {
+      "trivial-2cycle": 1
+    },
+    "ground_molecule_scc_count": 0,
+    "ground_molecule_scc_sizes": []
+  },
+  "birth_timeline": [
+    {
+      "tick": 11,
+      "event": "birth",
+      "size": 2,
+      "rules": [
+        "R_A_14649",
+        "R_C_3"
+      ]
+    }
+  ],
+  "candidates": [
+    {
+      "size": 2,
+      "tier": "trivial-2cycle",
+      "is_active_acs": false,
+      "has_ground_closure": false,
+      "directly_food_bootstrapped": true,
+      "rules": [
+        "R_A_14649",
+        "R_C_3"
+      ],
+      "rule_shapes": [
+        "shape-a",
+        "shape-c"
+      ],
+      "relations": [
+        "CompoundResembles"
+      ],
+      "activity": {
+        "min_rule_firings": 1,
+        "total_firings": 8,
+        "internal_trigger_edges": 2,
+        "min_trigger_edge_flux": 1,
+        "active_ticks": 7,
+        "first_fire_tick": 5,
+        "birth_tick": 11,
+        "last_tick": 15,
+        "lifespan_ticks": 5,
+        "cyclic_feedback_events": 0,
+        "refire_events": 0,
+        "rule_firings": {
+          "R_A_14649": 1,
+          "R_C_3": 7
+        }
+      },
+      "ground_closure": {
+        "ground_scc_count": 0,
+        "largest_ground_scc_size": 0,
+        "sample_ground_molecules": []
+      },
+      "downstream_tail_size": 2,
+      "downstream_tail_rules": [
+        "R_A_14748",
+        "R_A_16906"
+      ],
+      "derived_molecules_total": 0,
+      "derived_molecules_by_rel": {},
+      "food_molecules_revised": 8,
+      "minimal_irrrafs": [],
+      "rules_detail": [
+        {
+          "rule_id": "R_A_14649",
+          "shape": "shape-a",
+          "formula": "CompoundResembles(?x, Mometasone) ==> CompoundResembles(?x, Fluocinolone Acetonide)",
+          "s_int": 0.928676,
+          "c_int": 0.6,
+          "s_ext": 0.8
+        },
+        {
+          "rule_id": "R_C_3",
+          "shape": "shape-c",
+          "formula": "CompoundResembles(?x, ?z1) ^ CompoundResembles(?z1, ?y) ==> CompoundResembles(?x, ?y)",
+          "s_int": 0.803942,
+          "c_int": 0.991319,
+          "s_ext": 0.502627
+        }
+      ],
+      "acs_id": "ACS_1"
+    }
+  ],
+  "top_ground_molecule_sccs": [],
+  "outputs": {
+    "acs_report_json": "/home/manhin/Dev/semantic-chemistry/data/hetionet/benchmarks/option-a1_s42/rq2_qf_softmax_B374/N_Disease_DOID_2841/acs_report.json",
+    "acs_atoms_metta": null
+  }
+}

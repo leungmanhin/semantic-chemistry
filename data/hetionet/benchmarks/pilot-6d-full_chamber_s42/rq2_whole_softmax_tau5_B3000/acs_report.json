@@ -1,0 +1,560 @@
+{
+  "events_source": "/home/manhin/Dev/semantic-chemistry/data/hetionet/benchmarks/pilot-6d-full_chamber_s42/rq2_whole_softmax_tau5_B3000/events.jsonl",
+  "config": {
+    "activity_threshold": 2,
+    "min_effective_delta": 0.0001,
+    "track_tick_births": true,
+    "max_irrrafs": 0,
+    "export_metta": false
+  },
+  "log_summary": {
+    "total_events": 3000,
+    "max_tick": 15,
+    "unique_rules_observed": 2762,
+    "observed_food_molecules": 924,
+    "food_reachable_molecules": 3568,
+    "food_grounded_events": 3000,
+    "ungrounded_events_filtered": 0
+  },
+  "raf_summary": {
+    "seeded_maxraf_rule_count": 111,
+    "strict_raw_food_maxraf_rule_count": 81,
+    "maxraf_core_rule_count": 15,
+    "maxraf_downstream_tail_rule_count": 96,
+    "candidate_scc_count": 1,
+    "active_acs_count": 0,
+    "largest_candidate_scc_size": 15,
+    "largest_active_acs_size": 0,
+    "candidates_by_tier": {
+      "multi-step-acs": 1
+    },
+    "ground_molecule_scc_count": 10,
+    "ground_molecule_scc_sizes": [
+      7,
+      5,
+      4,
+      4,
+      3,
+      3,
+      3,
+      2,
+      2,
+      2
+    ]
+  },
+  "birth_timeline": [
+    {
+      "tick": 3,
+      "event": "birth",
+      "size": 1,
+      "rules": [
+        "R_C_3"
+      ]
+    },
+    {
+      "tick": 4,
+      "event": "birth",
+      "size": 2,
+      "rules": [
+        "R_C_12",
+        "R_C_4"
+      ]
+    },
+    {
+      "tick": 6,
+      "event": "growth",
+      "from_size": 2,
+      "to_size": 3,
+      "added_rules": [
+        "R_A_40449"
+      ],
+      "rules": [
+        "R_A_40449",
+        "R_C_12",
+        "R_C_4"
+      ]
+    },
+    {
+      "tick": 7,
+      "event": "merge",
+      "merged_count": 2,
+      "from_sizes": [
+        3,
+        1
+      ],
+      "to_size": 6,
+      "added_rules": [
+        "R_C_1",
+        "R_C_11"
+      ],
+      "rules": [
+        "R_A_40449",
+        "R_C_1",
+        "R_C_11",
+        "R_C_12",
+        "R_C_3",
+        "R_C_4"
+      ]
+    },
+    {
+      "tick": 9,
+      "event": "growth",
+      "from_size": 6,
+      "to_size": 9,
+      "added_rules": [
+        "R_A_25429",
+        "R_A_8545",
+        "R_C_10"
+      ],
+      "rules": [
+        "R_A_25429",
+        "R_A_40449",
+        "R_A_8545",
+        "R_C_1",
+        "R_C_10",
+        "R_C_11",
+        "R_C_12",
+        "R_C_3",
+        "R_C_4"
+      ]
+    },
+    {
+      "tick": 11,
+      "event": "growth",
+      "from_size": 9,
+      "to_size": 12,
+      "added_rules": [
+        "R_A_110251",
+        "R_A_20677",
+        "R_A_40426"
+      ],
+      "rules": [
+        "R_A_110251",
+        "R_A_20677",
+        "R_A_25429",
+        "R_A_40426",
+        "R_A_40449",
+        "R_A_8545",
+        "R_C_1",
+        "R_C_10",
+        "R_C_11",
+        "R_C_12",
+        "R_C_3",
+        "R_C_4"
+      ]
+    },
+    {
+      "tick": 12,
+      "event": "growth",
+      "from_size": 12,
+      "to_size": 13,
+      "added_rules": [
+        "R_A_7969"
+      ],
+      "rules": [
+        "R_A_110251",
+        "R_A_20677",
+        "R_A_25429",
+        "R_A_40426",
+        "R_A_40449",
+        "R_A_7969",
+        "R_A_8545",
+        "R_C_1",
+        "R_C_10",
+        "R_C_11",
+        "R_C_12",
+        "R_C_3",
+        "R_C_4"
+      ]
+    },
+    {
+      "tick": 14,
+      "event": "growth",
+      "from_size": 13,
+      "to_size": 15,
+      "added_rules": [
+        "R_A_14006",
+        "R_A_17373"
+      ],
+      "rules": [
+        "R_A_110251",
+        "R_A_14006",
+        "R_A_17373",
+        "R_A_20677",
+        "R_A_25429",
+        "R_A_40426",
+        "R_A_40449",
+        "R_A_7969",
+        "R_A_8545",
+        "R_C_1",
+        "R_C_10",
+        "R_C_11",
+        "R_C_12",
+        "R_C_3",
+        "R_C_4"
+      ]
+    }
+  ],
+  "candidates": [
+    {
+      "size": 15,
+      "tier": "multi-step-acs",
+      "is_active_acs": false,
+      "has_ground_closure": false,
+      "directly_food_bootstrapped": false,
+      "rules": [
+        "R_A_110251",
+        "R_A_14006",
+        "R_A_17373",
+        "R_A_20677",
+        "R_A_25429",
+        "R_A_40426",
+        "R_A_40449",
+        "R_A_7969",
+        "R_A_8545",
+        "R_C_1",
+        "R_C_10",
+        "R_C_11",
+        "R_C_12",
+        "R_C_3",
+        "R_C_4"
+      ],
+      "rule_shapes": [
+        "shape-a",
+        "shape-c"
+      ],
+      "relations": [
+        "ClassIncludes",
+        "CompoundBindsGene",
+        "CompoundResembles",
+        "DiseaseAssociatesGene",
+        "GeneInPathway",
+        "Treats"
+      ],
+      "activity": {
+        "min_rule_firings": 1,
+        "total_firings": 176,
+        "internal_trigger_edges": 24,
+        "min_trigger_edge_flux": 1,
+        "active_ticks": 15,
+        "first_fire_tick": 1,
+        "birth_tick": 3,
+        "last_tick": 15,
+        "lifespan_ticks": 13,
+        "cyclic_feedback_events": 1,
+        "refire_events": 0,
+        "rule_firings": {
+          "R_A_110251": 1,
+          "R_A_14006": 1,
+          "R_A_17373": 1,
+          "R_A_20677": 1,
+          "R_A_25429": 1,
+          "R_A_40426": 1,
+          "R_A_40449": 1,
+          "R_A_7969": 1,
+          "R_A_8545": 1,
+          "R_C_1": 4,
+          "R_C_10": 5,
+          "R_C_11": 27,
+          "R_C_12": 76,
+          "R_C_3": 30,
+          "R_C_4": 25
+        }
+      },
+      "ground_closure": {
+        "ground_scc_count": 0,
+        "largest_ground_scc_size": 0,
+        "sample_ground_molecules": []
+      },
+      "downstream_tail_size": 96,
+      "downstream_tail_rules": [
+        "R_A_106236",
+        "R_A_106286",
+        "R_A_108438",
+        "R_A_109349",
+        "R_A_111068",
+        "R_A_12145",
+        "R_A_12181",
+        "R_A_122418",
+        "R_A_12271",
+        "R_A_12377",
+        "R_A_124232",
+        "R_A_124312",
+        "R_A_124760",
+        "R_A_12535",
+        "R_A_131695",
+        "R_A_131783",
+        "R_A_13615",
+        "R_A_13652",
+        "R_A_13902",
+        "R_A_13992",
+        "R_A_14451",
+        "R_A_15217",
+        "R_A_16420",
+        "R_A_16431",
+        "R_A_17094"
+      ],
+      "derived_molecules_total": 150,
+      "derived_molecules_by_rel": {
+        "CompoundResembles": 96,
+        "CompoundBindsGene": 49,
+        "Treats": 3,
+        "ClassIncludes": 1,
+        "GeneInPathway": 1
+      },
+      "food_molecules_revised": 26,
+      "minimal_irrrafs": [],
+      "rules_detail": [
+        {
+          "rule_id": "R_A_110251",
+          "shape": "shape-a",
+          "formula": "GeneInPathway(?x, Hypothetical Network for Drug Addiction) ==> CompoundBindsGene(Isradipine, ?x)",
+          "s_int": 0.018283,
+          "c_int": 0.444444,
+          "s_ext": 0.0
+        },
+        {
+          "rule_id": "R_A_14006",
+          "shape": "shape-a",
+          "formula": "CompoundResembles(?x, Betaxolol) ==> CompoundResembles(?x, Triamcinolone)",
+          "s_int": 0.007392,
+          "c_int": 0.333333,
+          "s_ext": 0.0
+        },
+        {
+          "rule_id": "R_A_17373",
+          "shape": "shape-a",
+          "formula": "CompoundResembles(?x, Triamcinolone) ==> CompoundResembles(?x, Calcitriol)",
+          "s_int": 0.024653,
+          "c_int": 0.6,
+          "s_ext": 0.0
+        },
+        {
+          "rule_id": "R_A_20677",
+          "shape": "shape-a",
+          "formula": "CompoundResembles(?x, Methylprednisolone) ==> CompoundResembles(?x, Betaxolol)",
+          "s_int": 0.001217,
+          "c_int": 0.583333,
+          "s_ext": 0.0
+        },
+        {
+          "rule_id": "R_A_25429",
+          "shape": "shape-a",
+          "formula": "Treats(?x, psoriasis) ==> CompoundResembles(?x, Clobetasol propionate)",
+          "s_int": 0.775269,
+          "c_int": 0.642857,
+          "s_ext": 0.444444
+        },
+        {
+          "rule_id": "R_A_40426",
+          "shape": "shape-a",
+          "formula": "CompoundBindsGene(Propranolol, ?x) ==> GeneInPathway(?x, Hypothetical Network for Drug Addiction)",
+          "s_int": 0.001652,
+          "c_int": 0.473684,
+          "s_ext": 0.0
+        },
+        {
+          "rule_id": "R_A_40449",
+          "shape": "shape-a",
+          "formula": "CompoundBindsGene(Propranolol, ?x) ==> CompoundBindsGene(Salicylic acid, ?x)",
+          "s_int": 0.136998,
+          "c_int": 0.473684,
+          "s_ext": 0.111111
+        },
+        {
+          "rule_id": "R_A_7969",
+          "shape": "shape-a",
+          "formula": "CompoundBindsGene(?x, CXCL8) ==> CompoundResembles(?x, Mometasone)",
+          "s_int": 0.020028,
+          "c_int": 0.230769,
+          "s_ext": 0.0
+        },
+        {
+          "rule_id": "R_A_8545",
+          "shape": "shape-a",
+          "formula": "CompoundBindsGene(?x, ABCC1) ==> ClassIncludes(Serotonin 1d Receptor Agonists, ?x)",
+          "s_int": 0.031199,
+          "c_int": 0.411765,
+          "s_ext": 0.0
+        },
+        {
+          "rule_id": "R_C_1",
+          "shape": "shape-c",
+          "formula": "CompoundResembles(?x, ?z1) ^ Treats(?z1, ?y) ==> Treats(?x, ?y)",
+          "s_int": 0.833383,
+          "c_int": 0.945946,
+          "s_ext": 0.508571
+        },
+        {
+          "rule_id": "R_C_10",
+          "shape": "shape-c",
+          "formula": "ClassIncludes(?z1, ?x) ^ ClassIncludes(?z1, ?y) ==> CompoundResembles(?x, ?y)",
+          "s_int": 0.417096,
+          "c_int": 0.986376,
+          "s_ext": 0.320442
+        },
+        {
+          "rule_id": "R_C_11",
+          "shape": "shape-c",
+          "formula": "Treats(?x, ?z1) ^ DiseaseAssociatesGene(?z1, ?y) ==> CompoundBindsGene(?x, ?y)",
+          "s_int": 0.404504,
+          "c_int": 0.998779,
+          "s_ext": 0.038382
+        },
+        {
+          "rule_id": "R_C_12",
+          "shape": "shape-c",
+          "formula": "CompoundBindsGene(?x, ?z1) ^ CompoundBindsGene(?y, ?z1) ==> CompoundResembles(?x, ?y)",
+          "s_int": 0.36914,
+          "c_int": 0.998936,
+          "s_ext": 0.064949
+        },
+        {
+          "rule_id": "R_C_3",
+          "shape": "shape-c",
+          "formula": "CompoundResembles(?x, ?z1) ^ CompoundResembles(?z1, ?y) ==> CompoundResembles(?x, ?y)",
+          "s_int": 0.803942,
+          "c_int": 0.991319,
+          "s_ext": 0.502627
+        },
+        {
+          "rule_id": "R_C_4",
+          "shape": "shape-c",
+          "formula": "CompoundResembles(?x, ?z1) ^ CompoundBindsGene(?z1, ?y) ==> CompoundBindsGene(?x, ?y)",
+          "s_int": 0.782171,
+          "c_int": 0.993961,
+          "s_ext": 0.286148
+        }
+      ],
+      "acs_id": "ACS_1"
+    }
+  ],
+  "top_ground_molecule_sccs": [
+    {
+      "size": 7,
+      "relations": [
+        "CompoundBindsGene",
+        "GeneInPathway"
+      ],
+      "molecules": [
+        "CompoundBindsGene(Dexamethasone, VEGFA)",
+        "GeneInPathway(VEGFA, Downstream signaling of activated FGFR)",
+        "GeneInPathway(VEGFA, Platelet degranulation)",
+        "GeneInPathway(VEGFA, Response to elevated platelet cytosolic Ca2+)",
+        "GeneInPathway(VEGFA, Integrated Breast Cancer Pathway)",
+        "GeneInPathway(VEGFA, Alzheimers Disease)",
+        "GeneInPathway(VEGFA, Quercetin and Nf-kB/ AP-1 Induced Cell Apoptosis)"
+      ]
+    },
+    {
+      "size": 5,
+      "relations": [
+        "CompoundBindsGene",
+        "GeneInPathway"
+      ],
+      "molecules": [
+        "CompoundBindsGene(Acetylsalicylic acid, COMT)",
+        "CompoundBindsGene(Phenobarbital, COMT)",
+        "GeneInPathway(COMT, FGF signaling pathway)",
+        "GeneInPathway(COMT, SLC-mediated transmembrane transport)",
+        "GeneInPathway(COMT, Signaling events mediated by VEGFR1 and VEGFR2)"
+      ]
+    },
+    {
+      "size": 4,
+      "relations": [
+        "CompoundBindsGene",
+        "GeneInPathway"
+      ],
+      "molecules": [
+        "CompoundBindsGene(Clobazam, ABCB1)",
+        "CompoundBindsGene(Sumatriptan, ABCB1)",
+        "GeneInPathway(ABCB1, Arachidonic acid metabolism)",
+        "GeneInPathway(ABCB1, Metabolism)"
+      ]
+    },
+    {
+      "size": 4,
+      "relations": [
+        "GeneInPathway"
+      ],
+      "molecules": [
+        "GeneInPathway(VEGFA, Fc epsilon receptor (FCERI) signaling)",
+        "GeneInPathway(VEGFA, Regulation of insulin secretion)",
+        "GeneInPathway(VEGFA, Signaling by PDGF)",
+        "GeneInPathway(VEGFA, VEGFA-VEGFR2 Pathway)"
+      ]
+    },
+    {
+      "size": 3,
+      "relations": [
+        "CompoundBindsGene",
+        "CompoundResembles"
+      ],
+      "molecules": [
+        "CompoundBindsGene(Prednisone, HTR1D)",
+        "CompoundResembles(Prednisone, Triamcinolone)",
+        "CompoundResembles(Prednisone, Mometasone)"
+      ]
+    },
+    {
+      "size": 3,
+      "relations": [
+        "CompoundBindsGene",
+        "GeneInPathway"
+      ],
+      "molecules": [
+        "CompoundBindsGene(Frovatriptan, HTR1B)",
+        "GeneInPathway(HTR1B, Interaction between L1 and Ankyrins)",
+        "GeneInPathway(HTR1B, Signaling by EGFR)"
+      ]
+    },
+    {
+      "size": 3,
+      "relations": [
+        "GeneInPathway"
+      ],
+      "molecules": [
+        "GeneInPathway(CHRM3, Calcium Regulation in the Cardiac Cell)",
+        "GeneInPathway(GABBR1, Calcium Regulation in the Cardiac Cell)",
+        "GeneInPathway(GABRB3, Calcium Regulation in the Cardiac Cell)"
+      ]
+    },
+    {
+      "size": 2,
+      "relations": [
+        "CompoundBindsGene",
+        "GeneInPathway"
+      ],
+      "molecules": [
+        "CompoundBindsGene(Amlodipine, CYP3A5)",
+        "GeneInPathway(CYP3A5, Interaction between L1 and Ankyrins)"
+      ]
+    },
+    {
+      "size": 2,
+      "relations": [
+        "CompoundBindsGene"
+      ],
+      "molecules": [
+        "CompoundBindsGene(Nisoldipine, CYP1A1)",
+        "CompoundBindsGene(Isoprenaline, CYP1A1)"
+      ]
+    },
+    {
+      "size": 2,
+      "relations": [
+        "CompoundBindsGene",
+        "DiseaseAssociatesGene"
+      ],
+      "molecules": [
+        "CompoundBindsGene(Hydrochlorothiazide, PPARA)",
+        "DiseaseAssociatesGene(hypertension, PPARA)"
+      ]
+    }
+  ],
+  "outputs": {
+    "acs_report_json": "/home/manhin/Dev/semantic-chemistry/data/hetionet/benchmarks/pilot-6d-full_chamber_s42/rq2_whole_softmax_tau5_B3000/acs_report.json",
+    "acs_atoms_metta": null
+  }
+}

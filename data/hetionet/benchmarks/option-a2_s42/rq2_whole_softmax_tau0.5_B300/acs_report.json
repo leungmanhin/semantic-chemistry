@@ -1,0 +1,1191 @@
+{
+  "events_source": "/home/manhin/Dev/semantic-chemistry/data/hetionet/benchmarks/option-a2_s42/rq2_whole_softmax_tau0.5_B300/events.jsonl",
+  "config": {
+    "activity_threshold": 2,
+    "min_effective_delta": 0.0001,
+    "track_tick_births": true,
+    "max_irrrafs": 0,
+    "export_metta": false
+  },
+  "log_summary": {
+    "total_events": 300,
+    "max_tick": 15,
+    "unique_rules_observed": 197,
+    "observed_food_molecules": 149,
+    "food_reachable_molecules": 175,
+    "food_grounded_events": 300,
+    "ungrounded_events_filtered": 0
+  },
+  "raf_summary": {
+    "seeded_maxraf_rule_count": 137,
+    "strict_raw_food_maxraf_rule_count": 137,
+    "maxraf_core_rule_count": 61,
+    "maxraf_downstream_tail_rule_count": 76,
+    "candidate_scc_count": 3,
+    "active_acs_count": 0,
+    "largest_candidate_scc_size": 52,
+    "largest_active_acs_size": 0,
+    "candidates_by_tier": {
+      "multi-step-acs": 2,
+      "trivial-2cycle": 1
+    },
+    "ground_molecule_scc_count": 8,
+    "ground_molecule_scc_sizes": [
+      11,
+      6,
+      5,
+      4,
+      4,
+      2,
+      2,
+      2
+    ]
+  },
+  "birth_timeline": [
+    {
+      "tick": 6,
+      "event": "birth",
+      "size": 2,
+      "rules": [
+        "R_A_23945",
+        "R_A_24049"
+      ]
+    },
+    {
+      "tick": 7,
+      "event": "growth",
+      "from_size": 2,
+      "to_size": 6,
+      "added_rules": [
+        "R_A_25261",
+        "R_A_25267",
+        "R_A_25894",
+        "R_A_27538"
+      ],
+      "rules": [
+        "R_A_23945",
+        "R_A_24049",
+        "R_A_25261",
+        "R_A_25267",
+        "R_A_25894",
+        "R_A_27538"
+      ]
+    },
+    {
+      "tick": 8,
+      "event": "growth",
+      "from_size": 6,
+      "to_size": 12,
+      "added_rules": [
+        "R_A_25776",
+        "R_A_25935",
+        "R_A_26001",
+        "R_A_26004",
+        "R_A_27530",
+        "R_A_27586"
+      ],
+      "rules": [
+        "R_A_23945",
+        "R_A_24049",
+        "R_A_25261",
+        "R_A_25267",
+        "R_A_25776",
+        "R_A_25894",
+        "R_A_25935",
+        "R_A_26001",
+        "R_A_26004",
+        "R_A_27530",
+        "R_A_27538",
+        "R_A_27586"
+      ]
+    },
+    {
+      "tick": 10,
+      "event": "growth",
+      "from_size": 12,
+      "to_size": 18,
+      "added_rules": [
+        "R_A_23758",
+        "R_A_25785",
+        "R_A_25896",
+        "R_A_25932",
+        "R_A_27373",
+        "R_A_27652"
+      ],
+      "rules": [
+        "R_A_23758",
+        "R_A_23945",
+        "R_A_24049",
+        "R_A_25261",
+        "R_A_25267",
+        "R_A_25776",
+        "R_A_25785",
+        "R_A_25894",
+        "R_A_25896",
+        "R_A_25932",
+        "R_A_25935",
+        "R_A_26001",
+        "R_A_26004",
+        "R_A_27373",
+        "R_A_27530",
+        "R_A_27538",
+        "R_A_27586",
+        "R_A_27652"
+      ]
+    },
+    {
+      "tick": 11,
+      "event": "growth",
+      "from_size": 18,
+      "to_size": 34,
+      "added_rules": [
+        "R_A_24048",
+        "R_A_24053",
+        "R_A_25270",
+        "R_A_25728",
+        "R_A_25730",
+        "R_A_25886",
+        "R_A_25887",
+        "R_A_25892",
+        "R_A_25993",
+        "R_A_26086",
+        "R_A_26103",
+        "R_A_26196",
+        "R_A_26207",
+        "R_A_27435",
+        "R_A_27541",
+        "R_A_27642"
+      ],
+      "rules": [
+        "R_A_23758",
+        "R_A_23945",
+        "R_A_24048",
+        "R_A_24049",
+        "R_A_24053",
+        "R_A_25261",
+        "R_A_25267",
+        "R_A_25270",
+        "R_A_25728",
+        "R_A_25730",
+        "R_A_25776",
+        "R_A_25785",
+        "R_A_25886",
+        "R_A_25887",
+        "R_A_25892",
+        "R_A_25894",
+        "R_A_25896",
+        "R_A_25932",
+        "R_A_25935",
+        "R_A_25993",
+        "R_A_26001",
+        "R_A_26004",
+        "R_A_26086",
+        "R_A_26103",
+        "R_A_26196",
+        "R_A_26207",
+        "R_A_27373",
+        "R_A_27435",
+        "R_A_27530",
+        "R_A_27538",
+        "R_A_27541",
+        "R_A_27586",
+        "R_A_27642",
+        "R_A_27652"
+      ]
+    },
+    {
+      "tick": 12,
+      "event": "growth",
+      "from_size": 34,
+      "to_size": 48,
+      "added_rules": [
+        "R_A_23949",
+        "R_A_24047",
+        "R_A_25883",
+        "R_A_25895",
+        "R_A_26050",
+        "R_A_26107",
+        "R_A_27374",
+        "R_A_27387",
+        "R_A_27388",
+        "R_A_27535",
+        "R_A_27582",
+        "R_A_27585",
+        "R_A_27638",
+        "R_A_27647"
+      ],
+      "rules": [
+        "R_A_23758",
+        "R_A_23945",
+        "R_A_23949",
+        "R_A_24047",
+        "R_A_24048",
+        "R_A_24049",
+        "R_A_24053",
+        "R_A_25261",
+        "R_A_25267",
+        "R_A_25270",
+        "R_A_25728",
+        "R_A_25730",
+        "R_A_25776",
+        "R_A_25785",
+        "R_A_25883",
+        "R_A_25886",
+        "R_A_25887",
+        "R_A_25892",
+        "R_A_25894",
+        "R_A_25895",
+        "R_A_25896",
+        "R_A_25932",
+        "R_A_25935",
+        "R_A_25993",
+        "R_A_26001",
+        "R_A_26004",
+        "R_A_26050",
+        "R_A_26086",
+        "R_A_26103",
+        "R_A_26107",
+        "R_A_26196",
+        "R_A_26207",
+        "R_A_27373",
+        "R_A_27374",
+        "R_A_27387",
+        "R_A_27388",
+        "R_A_27435",
+        "R_A_27530",
+        "R_A_27535",
+        "R_A_27538",
+        "R_A_27541",
+        "R_A_27582",
+        "R_A_27585",
+        "R_A_27586",
+        "R_A_27638",
+        "R_A_27642",
+        "R_A_27647",
+        "R_A_27652"
+      ]
+    },
+    {
+      "tick": 12,
+      "event": "birth",
+      "size": 2,
+      "rules": [
+        "R_A_25625",
+        "R_A_27931"
+      ]
+    },
+    {
+      "tick": 13,
+      "event": "growth",
+      "from_size": 48,
+      "to_size": 51,
+      "added_rules": [
+        "R_A_25273",
+        "R_A_26091",
+        "R_A_27525"
+      ],
+      "rules": [
+        "R_A_23758",
+        "R_A_23945",
+        "R_A_23949",
+        "R_A_24047",
+        "R_A_24048",
+        "R_A_24049",
+        "R_A_24053",
+        "R_A_25261",
+        "R_A_25267",
+        "R_A_25270",
+        "R_A_25273",
+        "R_A_25728",
+        "R_A_25730",
+        "R_A_25776",
+        "R_A_25785",
+        "R_A_25883",
+        "R_A_25886",
+        "R_A_25887",
+        "R_A_25892",
+        "R_A_25894",
+        "R_A_25895",
+        "R_A_25896",
+        "R_A_25932",
+        "R_A_25935",
+        "R_A_25993",
+        "R_A_26001",
+        "R_A_26004",
+        "R_A_26050",
+        "R_A_26086",
+        "R_A_26091",
+        "R_A_26103",
+        "R_A_26107",
+        "R_A_26196",
+        "R_A_26207",
+        "R_A_27373",
+        "R_A_27374",
+        "R_A_27387",
+        "R_A_27388",
+        "R_A_27435",
+        "R_A_27525",
+        "R_A_27530",
+        "R_A_27535",
+        "R_A_27538",
+        "R_A_27541",
+        "R_A_27582",
+        "R_A_27585",
+        "R_A_27586",
+        "R_A_27638",
+        "R_A_27642",
+        "R_A_27647",
+        "R_A_27652"
+      ]
+    },
+    {
+      "tick": 13,
+      "event": "birth",
+      "size": 3,
+      "rules": [
+        "R_A_25082",
+        "R_A_25786",
+        "R_A_27424"
+      ]
+    },
+    {
+      "tick": 14,
+      "event": "growth",
+      "from_size": 51,
+      "to_size": 52,
+      "added_rules": [
+        "R_A_25774"
+      ],
+      "rules": [
+        "R_A_23758",
+        "R_A_23945",
+        "R_A_23949",
+        "R_A_24047",
+        "R_A_24048",
+        "R_A_24049",
+        "R_A_24053",
+        "R_A_25261",
+        "R_A_25267",
+        "R_A_25270",
+        "R_A_25273",
+        "R_A_25728",
+        "R_A_25730",
+        "R_A_25774",
+        "R_A_25776",
+        "R_A_25785",
+        "R_A_25883",
+        "R_A_25886",
+        "R_A_25887",
+        "R_A_25892",
+        "R_A_25894",
+        "R_A_25895",
+        "R_A_25896",
+        "R_A_25932",
+        "R_A_25935",
+        "R_A_25993",
+        "R_A_26001",
+        "R_A_26004",
+        "R_A_26050",
+        "R_A_26086",
+        "R_A_26091",
+        "R_A_26103",
+        "R_A_26107",
+        "R_A_26196",
+        "R_A_26207",
+        "R_A_27373",
+        "R_A_27374",
+        "R_A_27387",
+        "R_A_27388",
+        "R_A_27435",
+        "R_A_27525",
+        "R_A_27530",
+        "R_A_27535",
+        "R_A_27538",
+        "R_A_27541",
+        "R_A_27582",
+        "R_A_27585",
+        "R_A_27586",
+        "R_A_27638",
+        "R_A_27642",
+        "R_A_27647",
+        "R_A_27652"
+      ]
+    },
+    {
+      "tick": 14,
+      "event": "growth",
+      "from_size": 3,
+      "to_size": 4,
+      "added_rules": [
+        "R_A_23553"
+      ],
+      "rules": [
+        "R_A_23553",
+        "R_A_25082",
+        "R_A_25786",
+        "R_A_27424"
+      ]
+    },
+    {
+      "tick": 15,
+      "event": "growth",
+      "from_size": 4,
+      "to_size": 7,
+      "added_rules": [
+        "R_A_27423",
+        "R_A_27429",
+        "R_A_27433"
+      ],
+      "rules": [
+        "R_A_23553",
+        "R_A_25082",
+        "R_A_25786",
+        "R_A_27423",
+        "R_A_27424",
+        "R_A_27429",
+        "R_A_27433"
+      ]
+    }
+  ],
+  "candidates": [
+    {
+      "size": 52,
+      "tier": "multi-step-acs",
+      "is_active_acs": false,
+      "has_ground_closure": true,
+      "directly_food_bootstrapped": true,
+      "rules": [
+        "R_A_23758",
+        "R_A_23945",
+        "R_A_23949",
+        "R_A_24047",
+        "R_A_24048",
+        "R_A_24049",
+        "R_A_24053",
+        "R_A_25261",
+        "R_A_25267",
+        "R_A_25270",
+        "R_A_25273",
+        "R_A_25728",
+        "R_A_25730",
+        "R_A_25774",
+        "R_A_25776",
+        "R_A_25785",
+        "R_A_25883",
+        "R_A_25886",
+        "R_A_25887",
+        "R_A_25892",
+        "R_A_25894",
+        "R_A_25895",
+        "R_A_25896",
+        "R_A_25932",
+        "R_A_25935",
+        "R_A_25993",
+        "R_A_26001",
+        "R_A_26004",
+        "R_A_26050",
+        "R_A_26086",
+        "R_A_26091",
+        "R_A_26103",
+        "R_A_26107",
+        "R_A_26196",
+        "R_A_26207",
+        "R_A_27373",
+        "R_A_27374",
+        "R_A_27387",
+        "R_A_27388",
+        "R_A_27435",
+        "R_A_27525",
+        "R_A_27530",
+        "R_A_27535",
+        "R_A_27538",
+        "R_A_27541",
+        "R_A_27582",
+        "R_A_27585",
+        "R_A_27586",
+        "R_A_27638",
+        "R_A_27642",
+        "R_A_27647",
+        "R_A_27652"
+      ],
+      "rule_shapes": [
+        "shape-a"
+      ],
+      "relations": [
+        "GeneInPathway"
+      ],
+      "activity": {
+        "min_rule_firings": 1,
+        "total_firings": 100,
+        "internal_trigger_edges": 109,
+        "min_trigger_edge_flux": 1,
+        "active_ticks": 15,
+        "first_fire_tick": 1,
+        "birth_tick": 6,
+        "last_tick": 15,
+        "lifespan_ticks": 10,
+        "cyclic_feedback_events": 6,
+        "refire_events": 6,
+        "rule_firings": {
+          "R_A_23758": 1,
+          "R_A_23945": 5,
+          "R_A_23949": 2,
+          "R_A_24047": 3,
+          "R_A_24048": 5,
+          "R_A_24049": 5,
+          "R_A_24053": 1,
+          "R_A_25261": 1,
+          "R_A_25267": 1,
+          "R_A_25270": 3,
+          "R_A_25273": 2,
+          "R_A_25728": 1,
+          "R_A_25730": 2,
+          "R_A_25774": 1,
+          "R_A_25776": 1,
+          "R_A_25785": 3,
+          "R_A_25883": 1,
+          "R_A_25886": 3,
+          "R_A_25887": 3,
+          "R_A_25892": 1,
+          "R_A_25894": 1,
+          "R_A_25895": 1,
+          "R_A_25896": 2,
+          "R_A_25932": 2,
+          "R_A_25935": 1,
+          "R_A_25993": 1,
+          "R_A_26001": 2,
+          "R_A_26004": 3,
+          "R_A_26050": 2,
+          "R_A_26086": 2,
+          "R_A_26091": 1,
+          "R_A_26103": 1,
+          "R_A_26107": 1,
+          "R_A_26196": 1,
+          "R_A_26207": 1,
+          "R_A_27373": 3,
+          "R_A_27374": 1,
+          "R_A_27387": 2,
+          "R_A_27388": 1,
+          "R_A_27435": 1,
+          "R_A_27525": 2,
+          "R_A_27530": 3,
+          "R_A_27535": 1,
+          "R_A_27538": 4,
+          "R_A_27541": 1,
+          "R_A_27582": 2,
+          "R_A_27585": 1,
+          "R_A_27586": 1,
+          "R_A_27638": 1,
+          "R_A_27642": 5,
+          "R_A_27647": 1,
+          "R_A_27652": 3
+        }
+      },
+      "ground_closure": {
+        "ground_scc_count": 4,
+        "largest_ground_scc_size": 4,
+        "sample_ground_molecules": [
+          "GeneInPathway(CHRM1, GPCR ligand binding)",
+          "GeneInPathway(ADRA2B, GPCR ligand binding)",
+          "GeneInPathway(HTR2B, GPCR ligand binding)",
+          "GeneInPathway(HTR7, GPCR ligand binding)"
+        ]
+      },
+      "downstream_tail_size": 76,
+      "downstream_tail_rules": [
+        "R_A_23753",
+        "R_A_23930",
+        "R_A_23944",
+        "R_A_24545",
+        "R_A_24560",
+        "R_A_24570",
+        "R_A_24572",
+        "R_A_24670",
+        "R_A_24978",
+        "R_A_25084",
+        "R_A_25265",
+        "R_A_25268",
+        "R_A_25275",
+        "R_A_25280",
+        "R_A_25613",
+        "R_A_25726",
+        "R_A_25740",
+        "R_A_25780",
+        "R_A_25783",
+        "R_A_25788",
+        "R_A_25789",
+        "R_A_25790",
+        "R_A_25793",
+        "R_A_25877",
+        "R_A_25885"
+      ],
+      "derived_molecules_total": 7,
+      "derived_molecules_by_rel": {
+        "GeneInPathway": 7
+      },
+      "food_molecules_revised": 62,
+      "minimal_irrrafs": [],
+      "rules_detail": [
+        {
+          "rule_id": "R_A_23758",
+          "shape": "shape-a",
+          "formula": "GeneInPathway(?x, Class A/1 (Rhodopsin-like receptors)) ==> GeneInPathway(?x, GPCRs, Class A Rhodopsin-like)",
+          "s_int": 0.996296,
+          "c_int": 0.714286,
+          "s_ext": 0.92
+        },
+        {
+          "rule_id": "R_A_23945",
+          "shape": "shape-a",
+          "formula": "GeneInPathway(?x, GPCR downstream signaling) ==> GeneInPathway(?x, GPCR ligand binding)",
+          "s_int": 1.0,
+          "c_int": 0.72973,
+          "s_ext": 1.0
+        },
+        {
+          "rule_id": "R_A_23949",
+          "shape": "shape-a",
+          "formula": "GeneInPathway(?x, GPCR downstream signaling) ==> GeneInPathway(?x, Monoamine GPCRs)",
+          "s_int": 0.993125,
+          "c_int": 0.72973,
+          "s_ext": 0.62963
+        },
+        {
+          "rule_id": "R_A_24047",
+          "shape": "shape-a",
+          "formula": "GeneInPathway(?x, GPCR ligand binding) ==> GeneInPathway(?x, Amine ligand-binding receptors)",
+          "s_int": 0.993125,
+          "c_int": 0.72973,
+          "s_ext": 0.62963
+        },
+        {
+          "rule_id": "R_A_24048",
+          "shape": "shape-a",
+          "formula": "GeneInPathway(?x, GPCR ligand binding) ==> GeneInPathway(?x, Class A/1 (Rhodopsin-like receptors))",
+          "s_int": 1.0,
+          "c_int": 0.72973,
+          "s_ext": 0.925926
+        },
+        {
+          "rule_id": "R_A_24049",
+          "shape": "shape-a",
+          "formula": "GeneInPathway(?x, GPCR ligand binding) ==> GeneInPathway(?x, GPCR downstream signaling)",
+          "s_int": 1.0,
+          "c_int": 0.72973,
+          "s_ext": 1.0
+        },
+        {
+          "rule_id": "R_A_24053",
+          "shape": "shape-a",
+          "formula": "GeneInPathway(?x, GPCR ligand binding) ==> GeneInPathway(?x, Monoamine GPCRs)",
+          "s_int": 0.993125,
+          "c_int": 0.72973,
+          "s_ext": 0.62963
+        },
+        {
+          "rule_id": "R_A_25261",
+          "shape": "shape-a",
+          "formula": "GeneInPathway(CHRM1, ?x) ==> GeneInPathway(ADRA2B, ?x)",
+          "s_int": 1.0,
+          "c_int": 0.444444,
+          "s_ext": 1.0
+        },
+        {
+          "rule_id": "R_A_25267",
+          "shape": "shape-a",
+          "formula": "GeneInPathway(CHRM1, ?x) ==> GeneInPathway(EDNRA, ?x)",
+          "s_int": 1.0,
+          "c_int": 0.444444,
+          "s_ext": 0.75
+        },
+        {
+          "rule_id": "R_A_25270",
+          "shape": "shape-a",
+          "formula": "GeneInPathway(CHRM1, ?x) ==> GeneInPathway(GRM5, ?x)",
+          "s_int": 1.0,
+          "c_int": 0.444444,
+          "s_ext": 0.5
+        },
+        {
+          "rule_id": "R_A_25273",
+          "shape": "shape-a",
+          "formula": "GeneInPathway(CHRM1, ?x) ==> GeneInPathway(HTR1D, ?x)",
+          "s_int": 1.0,
+          "c_int": 0.444444,
+          "s_ext": 1.0
+        },
+        {
+          "rule_id": "R_A_25728",
+          "shape": "shape-a",
+          "formula": "GeneInPathway(ADORA1, ?x) ==> GeneInPathway(F2, ?x)",
+          "s_int": 1.0,
+          "c_int": 0.375,
+          "s_ext": 0.833333
+        },
+        {
+          "rule_id": "R_A_25730",
+          "shape": "shape-a",
+          "formula": "GeneInPathway(ADORA1, ?x) ==> GeneInPathway(GRM5, ?x)",
+          "s_int": 1.0,
+          "c_int": 0.375,
+          "s_ext": 0.666667
+        },
+        {
+          "rule_id": "R_A_25774",
+          "shape": "shape-a",
+          "formula": "GeneInPathway(ADRA1A, ?x) ==> GeneInPathway(ADRA2B, ?x)",
+          "s_int": 1.0,
+          "c_int": 0.444444,
+          "s_ext": 1.0
+        },
+        {
+          "rule_id": "R_A_25776",
+          "shape": "shape-a",
+          "formula": "GeneInPathway(ADRA1A, ?x) ==> GeneInPathway(ADRB2, ?x)",
+          "s_int": 1.0,
+          "c_int": 0.444444,
+          "s_ext": 1.0
+        },
+        {
+          "rule_id": "R_A_25785",
+          "shape": "shape-a",
+          "formula": "GeneInPathway(ADRA1A, ?x) ==> GeneInPathway(HTR1B, ?x)",
+          "s_int": 1.0,
+          "c_int": 0.444444,
+          "s_ext": 1.0
+        },
+        {
+          "rule_id": "R_A_25883",
+          "shape": "shape-a",
+          "formula": "GeneInPathway(ADRA2B, ?x) ==> GeneInPathway(DRD2, ?x)",
+          "s_int": 1.0,
+          "c_int": 0.444444,
+          "s_ext": 1.0
+        },
+        {
+          "rule_id": "R_A_25886",
+          "shape": "shape-a",
+          "formula": "GeneInPathway(ADRA2B, ?x) ==> GeneInPathway(EDNRA, ?x)",
+          "s_int": 1.0,
+          "c_int": 0.444444,
+          "s_ext": 0.75
+        },
+        {
+          "rule_id": "R_A_25887",
+          "shape": "shape-a",
+          "formula": "GeneInPathway(ADRA2B, ?x) ==> GeneInPathway(F2, ?x)",
+          "s_int": 1.0,
+          "c_int": 0.444444,
+          "s_ext": 0.625
+        },
+        {
+          "rule_id": "R_A_25892",
+          "shape": "shape-a",
+          "formula": "GeneInPathway(ADRA2B, ?x) ==> GeneInPathway(HTR1D, ?x)",
+          "s_int": 1.0,
+          "c_int": 0.444444,
+          "s_ext": 1.0
+        },
+        {
+          "rule_id": "R_A_25894",
+          "shape": "shape-a",
+          "formula": "GeneInPathway(ADRA2B, ?x) ==> GeneInPathway(HTR2B, ?x)",
+          "s_int": 1.0,
+          "c_int": 0.444444,
+          "s_ext": 1.0
+        },
+        {
+          "rule_id": "R_A_25895",
+          "shape": "shape-a",
+          "formula": "GeneInPathway(ADRA2B, ?x) ==> GeneInPathway(HTR2C, ?x)",
+          "s_int": 1.0,
+          "c_int": 0.444444,
+          "s_ext": 1.0
+        },
+        {
+          "rule_id": "R_A_25896",
+          "shape": "shape-a",
+          "formula": "GeneInPathway(ADRA2B, ?x) ==> GeneInPathway(HTR7, ?x)",
+          "s_int": 1.0,
+          "c_int": 0.444444,
+          "s_ext": 1.0
+        },
+        {
+          "rule_id": "R_A_25932",
+          "shape": "shape-a",
+          "formula": "GeneInPathway(ADRB1, ?x) ==> GeneInPathway(ADRA1A, ?x)",
+          "s_int": 1.0,
+          "c_int": 0.444444,
+          "s_ext": 1.0
+        },
+        {
+          "rule_id": "R_A_25935",
+          "shape": "shape-a",
+          "formula": "GeneInPathway(ADRB1, ?x) ==> GeneInPathway(ADRB2, ?x)",
+          "s_int": 1.0,
+          "c_int": 0.444444,
+          "s_ext": 1.0
+        },
+        {
+          "rule_id": "R_A_25993",
+          "shape": "shape-a",
+          "formula": "GeneInPathway(ADRB2, ?x) ==> GeneInPathway(F2, ?x)",
+          "s_int": 1.0,
+          "c_int": 0.444444,
+          "s_ext": 0.625
+        },
+        {
+          "rule_id": "R_A_26001",
+          "shape": "shape-a",
+          "formula": "GeneInPathway(ADRB2, ?x) ==> GeneInPathway(HTR2C, ?x)",
+          "s_int": 1.0,
+          "c_int": 0.444444,
+          "s_ext": 1.0
+        },
+        {
+          "rule_id": "R_A_26004",
+          "shape": "shape-a",
+          "formula": "GeneInPathway(ADRB2, ?x) ==> GeneInPathway(OPRD1, ?x)",
+          "s_int": 1.0,
+          "c_int": 0.444444,
+          "s_ext": 0.75
+        },
+        {
+          "rule_id": "R_A_26050",
+          "shape": "shape-a",
+          "formula": "GeneInPathway(DRD2, ?x) ==> GeneInPathway(HTR1B, ?x)",
+          "s_int": 1.0,
+          "c_int": 0.444444,
+          "s_ext": 1.0
+        },
+        {
+          "rule_id": "R_A_26086",
+          "shape": "shape-a",
+          "formula": "GeneInPathway(DRD3, ?x) ==> GeneInPathway(CHRM1, ?x)",
+          "s_int": 1.0,
+          "c_int": 0.444444,
+          "s_ext": 1.0
+        }
+      ],
+      "acs_id": "ACS_1"
+    },
+    {
+      "size": 7,
+      "tier": "multi-step-acs",
+      "is_active_acs": false,
+      "has_ground_closure": true,
+      "directly_food_bootstrapped": true,
+      "rules": [
+        "R_A_23553",
+        "R_A_25082",
+        "R_A_25786",
+        "R_A_27423",
+        "R_A_27424",
+        "R_A_27429",
+        "R_A_27433"
+      ],
+      "rule_shapes": [
+        "shape-a"
+      ],
+      "relations": [
+        "GeneInPathway"
+      ],
+      "activity": {
+        "min_rule_firings": 1,
+        "total_firings": 16,
+        "internal_trigger_edges": 12,
+        "min_trigger_edge_flux": 1,
+        "active_ticks": 8,
+        "first_fire_tick": 6,
+        "birth_tick": 13,
+        "last_tick": 15,
+        "lifespan_ticks": 3,
+        "cyclic_feedback_events": 3,
+        "refire_events": 1,
+        "rule_firings": {
+          "R_A_23553": 3,
+          "R_A_25082": 4,
+          "R_A_25786": 2,
+          "R_A_27423": 2,
+          "R_A_27424": 2,
+          "R_A_27429": 1,
+          "R_A_27433": 2
+        }
+      },
+      "ground_closure": {
+        "ground_scc_count": 1,
+        "largest_ground_scc_size": 4,
+        "sample_ground_molecules": [
+          "GeneInPathway(ADRA1A, Amine ligand-binding receptors)",
+          "GeneInPathway(ADRA1A, Monoamine GPCRs)",
+          "GeneInPathway(HTR1D, Amine ligand-binding receptors)",
+          "GeneInPathway(HTR1D, Monoamine GPCRs)"
+        ]
+      },
+      "downstream_tail_size": 21,
+      "downstream_tail_rules": [
+        "R_A_23930",
+        "R_A_25613",
+        "R_A_25726",
+        "R_A_25780",
+        "R_A_25783",
+        "R_A_25788",
+        "R_A_25789",
+        "R_A_25790",
+        "R_A_26002",
+        "R_A_26055",
+        "R_A_26195",
+        "R_A_27419",
+        "R_A_27422",
+        "R_A_27428",
+        "R_A_27431",
+        "R_A_27529",
+        "R_A_27550",
+        "R_A_27592",
+        "R_A_27594",
+        "R_A_27599",
+        "R_A_27942"
+      ],
+      "derived_molecules_total": 4,
+      "derived_molecules_by_rel": {
+        "GeneInPathway": 4
+      },
+      "food_molecules_revised": 9,
+      "minimal_irrrafs": [],
+      "rules_detail": [
+        {
+          "rule_id": "R_A_23553",
+          "shape": "shape-a",
+          "formula": "GeneInPathway(?x, Amine ligand-binding receptors) ==> GeneInPathway(?x, Monoamine GPCRs)",
+          "s_int": 1.0,
+          "c_int": 0.62963,
+          "s_ext": 1.0
+        },
+        {
+          "rule_id": "R_A_25082",
+          "shape": "shape-a",
+          "formula": "GeneInPathway(?x, Monoamine GPCRs) ==> GeneInPathway(?x, Amine ligand-binding receptors)",
+          "s_int": 1.0,
+          "c_int": 0.62963,
+          "s_ext": 1.0
+        },
+        {
+          "rule_id": "R_A_25786",
+          "shape": "shape-a",
+          "formula": "GeneInPathway(ADRA1A, ?x) ==> GeneInPathway(HTR1D, ?x)",
+          "s_int": 1.0,
+          "c_int": 0.444444,
+          "s_ext": 1.0
+        },
+        {
+          "rule_id": "R_A_27423",
+          "shape": "shape-a",
+          "formula": "GeneInPathway(HTR1D, ?x) ==> GeneInPathway(ADORA1, ?x)",
+          "s_int": 1.0,
+          "c_int": 0.444444,
+          "s_ext": 0.75
+        },
+        {
+          "rule_id": "R_A_27424",
+          "shape": "shape-a",
+          "formula": "GeneInPathway(HTR1D, ?x) ==> GeneInPathway(ADRA1A, ?x)",
+          "s_int": 1.0,
+          "c_int": 0.444444,
+          "s_ext": 1.0
+        },
+        {
+          "rule_id": "R_A_27429",
+          "shape": "shape-a",
+          "formula": "GeneInPathway(HTR1D, ?x) ==> GeneInPathway(DRD2, ?x)",
+          "s_int": 1.0,
+          "c_int": 0.444444,
+          "s_ext": 1.0
+        },
+        {
+          "rule_id": "R_A_27433",
+          "shape": "shape-a",
+          "formula": "GeneInPathway(HTR1D, ?x) ==> GeneInPathway(F2, ?x)",
+          "s_int": 1.0,
+          "c_int": 0.444444,
+          "s_ext": 0.625
+        }
+      ],
+      "acs_id": "ACS_2"
+    },
+    {
+      "size": 2,
+      "tier": "trivial-2cycle",
+      "is_active_acs": false,
+      "has_ground_closure": true,
+      "directly_food_bootstrapped": true,
+      "rules": [
+        "R_A_25625",
+        "R_A_27931"
+      ],
+      "rule_shapes": [
+        "shape-a"
+      ],
+      "relations": [
+        "GeneInPathway"
+      ],
+      "activity": {
+        "min_rule_firings": 1,
+        "total_firings": 3,
+        "internal_trigger_edges": 2,
+        "min_trigger_edge_flux": 1,
+        "active_ticks": 3,
+        "first_fire_tick": 1,
+        "birth_tick": 12,
+        "last_tick": 12,
+        "lifespan_ticks": 1,
+        "cyclic_feedback_events": 2,
+        "refire_events": 1,
+        "rule_firings": {
+          "R_A_25625": 1,
+          "R_A_27931": 2
+        }
+      },
+      "ground_closure": {
+        "ground_scc_count": 1,
+        "largest_ground_scc_size": 2,
+        "sample_ground_molecules": [
+          "GeneInPathway(CNR1, Class A/1 (Rhodopsin-like receptors))",
+          "GeneInPathway(OPRM1, Class A/1 (Rhodopsin-like receptors))"
+        ]
+      },
+      "downstream_tail_size": 2,
+      "downstream_tail_rules": [
+        "R_A_25613",
+        "R_A_27942"
+      ],
+      "derived_molecules_total": 0,
+      "derived_molecules_by_rel": {},
+      "food_molecules_revised": 2,
+      "minimal_irrrafs": [],
+      "rules_detail": [
+        {
+          "rule_id": "R_A_25625",
+          "shape": "shape-a",
+          "formula": "GeneInPathway(CNR1, ?x) ==> GeneInPathway(OPRM1, ?x)",
+          "s_int": 1.0,
+          "c_int": 0.375,
+          "s_ext": 1.0
+        },
+        {
+          "rule_id": "R_A_27931",
+          "shape": "shape-a",
+          "formula": "GeneInPathway(OPRM1, ?x) ==> GeneInPathway(CNR1, ?x)",
+          "s_int": 1.0,
+          "c_int": 0.375,
+          "s_ext": 1.0
+        }
+      ],
+      "acs_id": "ACS_3"
+    }
+  ],
+  "top_ground_molecule_sccs": [
+    {
+      "size": 11,
+      "relations": [
+        "GeneInPathway"
+      ],
+      "molecules": [
+        "GeneInPathway(ADRA1A, Amine ligand-binding receptors)",
+        "GeneInPathway(ADRA1A, Monoamine GPCRs)",
+        "GeneInPathway(DRD2, Amine ligand-binding receptors)",
+        "GeneInPathway(DRD2, Monoamine GPCRs)",
+        "GeneInPathway(DRD3, Amine ligand-binding receptors)",
+        "GeneInPathway(HTR1D, Amine ligand-binding receptors)",
+        "GeneInPathway(HTR1D, Monoamine GPCRs)",
+        "GeneInPathway(HTR2B, Amine ligand-binding receptors)",
+        "GeneInPathway(HTR2C, Amine ligand-binding receptors)",
+        "GeneInPathway(HTR2C, Monoamine GPCRs)"
+      ]
+    },
+    {
+      "size": 6,
+      "relations": [
+        "GeneInPathway"
+      ],
+      "molecules": [
+        "GeneInPathway(ADRA2B, Class A/1 (Rhodopsin-like receptors))",
+        "GeneInPathway(ADRB1, Class A/1 (Rhodopsin-like receptors))",
+        "GeneInPathway(ADRB2, Class A/1 (Rhodopsin-like receptors))",
+        "GeneInPathway(DRD2, Class A/1 (Rhodopsin-like receptors))",
+        "GeneInPathway(HTR2C, Class A/1 (Rhodopsin-like receptors))",
+        "GeneInPathway(OPRD1, Class A/1 (Rhodopsin-like receptors))"
+      ]
+    },
+    {
+      "size": 5,
+      "relations": [
+        "GeneInPathway"
+      ],
+      "molecules": [
+        "GeneInPathway(ADRA1A, Signaling Pathways)",
+        "GeneInPathway(ADRA2B, Signaling Pathways)",
+        "GeneInPathway(DRD3, Signaling Pathways)",
+        "GeneInPathway(HTR1B, Signaling Pathways)",
+        "GeneInPathway(HTR7, Signaling Pathways)"
+      ]
+    },
+    {
+      "size": 4,
+      "relations": [
+        "GeneInPathway"
+      ],
+      "molecules": [
+        "GeneInPathway(CHRM1, GPCR downstream signaling)",
+        "GeneInPathway(DRD2, GPCR downstream signaling)",
+        "GeneInPathway(HTR1B, GPCR downstream signaling)",
+        "GeneInPathway(HTR7, GPCR downstream signaling)"
+      ]
+    },
+    {
+      "size": 4,
+      "relations": [
+        "GeneInPathway"
+      ],
+      "molecules": [
+        "GeneInPathway(CHRM1, GPCR ligand binding)",
+        "GeneInPathway(ADRA2B, GPCR ligand binding)",
+        "GeneInPathway(HTR2B, GPCR ligand binding)",
+        "GeneInPathway(HTR7, GPCR ligand binding)"
+      ]
+    },
+    {
+      "size": 2,
+      "relations": [
+        "GeneInPathway"
+      ],
+      "molecules": [
+        "GeneInPathway(CNR1, Class A/1 (Rhodopsin-like receptors))",
+        "GeneInPathway(OPRM1, Class A/1 (Rhodopsin-like receptors))"
+      ]
+    },
+    {
+      "size": 2,
+      "relations": [
+        "GeneInPathway"
+      ],
+      "molecules": [
+        "GeneInPathway(ADRA2B, Monoamine GPCRs)",
+        "GeneInPathway(HTR1B, Monoamine GPCRs)"
+      ]
+    },
+    {
+      "size": 2,
+      "relations": [
+        "GeneInPathway"
+      ],
+      "molecules": [
+        "GeneInPathway(OPRD1, GPCR downstream signaling)",
+        "GeneInPathway(OPRD1, GPCR ligand binding)"
+      ]
+    }
+  ],
+  "outputs": {
+    "acs_report_json": "/home/manhin/Dev/semantic-chemistry/data/hetionet/benchmarks/option-a2_s42/rq2_whole_softmax_tau0.5_B300/acs_report.json",
+    "acs_atoms_metta": null
+  }
+}

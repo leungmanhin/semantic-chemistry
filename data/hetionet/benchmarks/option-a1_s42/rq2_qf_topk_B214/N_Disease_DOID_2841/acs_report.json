@@ -1,0 +1,195 @@
+{
+  "events_source": "/home/manhin/Dev/semantic-chemistry/data/hetionet/benchmarks/option-a1_s42/rq2_qf_topk_B214/N_Disease_DOID_2841/events.jsonl",
+  "config": {
+    "activity_threshold": 2,
+    "min_effective_delta": 0.0001,
+    "track_tick_births": true,
+    "max_irrrafs": 0,
+    "export_metta": false
+  },
+  "log_summary": {
+    "total_events": 30,
+    "max_tick": 15,
+    "unique_rules_observed": 10,
+    "observed_food_molecules": 22,
+    "food_reachable_molecules": 24,
+    "food_grounded_events": 30,
+    "ungrounded_events_filtered": 0
+  },
+  "raf_summary": {
+    "seeded_maxraf_rule_count": 6,
+    "strict_raw_food_maxraf_rule_count": 6,
+    "maxraf_core_rule_count": 5,
+    "maxraf_downstream_tail_rule_count": 1,
+    "candidate_scc_count": 1,
+    "active_acs_count": 0,
+    "largest_candidate_scc_size": 5,
+    "largest_active_acs_size": 0,
+    "candidates_by_tier": {
+      "multi-step-acs": 1
+    },
+    "ground_molecule_scc_count": 2,
+    "ground_molecule_scc_sizes": [
+      3,
+      2
+    ]
+  },
+  "birth_timeline": [
+    {
+      "tick": 4,
+      "event": "birth",
+      "size": 2,
+      "rules": [
+        "R_A_32065",
+        "R_A_32104"
+      ]
+    },
+    {
+      "tick": 9,
+      "event": "growth",
+      "from_size": 2,
+      "to_size": 5,
+      "added_rules": [
+        "R_A_32066",
+        "R_A_32105",
+        "R_A_32143"
+      ],
+      "rules": [
+        "R_A_32065",
+        "R_A_32066",
+        "R_A_32104",
+        "R_A_32105",
+        "R_A_32143"
+      ]
+    }
+  ],
+  "candidates": [
+    {
+      "size": 5,
+      "tier": "multi-step-acs",
+      "is_active_acs": false,
+      "has_ground_closure": true,
+      "directly_food_bootstrapped": true,
+      "rules": [
+        "R_A_32065",
+        "R_A_32066",
+        "R_A_32104",
+        "R_A_32105",
+        "R_A_32143"
+      ],
+      "rule_shapes": [
+        "shape-a"
+      ],
+      "relations": [
+        "GeneInPathway"
+      ],
+      "activity": {
+        "min_rule_firings": 1,
+        "total_firings": 16,
+        "internal_trigger_edges": 8,
+        "min_trigger_edge_flux": 1,
+        "active_ticks": 9,
+        "first_fire_tick": 2,
+        "birth_tick": 4,
+        "last_tick": 13,
+        "lifespan_ticks": 10,
+        "cyclic_feedback_events": 7,
+        "refire_events": 5,
+        "rule_firings": {
+          "R_A_32065": 5,
+          "R_A_32066": 4,
+          "R_A_32104": 3,
+          "R_A_32105": 3,
+          "R_A_32143": 1
+        }
+      },
+      "ground_closure": {
+        "ground_scc_count": 2,
+        "largest_ground_scc_size": 3,
+        "sample_ground_molecules": [
+          "GeneInPathway(CYSLTR1, Signaling by GPCR)",
+          "GeneInPathway(PTGDR2, Signaling by GPCR)",
+          "GeneInPathway(CHRM1, Signaling by GPCR)"
+        ]
+      },
+      "downstream_tail_size": 1,
+      "downstream_tail_rules": [
+        "R_A_32144"
+      ],
+      "derived_molecules_total": 0,
+      "derived_molecules_by_rel": {},
+      "food_molecules_revised": 8,
+      "minimal_irrrafs": [],
+      "rules_detail": [
+        {
+          "rule_id": "R_A_32065",
+          "shape": "shape-a",
+          "formula": "GeneInPathway(CYSLTR1, ?x) ==> GeneInPathway(PTGDR2, ?x)",
+          "s_int": 1.0,
+          "c_int": 0.375,
+          "s_ext": 1.0
+        },
+        {
+          "rule_id": "R_A_32066",
+          "shape": "shape-a",
+          "formula": "GeneInPathway(CYSLTR1, ?x) ==> GeneInPathway(CHRM1, ?x)",
+          "s_int": 1.0,
+          "c_int": 0.375,
+          "s_ext": 1.0
+        },
+        {
+          "rule_id": "R_A_32104",
+          "shape": "shape-a",
+          "formula": "GeneInPathway(PTGDR2, ?x) ==> GeneInPathway(CYSLTR1, ?x)",
+          "s_int": 1.0,
+          "c_int": 0.375,
+          "s_ext": 1.0
+        },
+        {
+          "rule_id": "R_A_32105",
+          "shape": "shape-a",
+          "formula": "GeneInPathway(PTGDR2, ?x) ==> GeneInPathway(CHRM1, ?x)",
+          "s_int": 1.0,
+          "c_int": 0.375,
+          "s_ext": 1.0
+        },
+        {
+          "rule_id": "R_A_32143",
+          "shape": "shape-a",
+          "formula": "GeneInPathway(CHRM1, ?x) ==> GeneInPathway(CYSLTR1, ?x)",
+          "s_int": 1.0,
+          "c_int": 0.375,
+          "s_ext": 1.0
+        }
+      ],
+      "acs_id": "ACS_1"
+    }
+  ],
+  "top_ground_molecule_sccs": [
+    {
+      "size": 3,
+      "relations": [
+        "GeneInPathway"
+      ],
+      "molecules": [
+        "GeneInPathway(CYSLTR1, Signaling by GPCR)",
+        "GeneInPathway(PTGDR2, Signaling by GPCR)",
+        "GeneInPathway(CHRM1, Signaling by GPCR)"
+      ]
+    },
+    {
+      "size": 2,
+      "relations": [
+        "GeneInPathway"
+      ],
+      "molecules": [
+        "GeneInPathway(CYSLTR1, Class A/1 (Rhodopsin-like receptors))",
+        "GeneInPathway(PTGDR2, Class A/1 (Rhodopsin-like receptors))"
+      ]
+    }
+  ],
+  "outputs": {
+    "acs_report_json": "/home/manhin/Dev/semantic-chemistry/data/hetionet/benchmarks/option-a1_s42/rq2_qf_topk_B214/N_Disease_DOID_2841/acs_report.json",
+    "acs_atoms_metta": null
+  }
+}

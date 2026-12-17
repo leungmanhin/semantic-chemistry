@@ -1,0 +1,397 @@
+{
+  "events_source": "/home/manhin/Dev/semantic-chemistry/data/hetionet/benchmarks/option-a1_s42/rq2_whole_topk_B300/events.jsonl",
+  "config": {
+    "activity_threshold": 2,
+    "min_effective_delta": 0.0001,
+    "track_tick_births": true,
+    "max_irrrafs": 0,
+    "export_metta": false
+  },
+  "log_summary": {
+    "total_events": 300,
+    "max_tick": 15,
+    "unique_rules_observed": 229,
+    "observed_food_molecules": 65,
+    "food_reachable_molecules": 69,
+    "food_grounded_events": 300,
+    "ungrounded_events_filtered": 0
+  },
+  "raf_summary": {
+    "seeded_maxraf_rule_count": 229,
+    "strict_raw_food_maxraf_rule_count": 229,
+    "maxraf_core_rule_count": 8,
+    "maxraf_downstream_tail_rule_count": 221,
+    "candidate_scc_count": 2,
+    "active_acs_count": 2,
+    "largest_candidate_scc_size": 6,
+    "largest_active_acs_size": 6,
+    "candidates_by_tier": {
+      "multi-step-acs": 1,
+      "trivial-2cycle": 1
+    },
+    "ground_molecule_scc_count": 8,
+    "ground_molecule_scc_sizes": [
+      14,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ]
+  },
+  "birth_timeline": [
+    {
+      "tick": 3,
+      "event": "birth",
+      "size": 2,
+      "rules": [
+        "R_A_32229",
+        "R_A_32420"
+      ]
+    },
+    {
+      "tick": 4,
+      "event": "birth",
+      "size": 2,
+      "rules": [
+        "R_A_1352",
+        "R_A_1452"
+      ]
+    },
+    {
+      "tick": 5,
+      "event": "growth",
+      "from_size": 2,
+      "to_size": 5,
+      "added_rules": [
+        "R_A_31152",
+        "R_A_31156",
+        "R_A_32239"
+      ],
+      "rules": [
+        "R_A_31152",
+        "R_A_31156",
+        "R_A_32229",
+        "R_A_32239",
+        "R_A_32420"
+      ]
+    },
+    {
+      "tick": 6,
+      "event": "growth",
+      "from_size": 5,
+      "to_size": 6,
+      "added_rules": [
+        "R_A_32434"
+      ],
+      "rules": [
+        "R_A_31152",
+        "R_A_31156",
+        "R_A_32229",
+        "R_A_32239",
+        "R_A_32420",
+        "R_A_32434"
+      ]
+    }
+  ],
+  "candidates": [
+    {
+      "size": 6,
+      "tier": "multi-step-acs",
+      "is_active_acs": true,
+      "has_ground_closure": true,
+      "directly_food_bootstrapped": true,
+      "rules": [
+        "R_A_31152",
+        "R_A_31156",
+        "R_A_32229",
+        "R_A_32239",
+        "R_A_32420",
+        "R_A_32434"
+      ],
+      "rule_shapes": [
+        "shape-a"
+      ],
+      "relations": [
+        "GeneInPathway"
+      ],
+      "activity": {
+        "min_rule_firings": 7,
+        "total_firings": 73,
+        "internal_trigger_edges": 20,
+        "min_trigger_edge_flux": 1,
+        "active_ticks": 11,
+        "first_fire_tick": 1,
+        "birth_tick": 3,
+        "last_tick": 12,
+        "lifespan_ticks": 10,
+        "cyclic_feedback_events": 11,
+        "refire_events": 20,
+        "rule_firings": {
+          "R_A_31152": 27,
+          "R_A_31156": 12,
+          "R_A_32229": 10,
+          "R_A_32239": 10,
+          "R_A_32420": 7,
+          "R_A_32434": 7
+        }
+      },
+      "ground_closure": {
+        "ground_scc_count": 5,
+        "largest_ground_scc_size": 2,
+        "sample_ground_molecules": [
+          "GeneInPathway(CHRM3, Class A/1 (Rhodopsin-like receptors))",
+          "GeneInPathway(ADRA2A, Class A/1 (Rhodopsin-like receptors))"
+        ]
+      },
+      "downstream_tail_size": 221,
+      "downstream_tail_rules": [
+        "R_A_32065",
+        "R_A_32066",
+        "R_A_32067",
+        "R_A_32069",
+        "R_A_32070",
+        "R_A_32071",
+        "R_A_32072",
+        "R_A_32074",
+        "R_A_32075",
+        "R_A_32076",
+        "R_A_32077",
+        "R_A_32078",
+        "R_A_32079",
+        "R_A_32080",
+        "R_A_32104",
+        "R_A_32105",
+        "R_A_32106",
+        "R_A_32108",
+        "R_A_32109",
+        "R_A_32110",
+        "R_A_32111",
+        "R_A_32113",
+        "R_A_32114",
+        "R_A_32115",
+        "R_A_32116"
+      ],
+      "derived_molecules_total": 4,
+      "derived_molecules_by_rel": {
+        "GeneInPathway": 4
+      },
+      "food_molecules_revised": 38,
+      "minimal_irrrafs": [],
+      "rules_detail": [
+        {
+          "rule_id": "R_A_31152",
+          "shape": "shape-a",
+          "formula": "GeneInPathway(?x, GPCR ligand binding) ==> GeneInPathway(?x, Class A/1 (Rhodopsin-like receptors))",
+          "s_int": 1.0,
+          "c_int": 0.772727,
+          "s_ext": 0.941176
+        },
+        {
+          "rule_id": "R_A_31156",
+          "shape": "shape-a",
+          "formula": "GeneInPathway(?x, GPCR ligand binding) ==> GeneInPathway(?x, GPCRs, Class A Rhodopsin-like)",
+          "s_int": 0.998039,
+          "c_int": 0.772727,
+          "s_ext": 0.823529
+        },
+        {
+          "rule_id": "R_A_32229",
+          "shape": "shape-a",
+          "formula": "GeneInPathway(CHRM3, ?x) ==> GeneInPathway(ADRA2A, ?x)",
+          "s_int": 1.0,
+          "c_int": 0.411765,
+          "s_ext": 1.0
+        },
+        {
+          "rule_id": "R_A_32239",
+          "shape": "shape-a",
+          "formula": "GeneInPathway(CHRM3, ?x) ==> GeneInPathway(GRM5, ?x)",
+          "s_int": 1.0,
+          "c_int": 0.411765,
+          "s_ext": 0.571428
+        },
+        {
+          "rule_id": "R_A_32420",
+          "shape": "shape-a",
+          "formula": "GeneInPathway(ADRA2A, ?x) ==> GeneInPathway(CHRM3, ?x)",
+          "s_int": 1.0,
+          "c_int": 0.411765,
+          "s_ext": 1.0
+        },
+        {
+          "rule_id": "R_A_32434",
+          "shape": "shape-a",
+          "formula": "GeneInPathway(ADRA2A, ?x) ==> GeneInPathway(GRM5, ?x)",
+          "s_int": 1.0,
+          "c_int": 0.411765,
+          "s_ext": 0.571428
+        }
+      ],
+      "acs_id": "ACS_1"
+    },
+    {
+      "size": 2,
+      "tier": "trivial-2cycle",
+      "is_active_acs": true,
+      "has_ground_closure": true,
+      "directly_food_bootstrapped": true,
+      "rules": [
+        "R_A_1352",
+        "R_A_1452"
+      ],
+      "rule_shapes": [
+        "shape-a"
+      ],
+      "relations": [
+        "ClassIncludes"
+      ],
+      "activity": {
+        "min_rule_firings": 3,
+        "total_firings": 6,
+        "internal_trigger_edges": 2,
+        "min_trigger_edge_flux": 2,
+        "active_ticks": 6,
+        "first_fire_tick": 2,
+        "birth_tick": 4,
+        "last_tick": 13,
+        "lifespan_ticks": 10,
+        "cyclic_feedback_events": 4,
+        "refire_events": 2,
+        "rule_firings": {
+          "R_A_1352": 3,
+          "R_A_1452": 3
+        }
+      },
+      "ground_closure": {
+        "ground_scc_count": 2,
+        "largest_ground_scc_size": 2,
+        "sample_ground_molecules": [
+          "ClassIncludes(Serotonin 1b Receptor Agonists, Almotriptan)",
+          "ClassIncludes(Serotonin 1d Receptor Agonists, Almotriptan)"
+        ]
+      },
+      "downstream_tail_size": 0,
+      "downstream_tail_rules": [],
+      "derived_molecules_total": 0,
+      "derived_molecules_by_rel": {},
+      "food_molecules_revised": 4,
+      "minimal_irrrafs": [],
+      "rules_detail": [
+        {
+          "rule_id": "R_A_1352",
+          "shape": "shape-a",
+          "formula": "ClassIncludes(Serotonin 1b Receptor Agonists, ?x) ==> ClassIncludes(Serotonin 1d Receptor Agonists, ?x)",
+          "s_int": 1.0,
+          "c_int": 0.411765,
+          "s_ext": 1.0
+        },
+        {
+          "rule_id": "R_A_1452",
+          "shape": "shape-a",
+          "formula": "ClassIncludes(Serotonin 1d Receptor Agonists, ?x) ==> ClassIncludes(Serotonin 1b Receptor Agonists, ?x)",
+          "s_int": 1.0,
+          "c_int": 0.411765,
+          "s_ext": 1.0
+        }
+      ],
+      "acs_id": "ACS_2"
+    }
+  ],
+  "top_ground_molecule_sccs": [
+    {
+      "size": 14,
+      "relations": [
+        "GeneInPathway"
+      ],
+      "molecules": [
+        "GeneInPathway(CYSLTR1, Class A/1 (Rhodopsin-like receptors))",
+        "GeneInPathway(PTGDR2, Class A/1 (Rhodopsin-like receptors))",
+        "GeneInPathway(CHRM1, Class A/1 (Rhodopsin-like receptors))",
+        "GeneInPathway(CHRM2, Class A/1 (Rhodopsin-like receptors))",
+        "GeneInPathway(LTB4R, Class A/1 (Rhodopsin-like receptors))",
+        "GeneInPathway(CNR1, Class A/1 (Rhodopsin-like receptors))",
+        "GeneInPathway(ADORA1, Class A/1 (Rhodopsin-like receptors))",
+        "GeneInPathway(ADRA1A, Class A/1 (Rhodopsin-like receptors))",
+        "GeneInPathway(ADRA2B, Class A/1 (Rhodopsin-like receptors))",
+        "GeneInPathway(ADRB1, Class A/1 (Rhodopsin-like receptors))"
+      ]
+    },
+    {
+      "size": 2,
+      "relations": [
+        "ClassIncludes"
+      ],
+      "molecules": [
+        "ClassIncludes(Serotonin 1b Receptor Agonists, Almotriptan)",
+        "ClassIncludes(Serotonin 1d Receptor Agonists, Almotriptan)"
+      ]
+    },
+    {
+      "size": 2,
+      "relations": [
+        "ClassIncludes"
+      ],
+      "molecules": [
+        "ClassIncludes(Serotonin 1b Receptor Agonists, Naratriptan)",
+        "ClassIncludes(Serotonin 1d Receptor Agonists, Naratriptan)"
+      ]
+    },
+    {
+      "size": 2,
+      "relations": [
+        "GeneInPathway"
+      ],
+      "molecules": [
+        "GeneInPathway(CHRM3, Class A/1 (Rhodopsin-like receptors))",
+        "GeneInPathway(ADRA2A, Class A/1 (Rhodopsin-like receptors))"
+      ]
+    },
+    {
+      "size": 2,
+      "relations": [
+        "GeneInPathway"
+      ],
+      "molecules": [
+        "GeneInPathway(CHRM3, GPCR ligand binding)",
+        "GeneInPathway(ADRA2A, GPCR ligand binding)"
+      ]
+    },
+    {
+      "size": 2,
+      "relations": [
+        "GeneInPathway"
+      ],
+      "molecules": [
+        "GeneInPathway(CHRM3, Signaling Pathways)",
+        "GeneInPathway(ADRA2A, Signaling Pathways)"
+      ]
+    },
+    {
+      "size": 2,
+      "relations": [
+        "GeneInPathway"
+      ],
+      "molecules": [
+        "GeneInPathway(CHRM3, Signaling by GPCR)",
+        "GeneInPathway(ADRA2A, Signaling by GPCR)"
+      ]
+    },
+    {
+      "size": 2,
+      "relations": [
+        "GeneInPathway"
+      ],
+      "molecules": [
+        "GeneInPathway(CHRM3, GPCRs, Class A Rhodopsin-like)",
+        "GeneInPathway(ADRA2A, GPCRs, Class A Rhodopsin-like)"
+      ]
+    }
+  ],
+  "outputs": {
+    "acs_report_json": "/home/manhin/Dev/semantic-chemistry/data/hetionet/benchmarks/option-a1_s42/rq2_whole_topk_B300/acs_report.json",
+    "acs_atoms_metta": null
+  }
+}

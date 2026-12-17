@@ -483,9 +483,10 @@ def render_markdown_summary(report: dict[str, Any]) -> str:
             pc_blk = report["rq1"].get(tag_key)
             if pc_blk and pc_blk.get("checkpoints"):
                 cp = pc_blk["checkpoints"][-1]
+                st_suffix = f" ({pc_blk['status']})" if pc_blk.get("status", "ok") != "ok" else ""
                 rq1_rows.append(
                     {
-                        "name": f"{disp} [budget={cp['budget']}]",
+                        "name": f"{disp} [budget={cp['budget']}]{st_suffix}",
                         "work": cp["cum_row_computes"],
                         "inf_sec": cp["cum_active_inference_sec"],
                         "holdout_eval": cp["holdout_eval"],
@@ -493,6 +494,12 @@ def render_markdown_summary(report: dict[str, Any]) -> str:
                         "mean_min_rule_s": None,
                     }
                 )
+            elif pc_blk and pc_blk.get("status", "ok") != "ok":
+                lines.append(
+                    f"> **Note:** `{disp}` ended with `status={pc_blk.get('status')}` "
+                    f"(`wall={pc_blk.get('total_wall_sec')}s`, `rss_mb={pc_blk.get('peak_rss_mb')}`, `0` completed checkpoints)."
+                )
+                lines.append("")
         for ch_key, disp in (
             ("chamber_whole_extensional", "Chamber Softmax (Extensional)"),
             ("chamber_whole_intensional", "Chamber Softmax (Intensional)"),
@@ -653,34 +660,67 @@ def main() -> None:
         },
     }
 
+    report_path = out_dir / "benchmark_report.json"
+
+    def _flush_checkpoint_report() -> None:
+        report_path.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+
     pc_bwd_int: dict[str, Any] | None = None
     pc_fwd_int: dict[str, Any] | None = None
     pc_bwd_ext: dict[str, Any] | None = None
     pc_fwd_ext: dict[str, Any] | None = None
+    report["pettachainer_runs"] = {}
 
     def _run_pc(sub_name: str, mode: str, r_path: Path | None, b_list: Sequence[int]) -> dict[str, Any]:
         assert paths["pc_kb"] is not None, "PeTTaChainer KB path is required unless --skip-pettachainer is set"
-        return run_pettachainer_benchmark(
-            out_dir=out_dir / sub_name,
-            pc_kb_path=paths["pc_kb"],
-            pc_rules_path=r_path,
-            disease_syms=disease_syms,
-            holdout_targets=holdout_targets,
-            train_treats_pairs=train_treats,
-            mode=mode,
-            budgets=b_list,
-            kb_name=args.kb_name,
-            k_lookahead=args.k,
-            forward_seed_share=args.pc_forward_seed_share,
-            forward_min_evidence=args.pc_forward_min_evidence,
-            swipl_bin=args.swipl_bin,
-            petta_main=args.petta_main,
-            pettachainer_metta_dir=args.pettachainer_metta_dir,
-            load_cache_dir=args.load_cache_dir,
-            stack_limit=args.stack_limit,
-            ulimit_v_kb=args.ulimit_v_kb,
-            timeout_sec=args.pc_timeout_sec,
-        )
+        try:
+            res = run_pettachainer_benchmark(
+                out_dir=out_dir / sub_name,
+                pc_kb_path=paths["pc_kb"],
+                pc_rules_path=r_path,
+                disease_syms=disease_syms,
+                holdout_targets=holdout_targets,
+                train_treats_pairs=train_treats,
+                mode=mode,
+                budgets=b_list,
+                kb_name=args.kb_name,
+                k_lookahead=args.k,
+                forward_seed_share=args.pc_forward_seed_share,
+                forward_min_evidence=args.pc_forward_min_evidence,
+                swipl_bin=args.swipl_bin,
+                petta_main=args.petta_main,
+                pettachainer_metta_dir=args.pettachainer_metta_dir,
+                load_cache_dir=args.load_cache_dir,
+                stack_limit=args.stack_limit,
+                ulimit_v_kb=args.ulimit_v_kb,
+                timeout_sec=args.pc_timeout_sec,
+                allow_partial_on_timeout=True,
+            )
+        except Exception as exc:
+            print(f"[WARN] PeTTaChainer stage {sub_name} failed cleanly without aborting suite: {exc}", flush=True)
+            partial_json = out_dir / sub_name / f"pc_{mode}_result.json"
+            if partial_json.exists():
+                res = json.loads(partial_json.read_text(encoding="utf-8"))
+            else:
+                res = {
+                    "mode": mode,
+                    "status": "error",
+                    "error": str(exc),
+                    "exit_code": -1,
+                    "total_wall_sec": None,
+                    "peak_rss_mb": None,
+                    "compile_timing": {},
+                    "checkpoints": [],
+                }
+        if res.get("status", "ok") != "ok":
+            print(
+                f"[WARN] PeTTaChainer stage {sub_name} finished with status={res.get('status')} "
+                f"(salvaged {len(res.get('checkpoints', []))} checkpoints); continuing remaining benchmark stages.",
+                flush=True,
+            )
+        report["pettachainer_runs"][sub_name] = res
+        _flush_checkpoint_report()
+        return res
 
     if not args.skip_pettachainer and ("rq1" in stages or "rq2" in stages):
         pc_bwd_int = _run_pc("pc_bwd_intensional", "backward", paths["pc_rules"], [0] + bwd_steps)
@@ -689,16 +729,26 @@ def main() -> None:
             pc_bwd_ext = _run_pc("pc_bwd_extensional", "backward", paths["pc_ext_rules"], [0] + bwd_steps)
             pc_fwd_ext = _run_pc("pc_fwd_extensional", "forward", paths["pc_ext_rules"], fwd_units)
 
-    # Determine aligned firing budgets from PeTTaChainer's actual measured row_computes
-    if pc_fwd_int is not None:
-        open_budgets = sorted({max(1, cp["cum_row_computes"]) for cp in pc_fwd_int["checkpoints"] if cp["budget"] > 0})
-    else:
-        open_budgets = fallback_budgets
+    # Determine aligned firing budgets from PeTTaChainer's actual measured row_computes (or fallback if empty/timed out)
+    measured_open = (
+        sorted({max(1, cp["cum_row_computes"]) for cp in pc_fwd_int.get("checkpoints", []) if cp["budget"] > 0})
+        if pc_fwd_int is not None
+        else []
+    )
+    open_budgets = measured_open if measured_open else fallback_budgets
 
-    if pc_bwd_int is not None:
-        query_budgets = sorted({max(len(disease_syms), cp["cum_row_computes"]) for cp in pc_bwd_int["checkpoints"] if cp["budget"] > 0})
-    else:
-        query_budgets = fallback_budgets
+    measured_query = (
+        sorted(
+            {
+                max(len(disease_syms), cp["cum_row_computes"])
+                for cp in pc_bwd_int.get("checkpoints", [])
+                if cp["budget"] > 0
+            }
+        )
+        if pc_bwd_int is not None
+        else []
+    )
+    query_budgets = measured_query if measured_query else fallback_budgets
 
     max_open_budget = open_budgets[-1]
     primary_whole_int: dict[str, Any] | None = None

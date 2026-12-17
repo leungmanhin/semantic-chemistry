@@ -308,8 +308,8 @@ if Path("/content/drive/MyDrive").exists():
 try:
     from google.colab import files
     files.download(str(ARCHIVE_PATH))
-except ImportError:
-    print("Not inside Google Colab UI; archive is saved at:", ARCHIVE_PATH)
+except Exception as exc:
+    print(f"Browser download skipped ({type(exc).__name__}); archive is saved at: {ARCHIVE_PATH}")
 '''
 
 

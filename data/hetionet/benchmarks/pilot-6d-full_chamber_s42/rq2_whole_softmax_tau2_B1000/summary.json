@@ -1,0 +1,480 @@
+{
+  "kb": "/home/manhin/Dev/semantic-chemistry/data/hetionet/processed/pilot_6d_train80_s42_semchem.metta",
+  "rules": "/home/manhin/Dev/semantic-chemistry/data/hetionet/rules/pilot_6d_train80_s42_pln_minext3_L2_semchem_rules.metta",
+  "resolved_seed_entity": null,
+  "elapsed_sec": 5.899,
+  "events_sha256": "bcb28593aa951162ae155a65ccba5e890261a29494021a138d5d7e6a8acd1c1c",
+  "config": {
+    "chamber_id": "CH_rq2_whole_softmax_tau2_B1000",
+    "ticks": 15,
+    "budget_per_tick": 67,
+    "select_mode": "softmax",
+    "all_mode_safety_cap": 50000,
+    "temperature": 2.0,
+    "a_rule": 0.5,
+    "b_rule": 1.0,
+    "a_prem": 0.5,
+    "b_prem": 1.0,
+    "logit_eps": 0.001,
+    "rule_tv_source": "intensional",
+    "allow_zero_strength_rules": false,
+    "hop_damp": 0.9,
+    "cycle_damp": 0.25,
+    "k_lookahead": 10.0,
+    "c_max": 0.99,
+    "revise_food": true,
+    "min_stv_delta": 0.0001,
+    "seed_mode": "all",
+    "seed_hops": 1,
+    "food_feed_per_tick": 50,
+    "max_firings_per_rule_per_tick": 0,
+    "disable_cycles": false,
+    "random_seed": 42,
+    "emit_metta_events": false,
+    "export_derived_metta": false
+  },
+  "load_stats": {
+    "kb_nodes": 722,
+    "kb_food_edges": 4032,
+    "shape_a_loaded": 132294,
+    "shape_c_loaded": 29,
+    "rules_skipped_disabled": 0,
+    "rules_skipped_zero_strength": 2
+  },
+  "totals": {
+    "candidates_matched": 1824674,
+    "cyclic_candidates_pruned": 0,
+    "firings": 1005,
+    "shape_a_firings": 891,
+    "shape_c_firings": 114,
+    "new_molecules_created": 852,
+    "existing_molecules_revised": 153,
+    "food_molecules_revised": 143,
+    "cyclic_feedback_firings": 1,
+    "refire_events": 0,
+    "unique_rules_fired": 899,
+    "derived_molecules_total": 852,
+    "derived_by_rel": {
+      "GeneInPathway": 432,
+      "CompoundBindsGene": 279,
+      "CompoundResembles": 102,
+      "ClassIncludes": 12,
+      "DiseaseAssociatesGene": 10,
+      "Treats": 8,
+      "Palliates": 6,
+      "DiseaseResembles": 2,
+      "PresentsSymptom": 1
+    },
+    "novel_treats_count": 8,
+    "derived_metta_exported": 0
+  },
+  "top_fired_rules": [
+    {
+      "rule_id": "R_C_12",
+      "firings": 38
+    },
+    {
+      "rule_id": "R_C_11",
+      "firings": 18
+    },
+    {
+      "rule_id": "R_C_3",
+      "firings": 14
+    },
+    {
+      "rule_id": "R_C_4",
+      "firings": 13
+    },
+    {
+      "rule_id": "R_C_8",
+      "firings": 8
+    },
+    {
+      "rule_id": "R_C_6",
+      "firings": 6
+    },
+    {
+      "rule_id": "R_C_10",
+      "firings": 3
+    },
+    {
+      "rule_id": "R_C_5",
+      "firings": 3
+    },
+    {
+      "rule_id": "R_A_114424",
+      "firings": 2
+    },
+    {
+      "rule_id": "R_A_122972",
+      "firings": 2
+    },
+    {
+      "rule_id": "R_A_32845",
+      "firings": 2
+    },
+    {
+      "rule_id": "R_A_35219",
+      "firings": 2
+    },
+    {
+      "rule_id": "R_A_50952",
+      "firings": 2
+    },
+    {
+      "rule_id": "R_A_77420",
+      "firings": 2
+    },
+    {
+      "rule_id": "R_A_91570",
+      "firings": 2
+    }
+  ],
+  "top_novel_treats": [
+    {
+      "edge_id": "E_D_792",
+      "readable": "Treats(Pseudoephedrine, asthma)",
+      "u": "N_Compound_DB00852",
+      "v": "N_Disease_DOID_2841",
+      "s": 0.516496,
+      "c": 0.796478,
+      "sc": 0.411377,
+      "born_tick": 14,
+      "num_derivations": 1,
+      "sample_rules": [
+        "R_C_6"
+      ]
+    },
+    {
+      "edge_id": "E_D_287",
+      "readable": "Treats(Irbesartan, psoriasis)",
+      "u": "N_Compound_DB01029",
+      "v": "N_Disease_DOID_8893",
+      "s": 0.516496,
+      "c": 0.796478,
+      "sc": 0.411377,
+      "born_tick": 5,
+      "num_derivations": 1,
+      "sample_rules": [
+        "R_C_6"
+      ]
+    },
+    {
+      "edge_id": "E_D_137",
+      "readable": "Treats(Fluocinonide, asthma)",
+      "u": "N_Compound_DB01047",
+      "v": "N_Disease_DOID_2841",
+      "s": 0.316958,
+      "c": 0.457826,
+      "sc": 0.145111,
+      "born_tick": 3,
+      "num_derivations": 1,
+      "sample_rules": [
+        "R_A_17005"
+      ]
+    },
+    {
+      "edge_id": "E_D_341",
+      "readable": "Treats(Trandolapril, epilepsy syndrome)",
+      "u": "N_Compound_DB00519",
+      "v": "N_Disease_DOID_1826",
+      "s": 0.188032,
+      "c": 0.715955,
+      "sc": 0.134623,
+      "born_tick": 6,
+      "num_derivations": 1,
+      "sample_rules": [
+        "R_C_6"
+      ]
+    },
+    {
+      "edge_id": "E_D_304",
+      "readable": "Treats(Betaxolol, asthma)",
+      "u": "N_Compound_DB00195",
+      "v": "N_Disease_DOID_2841",
+      "s": 0.190364,
+      "c": 0.548709,
+      "sc": 0.104455,
+      "born_tick": 6,
+      "num_derivations": 1,
+      "sample_rules": [
+        "R_A_3723"
+      ]
+    },
+    {
+      "edge_id": "E_D_248",
+      "readable": "Treats(Nebivolol, migraine)",
+      "u": "N_Compound_DB04861",
+      "v": "N_Disease_DOID_6364",
+      "s": 0.147472,
+      "c": 0.578572,
+      "sc": 0.085323,
+      "born_tick": 5,
+      "num_derivations": 1,
+      "sample_rules": [
+        "R_A_3940"
+      ]
+    },
+    {
+      "edge_id": "E_D_165",
+      "readable": "Treats(Irbesartan, asthma)",
+      "u": "N_Compound_DB01029",
+      "v": "N_Disease_DOID_2841",
+      "s": 0.016223,
+      "c": 0.602308,
+      "sc": 0.009771,
+      "born_tick": 3,
+      "num_derivations": 1,
+      "sample_rules": [
+        "R_A_9498"
+      ]
+    },
+    {
+      "edge_id": "E_D_711",
+      "readable": "Treats(Hydrochlorothiazide, migraine)",
+      "u": "N_Compound_DB00999",
+      "v": "N_Disease_DOID_6364",
+      "s": 0.00178,
+      "c": 0.288072,
+      "sc": 0.000513,
+      "born_tick": 13,
+      "num_derivations": 1,
+      "sample_rules": [
+        "R_A_3760"
+      ]
+    }
+  ],
+  "per_tick": [
+    {
+      "tick": 1,
+      "frontier_size": 4032,
+      "candidates_matched": 1262445,
+      "cyclic_pruned": 0,
+      "firings": 67,
+      "shape_a_firings": 63,
+      "shape_c_firings": 4,
+      "new_molecules": 56,
+      "revised_molecules": 11,
+      "food_revised": 11,
+      "cyclic_feedback": 0,
+      "refires": 0,
+      "truncated_by_safety_cap": false
+    },
+    {
+      "tick": 2,
+      "frontier_size": 117,
+      "candidates_matched": 40090,
+      "cyclic_pruned": 0,
+      "firings": 67,
+      "shape_a_firings": 60,
+      "shape_c_firings": 7,
+      "new_molecules": 63,
+      "revised_molecules": 4,
+      "food_revised": 4,
+      "cyclic_feedback": 0,
+      "refires": 0,
+      "truncated_by_safety_cap": false
+    },
+    {
+      "tick": 3,
+      "frontier_size": 117,
+      "candidates_matched": 39336,
+      "cyclic_pruned": 0,
+      "firings": 67,
+      "shape_a_firings": 61,
+      "shape_c_firings": 6,
+      "new_molecules": 54,
+      "revised_molecules": 13,
+      "food_revised": 13,
+      "cyclic_feedback": 0,
+      "refires": 0,
+      "truncated_by_safety_cap": false
+    },
+    {
+      "tick": 4,
+      "frontier_size": 117,
+      "candidates_matched": 40902,
+      "cyclic_pruned": 0,
+      "firings": 67,
+      "shape_a_firings": 59,
+      "shape_c_firings": 8,
+      "new_molecules": 60,
+      "revised_molecules": 7,
+      "food_revised": 7,
+      "cyclic_feedback": 0,
+      "refires": 0,
+      "truncated_by_safety_cap": false
+    },
+    {
+      "tick": 5,
+      "frontier_size": 117,
+      "candidates_matched": 39795,
+      "cyclic_pruned": 0,
+      "firings": 67,
+      "shape_a_firings": 54,
+      "shape_c_firings": 13,
+      "new_molecules": 56,
+      "revised_molecules": 11,
+      "food_revised": 11,
+      "cyclic_feedback": 1,
+      "refires": 0,
+      "truncated_by_safety_cap": false
+    },
+    {
+      "tick": 6,
+      "frontier_size": 117,
+      "candidates_matched": 41052,
+      "cyclic_pruned": 0,
+      "firings": 67,
+      "shape_a_firings": 61,
+      "shape_c_firings": 6,
+      "new_molecules": 52,
+      "revised_molecules": 15,
+      "food_revised": 12,
+      "cyclic_feedback": 0,
+      "refires": 0,
+      "truncated_by_safety_cap": false
+    },
+    {
+      "tick": 7,
+      "frontier_size": 117,
+      "candidates_matched": 41004,
+      "cyclic_pruned": 0,
+      "firings": 67,
+      "shape_a_firings": 60,
+      "shape_c_firings": 7,
+      "new_molecules": 58,
+      "revised_molecules": 9,
+      "food_revised": 8,
+      "cyclic_feedback": 0,
+      "refires": 0,
+      "truncated_by_safety_cap": false
+    },
+    {
+      "tick": 8,
+      "frontier_size": 116,
+      "candidates_matched": 38399,
+      "cyclic_pruned": 0,
+      "firings": 67,
+      "shape_a_firings": 58,
+      "shape_c_firings": 9,
+      "new_molecules": 58,
+      "revised_molecules": 9,
+      "food_revised": 9,
+      "cyclic_feedback": 0,
+      "refires": 0,
+      "truncated_by_safety_cap": false
+    },
+    {
+      "tick": 9,
+      "frontier_size": 117,
+      "candidates_matched": 38477,
+      "cyclic_pruned": 0,
+      "firings": 67,
+      "shape_a_firings": 54,
+      "shape_c_firings": 13,
+      "new_molecules": 58,
+      "revised_molecules": 9,
+      "food_revised": 8,
+      "cyclic_feedback": 0,
+      "refires": 0,
+      "truncated_by_safety_cap": false
+    },
+    {
+      "tick": 10,
+      "frontier_size": 117,
+      "candidates_matched": 40223,
+      "cyclic_pruned": 0,
+      "firings": 67,
+      "shape_a_firings": 58,
+      "shape_c_firings": 9,
+      "new_molecules": 56,
+      "revised_molecules": 11,
+      "food_revised": 10,
+      "cyclic_feedback": 0,
+      "refires": 0,
+      "truncated_by_safety_cap": false
+    },
+    {
+      "tick": 11,
+      "frontier_size": 117,
+      "candidates_matched": 39812,
+      "cyclic_pruned": 0,
+      "firings": 67,
+      "shape_a_firings": 61,
+      "shape_c_firings": 6,
+      "new_molecules": 60,
+      "revised_molecules": 7,
+      "food_revised": 7,
+      "cyclic_feedback": 0,
+      "refires": 0,
+      "truncated_by_safety_cap": false
+    },
+    {
+      "tick": 12,
+      "frontier_size": 117,
+      "candidates_matched": 41034,
+      "cyclic_pruned": 0,
+      "firings": 67,
+      "shape_a_firings": 62,
+      "shape_c_firings": 5,
+      "new_molecules": 54,
+      "revised_molecules": 13,
+      "food_revised": 12,
+      "cyclic_feedback": 0,
+      "refires": 0,
+      "truncated_by_safety_cap": false
+    },
+    {
+      "tick": 13,
+      "frontier_size": 117,
+      "candidates_matched": 37350,
+      "cyclic_pruned": 0,
+      "firings": 67,
+      "shape_a_firings": 62,
+      "shape_c_firings": 5,
+      "new_molecules": 60,
+      "revised_molecules": 7,
+      "food_revised": 7,
+      "cyclic_feedback": 0,
+      "refires": 0,
+      "truncated_by_safety_cap": false
+    },
+    {
+      "tick": 14,
+      "frontier_size": 117,
+      "candidates_matched": 42422,
+      "cyclic_pruned": 0,
+      "firings": 67,
+      "shape_a_firings": 60,
+      "shape_c_firings": 7,
+      "new_molecules": 49,
+      "revised_molecules": 18,
+      "food_revised": 18,
+      "cyclic_feedback": 0,
+      "refires": 0,
+      "truncated_by_safety_cap": false
+    },
+    {
+      "tick": 15,
+      "frontier_size": 117,
+      "candidates_matched": 42333,
+      "cyclic_pruned": 0,
+      "firings": 67,
+      "shape_a_firings": 58,
+      "shape_c_firings": 9,
+      "new_molecules": 58,
+      "revised_molecules": 9,
+      "food_revised": 6,
+      "cyclic_feedback": 0,
+      "refires": 0,
+      "truncated_by_safety_cap": false
+    }
+  ],
+  "outputs": {
+    "events_jsonl": "/home/manhin/Dev/semantic-chemistry/data/hetionet/benchmarks/pilot-6d-full_chamber_s42/rq2_whole_softmax_tau2_B1000/events.jsonl",
+    "summary_json": "/home/manhin/Dev/semantic-chemistry/data/hetionet/benchmarks/pilot-6d-full_chamber_s42/rq2_whole_softmax_tau2_B1000/summary.json",
+    "derived_metta": null,
+    "events_metta": null
+  }
+}

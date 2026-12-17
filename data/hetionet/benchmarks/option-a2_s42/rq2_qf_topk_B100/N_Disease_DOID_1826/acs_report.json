@@ -1,0 +1,280 @@
+{
+  "events_source": "/home/manhin/Dev/semantic-chemistry/data/hetionet/benchmarks/option-a2_s42/rq2_qf_topk_B100/N_Disease_DOID_1826/events.jsonl",
+  "config": {
+    "activity_threshold": 2,
+    "min_effective_delta": 0.0001,
+    "track_tick_births": true,
+    "max_irrrafs": 0,
+    "export_metta": false
+  },
+  "log_summary": {
+    "total_events": 45,
+    "max_tick": 15,
+    "unique_rules_observed": 9,
+    "observed_food_molecules": 27,
+    "food_reachable_molecules": 28,
+    "food_grounded_events": 45,
+    "ungrounded_events_filtered": 0
+  },
+  "raf_summary": {
+    "seeded_maxraf_rule_count": 7,
+    "strict_raw_food_maxraf_rule_count": 7,
+    "maxraf_core_rule_count": 5,
+    "maxraf_downstream_tail_rule_count": 2,
+    "candidate_scc_count": 2,
+    "active_acs_count": 0,
+    "largest_candidate_scc_size": 3,
+    "largest_active_acs_size": 0,
+    "candidates_by_tier": {
+      "multi-step-acs": 1,
+      "trivial-2cycle": 1
+    },
+    "ground_molecule_scc_count": 5,
+    "ground_molecule_scc_sizes": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ]
+  },
+  "birth_timeline": [
+    {
+      "tick": 4,
+      "event": "birth",
+      "size": 2,
+      "rules": [
+        "R_A_23945",
+        "R_A_24049"
+      ]
+    },
+    {
+      "tick": 5,
+      "event": "birth",
+      "size": 2,
+      "rules": [
+        "R_A_23553",
+        "R_A_25082"
+      ]
+    },
+    {
+      "tick": 11,
+      "event": "growth",
+      "from_size": 2,
+      "to_size": 3,
+      "added_rules": [
+        "R_A_25361"
+      ],
+      "rules": [
+        "R_A_23945",
+        "R_A_24049",
+        "R_A_25361"
+      ]
+    }
+  ],
+  "candidates": [
+    {
+      "size": 3,
+      "tier": "multi-step-acs",
+      "is_active_acs": false,
+      "has_ground_closure": true,
+      "directly_food_bootstrapped": true,
+      "rules": [
+        "R_A_23945",
+        "R_A_24049",
+        "R_A_25361"
+      ],
+      "rule_shapes": [
+        "shape-a"
+      ],
+      "relations": [
+        "GeneInPathway"
+      ],
+      "activity": {
+        "min_rule_firings": 1,
+        "total_firings": 16,
+        "internal_trigger_edges": 4,
+        "min_trigger_edge_flux": 1,
+        "active_ticks": 13,
+        "first_fire_tick": 2,
+        "birth_tick": 4,
+        "last_tick": 15,
+        "lifespan_ticks": 12,
+        "cyclic_feedback_events": 9,
+        "refire_events": 6,
+        "rule_firings": {
+          "R_A_23945": 9,
+          "R_A_24049": 6,
+          "R_A_25361": 1
+        }
+      },
+      "ground_closure": {
+        "ground_scc_count": 4,
+        "largest_ground_scc_size": 2,
+        "sample_ground_molecules": [
+          "GeneInPathway(CHRM1, GPCR downstream signaling)",
+          "GeneInPathway(CHRM1, GPCR ligand binding)"
+        ]
+      },
+      "downstream_tail_size": 2,
+      "downstream_tail_rules": [
+        "R_A_23944",
+        "R_A_24048"
+      ],
+      "derived_molecules_total": 0,
+      "derived_molecules_by_rel": {},
+      "food_molecules_revised": 9,
+      "minimal_irrrafs": [],
+      "rules_detail": [
+        {
+          "rule_id": "R_A_23945",
+          "shape": "shape-a",
+          "formula": "GeneInPathway(?x, GPCR downstream signaling) ==> GeneInPathway(?x, GPCR ligand binding)",
+          "s_int": 1.0,
+          "c_int": 0.72973,
+          "s_ext": 1.0
+        },
+        {
+          "rule_id": "R_A_24049",
+          "shape": "shape-a",
+          "formula": "GeneInPathway(?x, GPCR ligand binding) ==> GeneInPathway(?x, GPCR downstream signaling)",
+          "s_int": 1.0,
+          "c_int": 0.72973,
+          "s_ext": 1.0
+        },
+        {
+          "rule_id": "R_A_25361",
+          "shape": "shape-a",
+          "formula": "GeneInPathway(CHRM3, ?x) ==> GeneInPathway(CHRM1, ?x)",
+          "s_int": 1.0,
+          "c_int": 0.473684,
+          "s_ext": 0.888889
+        }
+      ],
+      "acs_id": "ACS_1"
+    },
+    {
+      "size": 2,
+      "tier": "trivial-2cycle",
+      "is_active_acs": false,
+      "has_ground_closure": true,
+      "directly_food_bootstrapped": true,
+      "rules": [
+        "R_A_23553",
+        "R_A_25082"
+      ],
+      "rule_shapes": [
+        "shape-a"
+      ],
+      "relations": [
+        "GeneInPathway"
+      ],
+      "activity": {
+        "min_rule_firings": 1,
+        "total_firings": 4,
+        "internal_trigger_edges": 2,
+        "min_trigger_edge_flux": 1,
+        "active_ticks": 4,
+        "first_fire_tick": 3,
+        "birth_tick": 5,
+        "last_tick": 6,
+        "lifespan_ticks": 2,
+        "cyclic_feedback_events": 2,
+        "refire_events": 1,
+        "rule_firings": {
+          "R_A_23553": 3,
+          "R_A_25082": 1
+        }
+      },
+      "ground_closure": {
+        "ground_scc_count": 1,
+        "largest_ground_scc_size": 2,
+        "sample_ground_molecules": [
+          "GeneInPathway(CHRM3, Amine ligand-binding receptors)",
+          "GeneInPathway(CHRM3, Monoamine GPCRs)"
+        ]
+      },
+      "downstream_tail_size": 0,
+      "downstream_tail_rules": [],
+      "derived_molecules_total": 0,
+      "derived_molecules_by_rel": {},
+      "food_molecules_revised": 3,
+      "minimal_irrrafs": [],
+      "rules_detail": [
+        {
+          "rule_id": "R_A_23553",
+          "shape": "shape-a",
+          "formula": "GeneInPathway(?x, Amine ligand-binding receptors) ==> GeneInPathway(?x, Monoamine GPCRs)",
+          "s_int": 1.0,
+          "c_int": 0.62963,
+          "s_ext": 1.0
+        },
+        {
+          "rule_id": "R_A_25082",
+          "shape": "shape-a",
+          "formula": "GeneInPathway(?x, Monoamine GPCRs) ==> GeneInPathway(?x, Amine ligand-binding receptors)",
+          "s_int": 1.0,
+          "c_int": 0.62963,
+          "s_ext": 1.0
+        }
+      ],
+      "acs_id": "ACS_2"
+    }
+  ],
+  "top_ground_molecule_sccs": [
+    {
+      "size": 2,
+      "relations": [
+        "GeneInPathway"
+      ],
+      "molecules": [
+        "GeneInPathway(CHRM1, GPCR downstream signaling)",
+        "GeneInPathway(CHRM1, GPCR ligand binding)"
+      ]
+    },
+    {
+      "size": 2,
+      "relations": [
+        "GeneInPathway"
+      ],
+      "molecules": [
+        "GeneInPathway(CHRM2, GPCR downstream signaling)",
+        "GeneInPathway(CHRM2, GPCR ligand binding)"
+      ]
+    },
+    {
+      "size": 2,
+      "relations": [
+        "GeneInPathway"
+      ],
+      "molecules": [
+        "GeneInPathway(CHRM3, Amine ligand-binding receptors)",
+        "GeneInPathway(CHRM3, Monoamine GPCRs)"
+      ]
+    },
+    {
+      "size": 2,
+      "relations": [
+        "GeneInPathway"
+      ],
+      "molecules": [
+        "GeneInPathway(CHRM3, GPCR downstream signaling)",
+        "GeneInPathway(CHRM3, GPCR ligand binding)"
+      ]
+    },
+    {
+      "size": 2,
+      "relations": [
+        "GeneInPathway"
+      ],
+      "molecules": [
+        "GeneInPathway(CNR1, GPCR downstream signaling)",
+        "GeneInPathway(CNR1, GPCR ligand binding)"
+      ]
+    }
+  ],
+  "outputs": {
+    "acs_report_json": "/home/manhin/Dev/semantic-chemistry/data/hetionet/benchmarks/option-a2_s42/rq2_qf_topk_B100/N_Disease_DOID_1826/acs_report.json",
+    "acs_atoms_metta": null
+  }
+}
