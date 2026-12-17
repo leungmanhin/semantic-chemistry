@@ -622,7 +622,7 @@ def main() -> None:
 
     holdout_diseases = sorted({t.dst_sym for t in holdout_targets})
     all_kb_diseases = sorted(nid for nid, kd in base_space.node_kind.items() if kd == "Disease")
-    disease_syms = holdout_diseases if holdout_diseases else all_kb_diseases
+    disease_syms = all_kb_diseases if all_kb_diseases else holdout_diseases
 
     tier_counts: dict[str, int] = {}
     for t in holdout_targets:

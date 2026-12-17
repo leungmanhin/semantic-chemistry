@@ -1,0 +1,182 @@
+[
+  {
+    "relation": "Treats",
+    "src_sym": "N_Compound_DB00555",
+    "src_label": "Lamotrigine",
+    "dst_sym": "N_Disease_DOID_1826",
+    "dst_label": "epilepsy syndrome",
+    "difficulty": "obvious",
+    "tier": "tier1_obvious"
+  },
+  {
+    "relation": "Treats",
+    "src_sym": "N_Compound_DB01275",
+    "src_label": "Hydralazine",
+    "dst_sym": "N_Disease_DOID_10763",
+    "dst_label": "hypertension",
+    "difficulty": "non-obvious",
+    "tier": "tier3_distant_creative"
+  },
+  {
+    "relation": "Treats",
+    "src_sym": "N_Compound_DB01029",
+    "src_label": "Irbesartan",
+    "dst_sym": "N_Disease_DOID_10763",
+    "dst_label": "hypertension",
+    "difficulty": "obvious",
+    "tier": "tier1_obvious"
+  },
+  {
+    "relation": "Treats",
+    "src_sym": "N_Compound_DB00226",
+    "src_label": "Guanadrel",
+    "dst_sym": "N_Disease_DOID_10763",
+    "dst_label": "hypertension",
+    "difficulty": "non-obvious",
+    "tier": "tier2_direct_2hop"
+  },
+  {
+    "relation": "Treats",
+    "src_sym": "N_Compound_DB00421",
+    "src_label": "Spironolactone",
+    "dst_sym": "N_Disease_DOID_10763",
+    "dst_label": "hypertension",
+    "difficulty": "non-obvious",
+    "tier": "tier2_direct_2hop"
+  },
+  {
+    "relation": "Treats",
+    "src_sym": "N_Compound_DB00177",
+    "src_label": "Valsartan",
+    "dst_sym": "N_Disease_DOID_10763",
+    "dst_label": "hypertension",
+    "difficulty": "obvious",
+    "tier": "tier1_obvious"
+  },
+  {
+    "relation": "Treats",
+    "src_sym": "N_Compound_DB01203",
+    "src_label": "Nadolol",
+    "dst_sym": "N_Disease_DOID_10763",
+    "dst_label": "hypertension",
+    "difficulty": "obvious",
+    "tier": "tier1_obvious"
+  },
+  {
+    "relation": "Treats",
+    "src_sym": "N_Compound_DB00629",
+    "src_label": "Guanabenz",
+    "dst_sym": "N_Disease_DOID_10763",
+    "dst_label": "hypertension",
+    "difficulty": "obvious",
+    "tier": "tier1_obvious"
+  },
+  {
+    "relation": "Treats",
+    "src_sym": "N_Compound_DB00187",
+    "src_label": "Esmolol",
+    "dst_sym": "N_Disease_DOID_10763",
+    "dst_label": "hypertension",
+    "difficulty": "obvious",
+    "tier": "tier1_obvious"
+  },
+  {
+    "relation": "Treats",
+    "src_sym": "N_Compound_DB00909",
+    "src_label": "Zonisamide",
+    "dst_sym": "N_Disease_DOID_1826",
+    "dst_label": "epilepsy syndrome",
+    "difficulty": "obvious",
+    "tier": "tier1_obvious"
+  },
+  {
+    "relation": "Treats",
+    "src_sym": "N_Compound_DB00881",
+    "src_label": "Quinapril",
+    "dst_sym": "N_Disease_DOID_10763",
+    "dst_label": "hypertension",
+    "difficulty": "obvious",
+    "tier": "tier1_obvious"
+  },
+  {
+    "relation": "Treats",
+    "src_sym": "N_Compound_DB00350",
+    "src_label": "Minoxidil",
+    "dst_sym": "N_Disease_DOID_10763",
+    "dst_label": "hypertension",
+    "difficulty": "non-obvious",
+    "tier": "tier2_direct_2hop"
+  },
+  {
+    "relation": "Treats",
+    "src_sym": "N_Compound_DB04861",
+    "src_label": "Nebivolol",
+    "dst_sym": "N_Disease_DOID_10763",
+    "dst_label": "hypertension",
+    "difficulty": "non-obvious",
+    "tier": "tier2_direct_2hop"
+  },
+  {
+    "relation": "Treats",
+    "src_sym": "N_Compound_DB00349",
+    "src_label": "Clobazam",
+    "dst_sym": "N_Disease_DOID_1826",
+    "dst_label": "epilepsy syndrome",
+    "difficulty": "obvious",
+    "tier": "tier1_obvious"
+  },
+  {
+    "relation": "Treats",
+    "src_sym": "N_Compound_DB06201",
+    "src_label": "Rufinamide",
+    "dst_sym": "N_Disease_DOID_1826",
+    "dst_label": "epilepsy syndrome",
+    "difficulty": "non-obvious",
+    "tier": "tier2_direct_2hop"
+  },
+  {
+    "relation": "Treats",
+    "src_sym": "N_Compound_DB00722",
+    "src_label": "Lisinopril",
+    "dst_sym": "N_Disease_DOID_10763",
+    "dst_label": "hypertension",
+    "difficulty": "obvious",
+    "tier": "tier1_obvious"
+  },
+  {
+    "relation": "Treats",
+    "src_sym": "N_Compound_DB00571",
+    "src_label": "Propranolol",
+    "dst_sym": "N_Disease_DOID_10763",
+    "dst_label": "hypertension",
+    "difficulty": "obvious",
+    "tier": "tier1_obvious"
+  },
+  {
+    "relation": "Treats",
+    "src_sym": "N_Compound_DB00700",
+    "src_label": "Eplerenone",
+    "dst_sym": "N_Disease_DOID_10763",
+    "dst_label": "hypertension",
+    "difficulty": "non-obvious",
+    "tier": "tier2_direct_2hop"
+  },
+  {
+    "relation": "Treats",
+    "src_sym": "N_Compound_DB00598",
+    "src_label": "Labetalol",
+    "dst_sym": "N_Disease_DOID_10763",
+    "dst_label": "hypertension",
+    "difficulty": "obvious",
+    "tier": "tier1_obvious"
+  },
+  {
+    "relation": "Treats",
+    "src_sym": "N_Compound_DB00887",
+    "src_label": "Bumetanide",
+    "dst_sym": "N_Disease_DOID_10763",
+    "dst_label": "hypertension",
+    "difficulty": "obvious",
+    "tier": "tier1_obvious"
+  }
+]
