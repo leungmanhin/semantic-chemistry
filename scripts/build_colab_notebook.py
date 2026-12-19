@@ -65,6 +65,7 @@ else:
 CELL_3_SWIPL = """
 %%bash
 set -euo pipefail
+export DEBIAN_FRONTEND=noninteractive
 if ! command -v swipl >/dev/null 2>&1 || ! swipl --version | grep -Eq "version (9\\.[2-9]|1[0-9])"; then
   echo "Installing modern SWI-Prolog from ppa:swi-prolog/stable..."
   sudo add-apt-repository -y ppa:swi-prolog/stable
@@ -225,7 +226,7 @@ PRIMARY_TAU = 2.0
 CHAMBER_TICKS = 15
 SEED = 42
 STACK_LIMIT = "24g"          # Generous Prolog stack for 51 GB Colab runtime
-PC_TIMEOUT_SEC = 3600
+PC_TIMEOUT_SEC = 5400        # 90-min safety ceiling per PeTTaChainer subprocess
 
 cmd = [
     sys.executable,
@@ -250,6 +251,98 @@ subprocess.run(cmd, check=True)
 summary_md = SC_DIR / "data" / "hetionet" / "benchmarks" / f"{PRESET}_s{SEED}" / "benchmark_summary.md"
 if summary_md.exists():
     display(Markdown(summary_md.read_text(encoding="utf-8")))
+'''
+
+CELL_6B_HIGHLIGHTS = '''
+import json
+from IPython.display import Markdown, display
+from pathlib import Path
+
+WORK = Path("/content") if Path("/content").exists() else Path.cwd()
+REPORT_JSON = WORK / "semantic-chemistry" / "data" / "hetionet" / "benchmarks" / f"{PRESET}_s{SEED}" / "benchmark_report.json"
+
+if REPORT_JSON.exists():
+    rep = json.loads(REPORT_JSON.read_text(encoding="utf-8"))
+    md = ["## Meeting Highlights: Resource Profile & Recovered Drug-Disease Targets", ""]
+
+    # 1. System Resource Comparison Table
+    md.extend([
+        "### A. Runtime & Memory Profile (`132,325`-Rule `pilot-6d-full`)",
+        "",
+        "| Engine / Stage | Status | Compile / Load (s) | Active Inference (s) | Total Wall (s) | Peak RSS (MB) | Final Holdout Recall |",
+        "|---|---|---:|---:|---:|---:|---:|",
+    ])
+    for key, label in [
+        ("pc_backward_intensional", "PeTTaChainer BWD (132,323 Intensional Rules)"),
+        ("pc_forward_intensional", "PeTTaChainer FWD (132,323 Intensional Rules)"),
+        ("pc_backward_extensional", "PeTTaChainer BWD (43,270 Extensional Rules)"),
+        ("pc_forward_extensional", "PeTTaChainer FWD (43,270 Extensional Rules)"),
+    ]:
+        blk = rep.get("rq1", {}).get(key)
+        if blk:
+            comp_s = (blk.get("compile_timing") or {}).get("total_compile_sec")
+            comp_str = f"{comp_s:.1f}" if isinstance(comp_s, (int, float)) else "-"
+            cps = blk.get("checkpoints") or []
+            inf_s = cps[-1]["cum_active_inference_sec"] if cps else 0.0
+            rec_str = (
+                f"{cps[-1]['holdout_eval']['recovered_total']}/{cps[-1]['holdout_eval']['holdout_total']}"
+                if cps else "0/35"
+            )
+            rss_str = f"{blk['peak_rss_mb']:,.1f}" if blk.get("peak_rss_mb") else "-"
+            wall_str = f"{blk['total_wall_sec']:,.1f}" if blk.get("total_wall_sec") else "-"
+            md.append(f"| {label} | `{blk.get('status', 'ok')}` | {comp_str} | {inf_s:.1f} | {wall_str} | {rss_str} | **{rec_str}** |")
+
+    for label, blk in [
+        ("SemChem Whole Softmax (tau=2, Extensional, B=3000)", rep.get("rq1", {}).get("chamber_whole_extensional")),
+        ("SemChem Whole Softmax (tau=2, Intensional, B=3000)", rep.get("rq1", {}).get("chamber_whole_intensional")),
+        ("SemChem Acyclic Control (--disable-cycles, tau=2, B=3000)", rep.get("rq3", {}).get("acyclic_control")),
+    ]:
+        if blk:
+            ev = blk["holdout_eval"]
+            load_s = float(blk.get("load_sec", 0.0))
+            wall_s = load_s + float(blk["active_inference_sec"])
+            md.append(
+                f"| {label} | `ok` | {load_s:.2f} | {blk['active_inference_sec']:.2f} | "
+                f"{wall_s:.2f} | < 350 | **{ev['recovered_total']}/{ev['holdout_total']}** |"
+            )
+    for qrun in rep.get("rq2", {}).get("query_focused_runs", []):
+        if qrun.get("select_mode") == "softmax" and qrun.get("target_firings") == max(rep.get("rq2", {}).get("query_budgets_aligned", [0])):
+            ev = qrun["holdout_eval"]
+            md.append(
+                f"| SemChem Disease-Seeded Softmax (tau=2, B={qrun['target_firings']}) | `ok` | "
+                f"- | {qrun['active_inference_sec']:.2f} | {qrun['active_inference_sec']:.2f} | < 350 | "
+                f"**{ev['recovered_total']}/{ev['holdout_total']}** |"
+            )
+
+    # 2. Concrete Recovered Holdout Predictions Across Conditions
+    md.extend(["", "### B. Recovered Held-Out `Treats(Compound, Disease)` Targets & Bottleneck Rule Strengths", ""])
+    seen_lines = []
+    candidates_to_check = []
+    for k in ("pc_backward_intensional", "pc_forward_intensional", "pc_backward_extensional", "pc_forward_extensional"):
+        b = rep.get("rq1", {}).get(k)
+        if b and b.get("checkpoints"):
+            for t in b["checkpoints"][-1]["holdout_eval"].get("targets_detail", []):
+                if t.get("recovered"):
+                    seen_lines.append(
+                        f"- **`{k}`**: `{t['src_label']} -> {t['dst_label']}` (`{t['tier']}`, rank={t['disease_rank']}, STV={t['stv']})"
+                    )
+    all_ch_runs = (
+        [rep.get("rq1", {}).get("chamber_whole_extensional"), rep.get("rq1", {}).get("chamber_whole_intensional")]
+        + rep.get("rq2", {}).get("open_ended_runs", [])
+        + rep.get("rq2", {}).get("query_focused_runs", [])
+        + [rep.get("rq3", {}).get("acyclic_control"), rep.get("rq3", {}).get("ablate_acs_upstream")]
+    )
+    for r in all_ch_runs:
+        if not r:
+            continue
+        for tr in r.get("derivation_trace", {}).get("recovered_targets_trace", []):
+            seen_lines.append(
+                f"- **`{r['label']}`**: `{tr['src_label']} -> {tr['dst_label']}` "
+                f"(`{tr['tier']}`, hops={tr['first_hops']}, bottleneck `min_rule_s={tr['first_min_rule_s']:.4f}`, "
+                f"touches_active_acs={tr['touches_active_acs']})"
+            )
+    md.extend(seen_lines if seen_lines else ["- *(No holdout targets recovered)*"])
+    display(Markdown("\\n".join(md)))
 '''
 
 CELL_7_FAST_CHEM_EXPLORE = '''
@@ -335,11 +428,16 @@ def build_notebook() -> dict:
         ),
         _code_cell("bench-main", CELL_6_MAIN_BENCH),
         _md_cell(
+            "highlights-md",
+            "## 5. Meeting Summary: Resource Comparison & Recovered Drug-Repurposing Targets",
+        ),
+        _code_cell("bench-highlights", CELL_6B_HIGHLIGHTS),
+        _md_cell(
             "explore-md",
-            "## 5. *(Optional)* Fast Chemistry-Only Exploratory Sweep (Seconds per Run)",
+            "## 6. *(Optional)* Fast Chemistry-Only Exploratory Sweep (Seconds per Run)",
         ),
         _code_cell("explore-chem", CELL_7_FAST_CHEM_EXPLORE),
-        _md_cell("download-md", "## 6. Package & Download Results (`colab_benchmark_results.tar.gz`)"),
+        _md_cell("download-md", "## 7. Package & Download Results (`colab_benchmark_results.tar.gz`)"),
         _code_cell("download-tar", CELL_8_DOWNLOAD),
     ]
     return {

@@ -1,0 +1,692 @@
+{
+  "events_source": "/content/semantic-chemistry/data/hetionet/benchmarks/pilot-6d-full_s42/rq2_qf_topk_B514/N_Disease_DOID_8893/events.jsonl",
+  "config": {
+    "activity_threshold": 2,
+    "min_effective_delta": 0.0001,
+    "track_tick_births": true,
+    "max_irrrafs": 0,
+    "export_metta": false
+  },
+  "log_summary": {
+    "total_events": 90,
+    "max_tick": 15,
+    "unique_rules_observed": 29,
+    "observed_food_molecules": 36,
+    "food_reachable_molecules": 36,
+    "food_grounded_events": 90,
+    "ungrounded_events_filtered": 0
+  },
+  "raf_summary": {
+    "seeded_maxraf_rule_count": 20,
+    "strict_raw_food_maxraf_rule_count": 20,
+    "maxraf_core_rule_count": 20,
+    "maxraf_downstream_tail_rule_count": 0,
+    "candidate_scc_count": 4,
+    "active_acs_count": 3,
+    "largest_candidate_scc_size": 6,
+    "largest_active_acs_size": 6,
+    "candidates_by_tier": {
+      "multi-step-acs": 3,
+      "trivial-2cycle": 1
+    },
+    "ground_molecule_scc_count": 10,
+    "ground_molecule_scc_sizes": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      2,
+      2,
+      2,
+      2,
+      2
+    ]
+  },
+  "birth_timeline": [
+    {
+      "tick": 2,
+      "event": "birth",
+      "size": 2,
+      "rules": [
+        "R_A_79207",
+        "R_A_79496"
+      ]
+    },
+    {
+      "tick": 5,
+      "event": "birth",
+      "size": 2,
+      "rules": [
+        "R_A_26133",
+        "R_A_26177"
+      ]
+    },
+    {
+      "tick": 6,
+      "event": "birth",
+      "size": 2,
+      "rules": [
+        "R_A_111854",
+        "R_A_97333"
+      ]
+    },
+    {
+      "tick": 8,
+      "event": "growth",
+      "from_size": 2,
+      "to_size": 5,
+      "added_rules": [
+        "R_A_79210",
+        "R_A_85328",
+        "R_A_85329"
+      ],
+      "rules": [
+        "R_A_79207",
+        "R_A_79210",
+        "R_A_79496",
+        "R_A_85328",
+        "R_A_85329"
+      ]
+    },
+    {
+      "tick": 8,
+      "event": "growth",
+      "from_size": 2,
+      "to_size": 4,
+      "added_rules": [
+        "R_A_25929",
+        "R_A_26174"
+      ],
+      "rules": [
+        "R_A_25929",
+        "R_A_26133",
+        "R_A_26174",
+        "R_A_26177"
+      ]
+    },
+    {
+      "tick": 9,
+      "event": "growth",
+      "from_size": 5,
+      "to_size": 6,
+      "added_rules": [
+        "R_A_79499"
+      ],
+      "rules": [
+        "R_A_79207",
+        "R_A_79210",
+        "R_A_79496",
+        "R_A_79499",
+        "R_A_85328",
+        "R_A_85329"
+      ]
+    },
+    {
+      "tick": 10,
+      "event": "growth",
+      "from_size": 4,
+      "to_size": 6,
+      "added_rules": [
+        "R_A_25930",
+        "R_A_26130"
+      ],
+      "rules": [
+        "R_A_25929",
+        "R_A_25930",
+        "R_A_26130",
+        "R_A_26133",
+        "R_A_26174",
+        "R_A_26177"
+      ]
+    },
+    {
+      "tick": 12,
+      "event": "birth",
+      "size": 2,
+      "rules": [
+        "R_A_93360",
+        "R_A_95803"
+      ]
+    },
+    {
+      "tick": 13,
+      "event": "growth",
+      "from_size": 2,
+      "to_size": 5,
+      "added_rules": [
+        "R_A_93359",
+        "R_A_93656",
+        "R_A_93657"
+      ],
+      "rules": [
+        "R_A_93359",
+        "R_A_93360",
+        "R_A_93656",
+        "R_A_93657",
+        "R_A_95803"
+      ]
+    },
+    {
+      "tick": 14,
+      "event": "growth",
+      "from_size": 5,
+      "to_size": 6,
+      "added_rules": [
+        "R_A_95804"
+      ],
+      "rules": [
+        "R_A_93359",
+        "R_A_93360",
+        "R_A_93656",
+        "R_A_93657",
+        "R_A_95803",
+        "R_A_95804"
+      ]
+    }
+  ],
+  "candidates": [
+    {
+      "size": 6,
+      "tier": "multi-step-acs",
+      "is_active_acs": true,
+      "has_ground_closure": true,
+      "directly_food_bootstrapped": true,
+      "rules": [
+        "R_A_79207",
+        "R_A_79210",
+        "R_A_79496",
+        "R_A_79499",
+        "R_A_85328",
+        "R_A_85329"
+      ],
+      "rule_shapes": [
+        "shape-a"
+      ],
+      "relations": [
+        "GeneInPathway"
+      ],
+      "activity": {
+        "min_rule_firings": 3,
+        "total_firings": 30,
+        "internal_trigger_edges": 12,
+        "min_trigger_edge_flux": 2,
+        "active_ticks": 9,
+        "first_fire_tick": 1,
+        "birth_tick": 2,
+        "last_tick": 14,
+        "lifespan_ticks": 13,
+        "cyclic_feedback_events": 20,
+        "refire_events": 18,
+        "rule_firings": {
+          "R_A_79207": 7,
+          "R_A_79210": 7,
+          "R_A_79496": 7,
+          "R_A_79499": 3,
+          "R_A_85328": 3,
+          "R_A_85329": 3
+        }
+      },
+      "ground_closure": {
+        "ground_scc_count": 2,
+        "largest_ground_scc_size": 3,
+        "sample_ground_molecules": [
+          "GeneInPathway(PPARG, Gene Expression)",
+          "GeneInPathway(PPARG, Generic Transcription Pathway)",
+          "GeneInPathway(PPARG, Nuclear Receptor transcription pathway)"
+        ]
+      },
+      "downstream_tail_size": 0,
+      "downstream_tail_rules": [],
+      "derived_molecules_total": 0,
+      "derived_molecules_by_rel": {},
+      "food_molecules_revised": 6,
+      "minimal_irrrafs": [],
+      "rules_detail": [
+        {
+          "rule_id": "R_A_79207",
+          "shape": "shape-a",
+          "formula": "GeneInPathway(?x, Gene Expression) ==> GeneInPathway(?x, Generic Transcription Pathway)",
+          "s_int": 1.0,
+          "c_int": 0.411765,
+          "s_ext": 1.0
+        },
+        {
+          "rule_id": "R_A_79210",
+          "shape": "shape-a",
+          "formula": "GeneInPathway(?x, Gene Expression) ==> GeneInPathway(?x, Nuclear Receptor transcription pathway)",
+          "s_int": 1.0,
+          "c_int": 0.411765,
+          "s_ext": 1.0
+        },
+        {
+          "rule_id": "R_A_79496",
+          "shape": "shape-a",
+          "formula": "GeneInPathway(?x, Generic Transcription Pathway) ==> GeneInPathway(?x, Gene Expression)",
+          "s_int": 1.0,
+          "c_int": 0.411765,
+          "s_ext": 1.0
+        },
+        {
+          "rule_id": "R_A_79499",
+          "shape": "shape-a",
+          "formula": "GeneInPathway(?x, Generic Transcription Pathway) ==> GeneInPathway(?x, Nuclear Receptor transcription pathway)",
+          "s_int": 1.0,
+          "c_int": 0.411765,
+          "s_ext": 1.0
+        },
+        {
+          "rule_id": "R_A_85328",
+          "shape": "shape-a",
+          "formula": "GeneInPathway(?x, Nuclear Receptor transcription pathway) ==> GeneInPathway(?x, Gene Expression)",
+          "s_int": 1.0,
+          "c_int": 0.411765,
+          "s_ext": 1.0
+        },
+        {
+          "rule_id": "R_A_85329",
+          "shape": "shape-a",
+          "formula": "GeneInPathway(?x, Nuclear Receptor transcription pathway) ==> GeneInPathway(?x, Generic Transcription Pathway)",
+          "s_int": 1.0,
+          "c_int": 0.411765,
+          "s_ext": 1.0
+        }
+      ],
+      "acs_id": "ACS_1"
+    },
+    {
+      "size": 6,
+      "tier": "multi-step-acs",
+      "is_active_acs": true,
+      "has_ground_closure": true,
+      "directly_food_bootstrapped": true,
+      "rules": [
+        "R_A_25929",
+        "R_A_25930",
+        "R_A_26130",
+        "R_A_26133",
+        "R_A_26174",
+        "R_A_26177"
+      ],
+      "rule_shapes": [
+        "shape-a"
+      ],
+      "relations": [
+        "DiseaseAssociatesGene"
+      ],
+      "activity": {
+        "min_rule_firings": 3,
+        "total_firings": 26,
+        "internal_trigger_edges": 12,
+        "min_trigger_edge_flux": 2,
+        "active_ticks": 9,
+        "first_fire_tick": 3,
+        "birth_tick": 5,
+        "last_tick": 15,
+        "lifespan_ticks": 11,
+        "cyclic_feedback_events": 19,
+        "refire_events": 13,
+        "rule_firings": {
+          "R_A_25929": 5,
+          "R_A_25930": 4,
+          "R_A_26130": 5,
+          "R_A_26133": 4,
+          "R_A_26174": 5,
+          "R_A_26177": 3
+        }
+      },
+      "ground_closure": {
+        "ground_scc_count": 2,
+        "largest_ground_scc_size": 3,
+        "sample_ground_molecules": [
+          "DiseaseAssociatesGene(rheumatoid arthritis, NOS2)",
+          "DiseaseAssociatesGene(rheumatoid arthritis, VDR)",
+          "DiseaseAssociatesGene(rheumatoid arthritis, VEGFA)"
+        ]
+      },
+      "downstream_tail_size": 0,
+      "downstream_tail_rules": [],
+      "derived_molecules_total": 0,
+      "derived_molecules_by_rel": {},
+      "food_molecules_revised": 7,
+      "minimal_irrrafs": [],
+      "rules_detail": [
+        {
+          "rule_id": "R_A_25929",
+          "shape": "shape-a",
+          "formula": "DiseaseAssociatesGene(?x, NOS2) ==> DiseaseAssociatesGene(?x, VDR)",
+          "s_int": 1.0,
+          "c_int": 0.333333,
+          "s_ext": 1.0
+        },
+        {
+          "rule_id": "R_A_25930",
+          "shape": "shape-a",
+          "formula": "DiseaseAssociatesGene(?x, NOS2) ==> DiseaseAssociatesGene(?x, VEGFA)",
+          "s_int": 1.0,
+          "c_int": 0.333333,
+          "s_ext": 1.0
+        },
+        {
+          "rule_id": "R_A_26130",
+          "shape": "shape-a",
+          "formula": "DiseaseAssociatesGene(?x, VDR) ==> DiseaseAssociatesGene(?x, NOS2)",
+          "s_int": 1.0,
+          "c_int": 0.333333,
+          "s_ext": 1.0
+        },
+        {
+          "rule_id": "R_A_26133",
+          "shape": "shape-a",
+          "formula": "DiseaseAssociatesGene(?x, VDR) ==> DiseaseAssociatesGene(?x, VEGFA)",
+          "s_int": 1.0,
+          "c_int": 0.333333,
+          "s_ext": 1.0
+        },
+        {
+          "rule_id": "R_A_26174",
+          "shape": "shape-a",
+          "formula": "DiseaseAssociatesGene(?x, VEGFA) ==> DiseaseAssociatesGene(?x, NOS2)",
+          "s_int": 1.0,
+          "c_int": 0.333333,
+          "s_ext": 1.0
+        },
+        {
+          "rule_id": "R_A_26177",
+          "shape": "shape-a",
+          "formula": "DiseaseAssociatesGene(?x, VEGFA) ==> DiseaseAssociatesGene(?x, VDR)",
+          "s_int": 1.0,
+          "c_int": 0.333333,
+          "s_ext": 1.0
+        }
+      ],
+      "acs_id": "ACS_2"
+    },
+    {
+      "size": 2,
+      "tier": "trivial-2cycle",
+      "is_active_acs": true,
+      "has_ground_closure": true,
+      "directly_food_bootstrapped": true,
+      "rules": [
+        "R_A_111854",
+        "R_A_97333"
+      ],
+      "rule_shapes": [
+        "shape-a"
+      ],
+      "relations": [
+        "GeneInPathway"
+      ],
+      "activity": {
+        "min_rule_firings": 6,
+        "total_firings": 13,
+        "internal_trigger_edges": 2,
+        "min_trigger_edge_flux": 4,
+        "active_ticks": 8,
+        "first_fire_tick": 5,
+        "birth_tick": 6,
+        "last_tick": 15,
+        "lifespan_ticks": 10,
+        "cyclic_feedback_events": 9,
+        "refire_events": 5,
+        "rule_firings": {
+          "R_A_111854": 7,
+          "R_A_97333": 6
+        }
+      },
+      "ground_closure": {
+        "ground_scc_count": 4,
+        "largest_ground_scc_size": 2,
+        "sample_ground_molecules": [
+          "GeneInPathway(CXCL8, Regulation of toll-like receptor signaling pathway)",
+          "GeneInPathway(CXCL8, Toll-like Receptor Signaling Pathway)"
+        ]
+      },
+      "downstream_tail_size": 0,
+      "downstream_tail_rules": [],
+      "derived_molecules_total": 0,
+      "derived_molecules_by_rel": {},
+      "food_molecules_revised": 8,
+      "minimal_irrrafs": [],
+      "rules_detail": [
+        {
+          "rule_id": "R_A_111854",
+          "shape": "shape-a",
+          "formula": "GeneInPathway(?x, Toll-like Receptor Signaling Pathway) ==> GeneInPathway(?x, Regulation of toll-like receptor signaling pathway)",
+          "s_int": 1.0,
+          "c_int": 0.375,
+          "s_ext": 1.0
+        },
+        {
+          "rule_id": "R_A_97333",
+          "shape": "shape-a",
+          "formula": "GeneInPathway(?x, Regulation of toll-like receptor signaling pathway) ==> GeneInPathway(?x, Toll-like Receptor Signaling Pathway)",
+          "s_int": 1.0,
+          "c_int": 0.375,
+          "s_ext": 1.0
+        }
+      ],
+      "acs_id": "ACS_3"
+    },
+    {
+      "size": 6,
+      "tier": "multi-step-acs",
+      "is_active_acs": false,
+      "has_ground_closure": true,
+      "directly_food_bootstrapped": true,
+      "rules": [
+        "R_A_93359",
+        "R_A_93360",
+        "R_A_93656",
+        "R_A_93657",
+        "R_A_95803",
+        "R_A_95804"
+      ],
+      "rule_shapes": [
+        "shape-a"
+      ],
+      "relations": [
+        "GeneInPathway"
+      ],
+      "activity": {
+        "min_rule_firings": 1,
+        "total_firings": 12,
+        "internal_trigger_edges": 12,
+        "min_trigger_edge_flux": 1,
+        "active_ticks": 5,
+        "first_fire_tick": 10,
+        "birth_tick": 12,
+        "last_tick": 14,
+        "lifespan_ticks": 3,
+        "cyclic_feedback_events": 10,
+        "refire_events": 6,
+        "rule_firings": {
+          "R_A_93359": 2,
+          "R_A_93360": 2,
+          "R_A_93656": 2,
+          "R_A_93657": 2,
+          "R_A_95803": 3,
+          "R_A_95804": 1
+        }
+      },
+      "ground_closure": {
+        "ground_scc_count": 1,
+        "largest_ground_scc_size": 3,
+        "sample_ground_molecules": [
+          "GeneInPathway(VEGFA, Signaling by VEGF)",
+          "GeneInPathway(VEGFA, Signaling events mediated by VEGFR1 and VEGFR2)",
+          "GeneInPathway(VEGFA, VEGFA-VEGFR2 Pathway)"
+        ]
+      },
+      "downstream_tail_size": 0,
+      "downstream_tail_rules": [],
+      "derived_molecules_total": 0,
+      "derived_molecules_by_rel": {},
+      "food_molecules_revised": 3,
+      "minimal_irrrafs": [],
+      "rules_detail": [
+        {
+          "rule_id": "R_A_93359",
+          "shape": "shape-a",
+          "formula": "GeneInPathway(?x, Signaling by VEGF) ==> GeneInPathway(?x, Signaling events mediated by VEGFR1 and VEGFR2)",
+          "s_int": 1.0,
+          "c_int": 0.333333,
+          "s_ext": 1.0
+        },
+        {
+          "rule_id": "R_A_93360",
+          "shape": "shape-a",
+          "formula": "GeneInPathway(?x, Signaling by VEGF) ==> GeneInPathway(?x, VEGFA-VEGFR2 Pathway)",
+          "s_int": 1.0,
+          "c_int": 0.333333,
+          "s_ext": 1.0
+        },
+        {
+          "rule_id": "R_A_93656",
+          "shape": "shape-a",
+          "formula": "GeneInPathway(?x, Signaling events mediated by VEGFR1 and VEGFR2) ==> GeneInPathway(?x, Signaling by VEGF)",
+          "s_int": 1.0,
+          "c_int": 0.333333,
+          "s_ext": 1.0
+        },
+        {
+          "rule_id": "R_A_93657",
+          "shape": "shape-a",
+          "formula": "GeneInPathway(?x, Signaling events mediated by VEGFR1 and VEGFR2) ==> GeneInPathway(?x, VEGFA-VEGFR2 Pathway)",
+          "s_int": 1.0,
+          "c_int": 0.333333,
+          "s_ext": 1.0
+        },
+        {
+          "rule_id": "R_A_95803",
+          "shape": "shape-a",
+          "formula": "GeneInPathway(?x, VEGFA-VEGFR2 Pathway) ==> GeneInPathway(?x, Signaling by VEGF)",
+          "s_int": 1.0,
+          "c_int": 0.333333,
+          "s_ext": 1.0
+        },
+        {
+          "rule_id": "R_A_95804",
+          "shape": "shape-a",
+          "formula": "GeneInPathway(?x, VEGFA-VEGFR2 Pathway) ==> GeneInPathway(?x, Signaling events mediated by VEGFR1 and VEGFR2)",
+          "s_int": 1.0,
+          "c_int": 0.333333,
+          "s_ext": 1.0
+        }
+      ],
+      "acs_id": "ACS_4"
+    }
+  ],
+  "top_ground_molecule_sccs": [
+    {
+      "size": 3,
+      "relations": [
+        "DiseaseAssociatesGene"
+      ],
+      "molecules": [
+        "DiseaseAssociatesGene(rheumatoid arthritis, NOS2)",
+        "DiseaseAssociatesGene(rheumatoid arthritis, VDR)",
+        "DiseaseAssociatesGene(rheumatoid arthritis, VEGFA)"
+      ]
+    },
+    {
+      "size": 3,
+      "relations": [
+        "DiseaseAssociatesGene"
+      ],
+      "molecules": [
+        "DiseaseAssociatesGene(psoriasis, NOS2)",
+        "DiseaseAssociatesGene(psoriasis, VDR)",
+        "DiseaseAssociatesGene(psoriasis, VEGFA)"
+      ]
+    },
+    {
+      "size": 3,
+      "relations": [
+        "GeneInPathway"
+      ],
+      "molecules": [
+        "GeneInPathway(PPARG, Gene Expression)",
+        "GeneInPathway(PPARG, Generic Transcription Pathway)",
+        "GeneInPathway(PPARG, Nuclear Receptor transcription pathway)"
+      ]
+    },
+    {
+      "size": 3,
+      "relations": [
+        "GeneInPathway"
+      ],
+      "molecules": [
+        "GeneInPathway(VDR, Gene Expression)",
+        "GeneInPathway(VDR, Generic Transcription Pathway)",
+        "GeneInPathway(VDR, Nuclear Receptor transcription pathway)"
+      ]
+    },
+    {
+      "size": 3,
+      "relations": [
+        "GeneInPathway"
+      ],
+      "molecules": [
+        "GeneInPathway(VEGFA, Signaling by VEGF)",
+        "GeneInPathway(VEGFA, Signaling events mediated by VEGFR1 and VEGFR2)",
+        "GeneInPathway(VEGFA, VEGFA-VEGFR2 Pathway)"
+      ]
+    },
+    {
+      "size": 2,
+      "relations": [
+        "DiseaseAssociatesGene"
+      ],
+      "molecules": [
+        "DiseaseAssociatesGene(rheumatoid arthritis, ALB)",
+        "DiseaseAssociatesGene(rheumatoid arthritis, PTGS2)"
+      ]
+    },
+    {
+      "size": 2,
+      "relations": [
+        "GeneInPathway"
+      ],
+      "molecules": [
+        "GeneInPathway(CXCL8, Regulation of toll-like receptor signaling pathway)",
+        "GeneInPathway(CXCL8, Toll-like Receptor Signaling Pathway)"
+      ]
+    },
+    {
+      "size": 2,
+      "relations": [
+        "GeneInPathway"
+      ],
+      "molecules": [
+        "GeneInPathway(JUN, Regulation of toll-like receptor signaling pathway)",
+        "GeneInPathway(JUN, Toll-like Receptor Signaling Pathway)"
+      ]
+    },
+    {
+      "size": 2,
+      "relations": [
+        "GeneInPathway"
+      ],
+      "molecules": [
+        "GeneInPathway(NFKBIA, Regulation of toll-like receptor signaling pathway)",
+        "GeneInPathway(NFKBIA, Toll-like Receptor Signaling Pathway)"
+      ]
+    },
+    {
+      "size": 2,
+      "relations": [
+        "GeneInPathway"
+      ],
+      "molecules": [
+        "GeneInPathway(TNF, Regulation of toll-like receptor signaling pathway)",
+        "GeneInPathway(TNF, Toll-like Receptor Signaling Pathway)"
+      ]
+    }
+  ],
+  "outputs": {
+    "acs_report_json": "/content/semantic-chemistry/data/hetionet/benchmarks/pilot-6d-full_s42/rq2_qf_topk_B514/N_Disease_DOID_8893/acs_report.json",
+    "acs_atoms_metta": null
+  }
+}

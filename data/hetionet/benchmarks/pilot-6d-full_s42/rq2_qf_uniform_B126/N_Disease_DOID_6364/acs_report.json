@@ -1,0 +1,39 @@
+{
+  "events_source": "/content/semantic-chemistry/data/hetionet/benchmarks/pilot-6d-full_s42/rq2_qf_uniform_B126/N_Disease_DOID_6364/events.jsonl",
+  "config": {
+    "activity_threshold": 2,
+    "min_effective_delta": 0.0001,
+    "track_tick_births": true,
+    "max_irrrafs": 0,
+    "export_metta": false
+  },
+  "log_summary": {
+    "total_events": 15,
+    "max_tick": 15,
+    "unique_rules_observed": 15,
+    "observed_food_molecules": 15,
+    "food_reachable_molecules": 30,
+    "food_grounded_events": 15,
+    "ungrounded_events_filtered": 0
+  },
+  "raf_summary": {
+    "seeded_maxraf_rule_count": 0,
+    "strict_raw_food_maxraf_rule_count": 0,
+    "maxraf_core_rule_count": 0,
+    "maxraf_downstream_tail_rule_count": 0,
+    "candidate_scc_count": 0,
+    "active_acs_count": 0,
+    "largest_candidate_scc_size": 0,
+    "largest_active_acs_size": 0,
+    "candidates_by_tier": {},
+    "ground_molecule_scc_count": 0,
+    "ground_molecule_scc_sizes": []
+  },
+  "birth_timeline": [],
+  "candidates": [],
+  "top_ground_molecule_sccs": [],
+  "outputs": {
+    "acs_report_json": "/content/semantic-chemistry/data/hetionet/benchmarks/pilot-6d-full_s42/rq2_qf_uniform_B126/N_Disease_DOID_6364/acs_report.json",
+    "acs_atoms_metta": null
+  }
+}
