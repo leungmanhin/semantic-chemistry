@@ -612,15 +612,35 @@ def write_rules(
     pc_tv_source: str,
     emit_extensional: bool = True,
     pc_ext_out: Path | None = None,
+    mork_out: Path | None = None,
 ) -> dict[str, int]:
-    """Write §10.1 SemChem rules and PeTTaChainer rule files (preserving identical rule IDs)."""
+    """Write §10.1 SemChem rules, PeTTaChainer rules, and prefix-first MORK rules (identical rule IDs)."""
     pc_written = 0
     pc_ext_written = 0
+    mork_written = 0
+    mork_max_sym_bytes = 0
     fp_ext = pc_ext_out.open("w", encoding="utf-8") if pc_ext_out is not None else None
+    fm = mork_out.open("w", encoding="utf-8") if mork_out is not None else None
+
+    def _mchk(tok: str) -> str:
+        nonlocal mork_max_sym_bytes
+        blen = len(tok.encode("utf-8"))
+        if blen > 63:
+            raise ValueError(f"MORK rule token exceeds 63-byte inline limit ({blen} B): {tok!r}")
+        if blen > mork_max_sym_bytes:
+            mork_max_sym_bytes = blen
+        return tok
+
     try:
         if fp_ext is not None:
             fp_ext.write(
                 f";; Auto-generated PeTTaChainer extensional-only baseline rules ({kb_name}, s_ext > 0)\n"
+            )
+        if fm is not None:
+            fm.write(
+                ";; Auto-generated prefix-first MORK intensional implication rules (<=63B inline-safe symbols)\n"
+                ";; Shape-A: (rule-a Rel1 Slot1 Anchor1 Rel2 Slot2 Anchor2 s_int c_int s_ext c_ext RuleId)\n"
+                ";; Shape-C: (rule-c RuleId ((Prem1 ...) ...) (RhsRel ?x ?y) s_int c_int s_ext c_ext)\n"
             )
         with semchem_out.open("w", encoding="utf-8") as fs, pc_out.open("w", encoding="utf-8") as fp:
             fs.write(";; Auto-generated Semantic Chemistry (§10.1) mined intensional implication rules\n")
@@ -639,6 +659,17 @@ def write_rules(
                 fs.write(f"(rule-tv {rid} intensional-implication {r['s_int']} {r['c_int']})\n")
                 if emit_extensional:
                     fs.write(f"(rule-tv {rid} extensional-implication {r['s_ext']} {r['c_ext']})\n")
+
+                if fm is not None:
+                    rel1, slot1, anc1 = r["lhs_pat"]
+                    rel2, slot2, anc2 = r["rhs_pat"]
+                    si, ci = str(r["s_int"]), str(r["c_int"])
+                    se = str(r["s_ext"]) if emit_extensional else "na"
+                    ce = str(r["c_ext"]) if emit_extensional else "na"
+                    for t in (rel1, slot1, anc1, rel2, slot2, anc2, si, ci, se, ce, rid):
+                        _mchk(t)
+                    fm.write(f"(rule-a {rel1} {slot1} {anc1} {rel2} {slot2} {anc2} {si} {ci} {se} {ce} {rid})\n")
+                    mork_written += 1
 
                 lhs_p = shape_a_pc("$x", r["lhs_pat"])
                 rhs_p = shape_a_pc("$x", r["rhs_pat"])
@@ -669,6 +700,18 @@ def write_rules(
                 if emit_extensional:
                     fs.write(f"(rule-tv {rid} extensional-implication {r['s_ext']} {r['c_ext']})\n")
 
+                if fm is not None:
+                    prems_mork = " ".join(
+                        f"({_mchk(rel)} {_mchk(a)} {_mchk(b)})" for rel, a, b in triples_q
+                    )
+                    rhs_rel_tok = _mchk(r["rhs_rel"])
+                    si, ci = _mchk(str(r["s_int"])), _mchk(str(r["c_int"]))
+                    se = _mchk(str(r["s_ext"]) if emit_extensional else "na")
+                    ce = _mchk(str(r["c_ext"]) if emit_extensional else "na")
+                    _mchk(rid)
+                    fm.write(f"(rule-c {rid} ({prems_mork}) ({rhs_rel_tok} ?x ?y) {si} {ci} {se} {ce})\n")
+                    mork_written += 1
+
                 triples_d = shape_c_vars(r["lhs_path"], prefix="$")
                 lhs_p = "(And " + " ".join(f"({rel} {a} {b})" for rel, a, b in triples_d) + ")"
                 rhs_p = f"({r['rhs_rel']} $x $y)"
@@ -684,7 +727,14 @@ def write_rules(
     finally:
         if fp_ext is not None:
             fp_ext.close()
-    return {"pettachainer_rules_exported": pc_written, "pettachainer_ext_rules_exported": pc_ext_written}
+        if fm is not None:
+            fm.close()
+    return {
+        "pettachainer_rules_exported": pc_written,
+        "pettachainer_ext_rules_exported": pc_ext_written,
+        "mork_rules_exported": mork_written,
+        "mork_max_symbol_bytes": mork_max_sym_bytes,
+    }
 
 
 def main() -> None:
@@ -715,6 +765,7 @@ def main() -> None:
     semchem_out = args.out_dir / f"{tag}_semchem_rules.metta"
     pc_out = args.out_dir / f"{tag}_pettachainer_rules.metta"
     pc_ext_out = (args.out_dir / f"{tag}_pettachainer_ext_rules.metta") if args.extensional_tv else None
+    mork_out = args.out_dir / f"{tag}_mork_rules.metta"
     summary_out = args.out_dir / f"{tag}_summary.json"
     # Fail fast before mining if output directory is read-only
     summary_out.touch()
@@ -741,7 +792,7 @@ def main() -> None:
             args.min_ext, args.weighting, args.k, args.eps,
         )
 
-    pc_counts = write_rules(
+    export_counts = write_rules(
         graph_id,
         rules_a,
         rules_c,
@@ -751,6 +802,7 @@ def main() -> None:
         args.pc_tv_source,
         args.extensional_tv,
         pc_ext_out=pc_ext_out,
+        mork_out=mork_out,
     )
 
     # Highlight informative samples for quick human review
@@ -785,7 +837,14 @@ def main() -> None:
         "shape_a_total_exported": len(rules_a),
         "shape_a_by_kind": kind_stats,
         "shape_c_total": len(rules_c),
-        "pettachainer_exports": pc_counts,
+        "pettachainer_exports": {
+            "pettachainer_rules_exported": export_counts["pettachainer_rules_exported"],
+            "pettachainer_ext_rules_exported": export_counts["pettachainer_ext_rules_exported"],
+        },
+        "mork_exports": {
+            "mork_rules_exported": export_counts["mork_rules_exported"],
+            "mork_max_symbol_bytes": export_counts["mork_max_symbol_bytes"],
+        },
         "samples": {
             "shape_a_top_overall": top_samples(rules_a, lambda r: True, 8),
             "shape_a_treats_rhs": top_samples(rules_a, lambda r: r["rhs_pat"][0] == "Treats", 8),
@@ -799,6 +858,7 @@ def main() -> None:
             "semchem_rules": str(semchem_out),
             "pettachainer_rules": str(pc_out),
             "pettachainer_ext_rules": str(pc_ext_out) if pc_ext_out else None,
+            "mork_rules": str(mork_out),
         },
     }
     summary_out.write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")

@@ -449,6 +449,62 @@ def write_pettachainer_metta(
             f.write(f"!(compileadd {kb_name} (: E_{i} ({rel} {u} {v}) (STV {strength} {confidence})))\n")
 
 
+def write_mork_metta_and_labels(
+    nodes_used: list[dict],
+    directed_edges: list[tuple[str, str, str]],
+    mork_path: Path,
+    labels_path: Path | None,
+    strength: float,
+    confidence: float,
+    include_nodes: bool = True,
+) -> dict[str, int]:
+    """Write prefix-first, <=63B-token MORK .metta atoms and optional side JSON label map."""
+    s_tok, c_tok = str(strength), str(confidence)
+    max_sym_bytes = max(len(s_tok.encode("utf-8")), len(c_tok.encode("utf-8")))
+    atom_count = 0
+    labels: dict[str, dict[str, str]] = {}
+
+    def _chk(tok: str) -> str:
+        nonlocal max_sym_bytes
+        blen = len(tok.encode("utf-8"))
+        if blen > 63:
+            raise ValueError(f"MORK inline token exceeds 63-byte limit ({blen} B): {tok!r}")
+        if blen > max_sym_bytes:
+            max_sym_bytes = blen
+        return tok
+
+    with mork_path.open("w", encoding="utf-8") as f:
+        f.write(";; Auto-generated from Hetionet v1.0 for MORK (prefix-first, <=63B inline-safe symbols)\n")
+        if include_nodes:
+            for n in nodes_used:
+                ns = _chk(node_sym(n["kind"], n["identifier"]))
+                kp = _chk(KIND_PREFIX[n["kind"]])
+                f.write(f"(node-kind {kp} {ns})\n")
+                atom_count += 1
+                if labels_path is not None:
+                    labels[ns] = {
+                        "kind": kp,
+                        "identifier": str(n["identifier"]),
+                        "name": n["name"],
+                    }
+            if nodes_used:
+                f.write("\n")
+
+        for rel, u, v in directed_edges:
+            _chk(rel)
+            _chk(u)
+            _chk(v)
+            f.write(f"(edge-fwd {rel} {u} {v})\n")
+            f.write(f"(edge-rev {rel} {v} {u})\n")
+            f.write(f"(edge-tv {rel} {u} {v} {s_tok} {c_tok})\n")
+            atom_count += 3
+
+    if labels_path is not None:
+        labels_path.write_text(json.dumps(labels, indent=2) + "\n", encoding="utf-8")
+
+    return {"atoms_written": atom_count, "max_symbol_bytes": max_sym_bytes}
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description="Preprocess Hetionet v1.0 into §10.1 PeTTa and PeTTaChainer files.")
     ap.add_argument("--input", type=Path, default=Path("data/hetionet/hetionet-v1.0.json.bz2"))
@@ -502,6 +558,8 @@ def main() -> None:
         tag = base_tag
     semchem_path = args.out_dir / f"{tag}_semchem.metta"
     pc_path = args.out_dir / f"{tag}_pettachainer.metta"
+    mork_path = args.out_dir / f"{tag}_mork.metta"
+    labels_path = args.out_dir / f"{tag}_labels.json"
     manifest_path = args.out_dir / f"{tag}_manifest.json"
     manifest_path.touch()
 
@@ -536,6 +594,9 @@ def main() -> None:
 
     write_semchem_metta(nodes_used, train_directed, semchem_path, args.strength, args.confidence)
     write_pettachainer_metta(train_directed, pc_path, args.kb_name, args.strength, args.confidence)
+    mork_stats = write_mork_metta_and_labels(
+        nodes_used, train_directed, mork_path, labels_path, args.strength, args.confidence
+    )
 
     holdout_summary = {
         "count": 0,
@@ -549,6 +610,7 @@ def main() -> None:
         holdout_edges = [e for e, _, _ in holdout_labeled]
         holdout_directed = expand_directed_edges(holdout_edges)
         holdout_metta_path = args.out_dir / f"{tag}_holdout_semchem.metta"
+        holdout_mork_path = args.out_dir / f"{tag}_holdout_mork.metta"
         holdout_json_path = args.out_dir / f"{tag}_holdout.json"
         write_semchem_metta(
             [],
@@ -559,6 +621,15 @@ def main() -> None:
             graph_id="G_hetionet_holdout",
             edge_prefix="EH",
             include_header_and_nodes=False,
+        )
+        write_mork_metta_and_labels(
+            [],
+            holdout_directed,
+            holdout_mork_path,
+            labels_path=None,
+            strength=args.strength,
+            confidence=args.confidence,
+            include_nodes=False,
         )
         records = []
         for e, label, tier in holdout_labeled:
@@ -582,6 +653,7 @@ def main() -> None:
             "tier2_direct_2hop": sum(1 for r in records if r["tier"] == "tier2_direct_2hop"),
             "tier3_distant_creative": sum(1 for r in records if r["tier"] == "tier3_distant_creative"),
             "metta_path": str(holdout_metta_path),
+            "mork_metta_path": str(holdout_mork_path),
             "json_path": str(holdout_json_path),
         }
 
@@ -602,9 +674,12 @@ def main() -> None:
         "train_directed_edges": len(train_directed),
         "train_directed_by_rel": dict(Counter(r for r, _, _ in train_directed).most_common()),
         "holdout": holdout_summary,
+        "mork_export": mork_stats,
         "outputs": {
             "semchem_metta": str(semchem_path),
             "pettachainer_metta": str(pc_path),
+            "mork_metta": str(mork_path),
+            "labels_json": str(labels_path),
         },
     }
     manifest_path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")

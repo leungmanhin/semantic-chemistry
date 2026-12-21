@@ -1,6 +1,6 @@
 {
   "kb": "/home/manhin/Dev/semantic-chemistry/data/hetionet/processed/pilot_6d_train80_s42_semchem.metta",
-  "elapsed_sec": 0.72,
+  "elapsed_sec": 1.04,
   "params": {
     "rule_shapes": "both",
     "min_ext": 3,
@@ -52,6 +52,10 @@
   "pettachainer_exports": {
     "pettachainer_rules_exported": 132323,
     "pettachainer_ext_rules_exported": 43270
+  },
+  "mork_exports": {
+    "mork_rules_exported": 132325,
+    "mork_max_symbol_bytes": 24
   },
   "samples": {
     "shape_a_top_overall": [
@@ -437,6 +441,7 @@
   "outputs": {
     "semchem_rules": "/home/manhin/Dev/semantic-chemistry/data/hetionet/rules/pilot_6d_train80_s42_pln_minext3_L2_semchem_rules.metta",
     "pettachainer_rules": "/home/manhin/Dev/semantic-chemistry/data/hetionet/rules/pilot_6d_train80_s42_pln_minext3_L2_pettachainer_rules.metta",
-    "pettachainer_ext_rules": "/home/manhin/Dev/semantic-chemistry/data/hetionet/rules/pilot_6d_train80_s42_pln_minext3_L2_pettachainer_ext_rules.metta"
+    "pettachainer_ext_rules": "/home/manhin/Dev/semantic-chemistry/data/hetionet/rules/pilot_6d_train80_s42_pln_minext3_L2_pettachainer_ext_rules.metta",
+    "mork_rules": "/home/manhin/Dev/semantic-chemistry/data/hetionet/rules/pilot_6d_train80_s42_pln_minext3_L2_mork_rules.metta"
   }
 }

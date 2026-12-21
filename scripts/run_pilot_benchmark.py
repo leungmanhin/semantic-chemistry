@@ -159,15 +159,22 @@ def ensure_dataset_prepared(
     paths = {
         "semchem_kb": proc_dir / f"{kb_tag}_semchem.metta",
         "pc_kb": proc_dir / f"{kb_tag}_pettachainer.metta",
+        "mork_kb": proc_dir / f"{kb_tag}_mork.metta",
+        "labels_json": proc_dir / f"{kb_tag}_labels.json",
         "holdout_json": proc_dir / f"{kb_tag}_holdout.json",
         "manifest_json": proc_dir / f"{kb_tag}_manifest.json",
         "semchem_rules": rules_dir / f"{r_tag}_semchem_rules.metta",
         "pc_rules": rules_dir / f"{r_tag}_pettachainer_rules.metta",
         "pc_ext_rules": rules_dir / f"{r_tag}_pettachainer_ext_rules.metta",
+        "mork_rules": rules_dir / f"{r_tag}_mork_rules.metta",
     }
 
     need_kb = args.force_rebuild or not (
-        paths["semchem_kb"].exists() and paths["pc_kb"].exists() and paths["holdout_json"].exists()
+        paths["semchem_kb"].exists()
+        and paths["pc_kb"].exists()
+        and paths["mork_kb"].exists()
+        and paths["labels_json"].exists()
+        and paths["holdout_json"].exists()
     )
     if need_kb:
         cmd = [
@@ -201,6 +208,7 @@ def ensure_dataset_prepared(
             paths["semchem_rules"].exists()
             and paths["pc_rules"].exists()
             and paths["pc_ext_rules"].exists()
+            and paths["mork_rules"].exists()
         )
     )
     if need_rules:

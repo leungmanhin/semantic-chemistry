@@ -1,0 +1,3612 @@
+{
+  "N_Anatomy_UBERON_0000011": {
+    "kind": "Anatomy",
+    "identifier": "UBERON:0000011",
+    "name": "parasympathetic nervous system"
+  },
+  "N_Anatomy_UBERON_0000013": {
+    "kind": "Anatomy",
+    "identifier": "UBERON:0000013",
+    "name": "sympathetic nervous system"
+  },
+  "N_Anatomy_UBERON_0000033": {
+    "kind": "Anatomy",
+    "identifier": "UBERON:0000033",
+    "name": "head"
+  },
+  "N_Anatomy_UBERON_0000043": {
+    "kind": "Anatomy",
+    "identifier": "UBERON:0000043",
+    "name": "tendon"
+  },
+  "N_Anatomy_UBERON_0000482": {
+    "kind": "Anatomy",
+    "identifier": "UBERON:0000482",
+    "name": "basal lamina of epithelium"
+  },
+  "N_Anatomy_UBERON_0000955": {
+    "kind": "Anatomy",
+    "identifier": "UBERON:0000955",
+    "name": "brain"
+  },
+  "N_Anatomy_UBERON_0000982": {
+    "kind": "Anatomy",
+    "identifier": "UBERON:0000982",
+    "name": "skeletal joint"
+  },
+  "N_Anatomy_UBERON_0000988": {
+    "kind": "Anatomy",
+    "identifier": "UBERON:0000988",
+    "name": "pons"
+  },
+  "N_Anatomy_UBERON_0001016": {
+    "kind": "Anatomy",
+    "identifier": "UBERON:0001016",
+    "name": "nervous system"
+  },
+  "N_Anatomy_UBERON_0001017": {
+    "kind": "Anatomy",
+    "identifier": "UBERON:0001017",
+    "name": "central nervous system"
+  },
+  "N_Anatomy_UBERON_0001037": {
+    "kind": "Anatomy",
+    "identifier": "UBERON:0001037",
+    "name": "strand of hair"
+  },
+  "N_Anatomy_UBERON_0001089": {
+    "kind": "Anatomy",
+    "identifier": "UBERON:0001089",
+    "name": "sweat"
+  },
+  "N_Anatomy_UBERON_0001090": {
+    "kind": "Anatomy",
+    "identifier": "UBERON:0001090",
+    "name": "synovial fluid"
+  },
+  "N_Anatomy_UBERON_0001135": {
+    "kind": "Anatomy",
+    "identifier": "UBERON:0001135",
+    "name": "smooth muscle tissue"
+  },
+  "N_Anatomy_UBERON_0001148": {
+    "kind": "Anatomy",
+    "identifier": "UBERON:0001148",
+    "name": "median nerve"
+  },
+  "N_Anatomy_UBERON_0001235": {
+    "kind": "Anatomy",
+    "identifier": "UBERON:0001235",
+    "name": "adrenal cortex"
+  },
+  "N_Anatomy_UBERON_0001365": {
+    "kind": "Anatomy",
+    "identifier": "UBERON:0001365",
+    "name": "sacro-iliac joint"
+  },
+  "N_Anatomy_UBERON_0001456": {
+    "kind": "Anatomy",
+    "identifier": "UBERON:0001456",
+    "name": "face"
+  },
+  "N_Anatomy_UBERON_0001461": {
+    "kind": "Anatomy",
+    "identifier": "UBERON:0001461",
+    "name": "elbow"
+  },
+  "N_Anatomy_UBERON_0001469": {
+    "kind": "Anatomy",
+    "identifier": "UBERON:0001469",
+    "name": "sternoclavicular joint"
+  },
+  "N_Anatomy_UBERON_0001532": {
+    "kind": "Anatomy",
+    "identifier": "UBERON:0001532",
+    "name": "internal carotid artery"
+  },
+  "N_Anatomy_UBERON_0001577": {
+    "kind": "Anatomy",
+    "identifier": "UBERON:0001577",
+    "name": "facial muscle"
+  },
+  "N_Anatomy_UBERON_0001620": {
+    "kind": "Anatomy",
+    "identifier": "UBERON:0001620",
+    "name": "central retinal artery"
+  },
+  "N_Anatomy_UBERON_0001627": {
+    "kind": "Anatomy",
+    "identifier": "UBERON:0001627",
+    "name": "middle cerebral artery"
+  },
+  "N_Anatomy_UBERON_0001649": {
+    "kind": "Anatomy",
+    "identifier": "UBERON:0001649",
+    "name": "glossopharyngeal nerve"
+  },
+  "N_Anatomy_UBERON_0001676": {
+    "kind": "Anatomy",
+    "identifier": "UBERON:0001676",
+    "name": "occipital bone"
+  },
+  "N_Anatomy_UBERON_0001759": {
+    "kind": "Anatomy",
+    "identifier": "UBERON:0001759",
+    "name": "vagus nerve"
+  },
+  "N_Anatomy_UBERON_0001780": {
+    "kind": "Anatomy",
+    "identifier": "UBERON:0001780",
+    "name": "spinal nerve"
+  },
+  "N_Anatomy_UBERON_0001805": {
+    "kind": "Anatomy",
+    "identifier": "UBERON:0001805",
+    "name": "autonomic ganglion"
+  },
+  "N_Anatomy_UBERON_0001825": {
+    "kind": "Anatomy",
+    "identifier": "UBERON:0001825",
+    "name": "paranasal sinus"
+  },
+  "N_Anatomy_UBERON_0001827": {
+    "kind": "Anatomy",
+    "identifier": "UBERON:0001827",
+    "name": "secretion of lacrimal gland"
+  },
+  "N_Anatomy_UBERON_0001836": {
+    "kind": "Anatomy",
+    "identifier": "UBERON:0001836",
+    "name": "saliva"
+  },
+  "N_Anatomy_UBERON_0001896": {
+    "kind": "Anatomy",
+    "identifier": "UBERON:0001896",
+    "name": "medulla oblongata"
+  },
+  "N_Anatomy_UBERON_0001908": {
+    "kind": "Anatomy",
+    "identifier": "UBERON:0001908",
+    "name": "optic tract"
+  },
+  "N_Anatomy_UBERON_0001981": {
+    "kind": "Anatomy",
+    "identifier": "UBERON:0001981",
+    "name": "blood vessel"
+  },
+  "N_Anatomy_UBERON_0001986": {
+    "kind": "Anatomy",
+    "identifier": "UBERON:0001986",
+    "name": "endothelium"
+  },
+  "N_Anatomy_UBERON_0001989": {
+    "kind": "Anatomy",
+    "identifier": "UBERON:0001989",
+    "name": "superior cervical ganglion"
+  },
+  "N_Anatomy_UBERON_0002018": {
+    "kind": "Anatomy",
+    "identifier": "UBERON:0002018",
+    "name": "synovial membrane of synovial joint"
+  },
+  "N_Anatomy_UBERON_0002037": {
+    "kind": "Anatomy",
+    "identifier": "UBERON:0002037",
+    "name": "cerebellum"
+  },
+  "N_Anatomy_UBERON_0002148": {
+    "kind": "Anatomy",
+    "identifier": "UBERON:0002148",
+    "name": "locus ceruleus"
+  },
+  "N_Anatomy_UBERON_0002205": {
+    "kind": "Anatomy",
+    "identifier": "UBERON:0002205",
+    "name": "manubrium of sternum"
+  },
+  "N_Anatomy_UBERON_0002275": {
+    "kind": "Anatomy",
+    "identifier": "UBERON:0002275",
+    "name": "reticular formation"
+  },
+  "N_Anatomy_UBERON_0002298": {
+    "kind": "Anatomy",
+    "identifier": "UBERON:0002298",
+    "name": "brainstem"
+  },
+  "N_Anatomy_UBERON_0002360": {
+    "kind": "Anatomy",
+    "identifier": "UBERON:0002360",
+    "name": "meninx"
+  },
+  "N_Anatomy_UBERON_0002361": {
+    "kind": "Anatomy",
+    "identifier": "UBERON:0002361",
+    "name": "pia mater"
+  },
+  "N_Anatomy_UBERON_0002365": {
+    "kind": "Anatomy",
+    "identifier": "UBERON:0002365",
+    "name": "exocrine gland"
+  },
+  "N_Anatomy_UBERON_0002369": {
+    "kind": "Anatomy",
+    "identifier": "UBERON:0002369",
+    "name": "adrenal gland"
+  },
+  "N_Anatomy_UBERON_0002385": {
+    "kind": "Anatomy",
+    "identifier": "UBERON:0002385",
+    "name": "muscle tissue"
+  },
+  "N_Anatomy_UBERON_0002387": {
+    "kind": "Anatomy",
+    "identifier": "UBERON:0002387",
+    "name": "pes"
+  },
+  "N_Anatomy_UBERON_0002389": {
+    "kind": "Anatomy",
+    "identifier": "UBERON:0002389",
+    "name": "manual digit"
+  },
+  "N_Anatomy_UBERON_0002398": {
+    "kind": "Anatomy",
+    "identifier": "UBERON:0002398",
+    "name": "manus"
+  },
+  "N_Anatomy_UBERON_0002405": {
+    "kind": "Anatomy",
+    "identifier": "UBERON:0002405",
+    "name": "immune system"
+  },
+  "N_Anatomy_UBERON_0002410": {
+    "kind": "Anatomy",
+    "identifier": "UBERON:0002410",
+    "name": "autonomic nervous system"
+  },
+  "N_Anatomy_UBERON_0002413": {
+    "kind": "Anatomy",
+    "identifier": "UBERON:0002413",
+    "name": "cervical vertebra"
+  },
+  "N_Anatomy_UBERON_0002441": {
+    "kind": "Anatomy",
+    "identifier": "UBERON:0002441",
+    "name": "cervicothoracic ganglion"
+  },
+  "N_Anatomy_UBERON_0003129": {
+    "kind": "Anatomy",
+    "identifier": "UBERON:0003129",
+    "name": "skull"
+  },
+  "N_Anatomy_UBERON_0004452": {
+    "kind": "Anatomy",
+    "identifier": "UBERON:0004452",
+    "name": "carpal region"
+  },
+  "N_Anatomy_UBERON_0004535": {
+    "kind": "Anatomy",
+    "identifier": "UBERON:0004535",
+    "name": "cardiovascular system"
+  },
+  "N_Compound_DB00091": {
+    "kind": "Compound",
+    "identifier": "DB00091",
+    "name": "Cyclosporine"
+  },
+  "N_Compound_DB00136": {
+    "kind": "Compound",
+    "identifier": "DB00136",
+    "name": "Calcitriol"
+  },
+  "N_Compound_DB00153": {
+    "kind": "Compound",
+    "identifier": "DB00153",
+    "name": "Ergocalciferol"
+  },
+  "N_Compound_DB00169": {
+    "kind": "Compound",
+    "identifier": "DB00169",
+    "name": "Cholecalciferol"
+  },
+  "N_Compound_DB00177": {
+    "kind": "Compound",
+    "identifier": "DB00177",
+    "name": "Valsartan"
+  },
+  "N_Compound_DB00178": {
+    "kind": "Compound",
+    "identifier": "DB00178",
+    "name": "Ramipril"
+  },
+  "N_Compound_DB00180": {
+    "kind": "Compound",
+    "identifier": "DB00180",
+    "name": "Flunisolide"
+  },
+  "N_Compound_DB00187": {
+    "kind": "Compound",
+    "identifier": "DB00187",
+    "name": "Esmolol"
+  },
+  "N_Compound_DB00195": {
+    "kind": "Compound",
+    "identifier": "DB00195",
+    "name": "Betaxolol"
+  },
+  "N_Compound_DB00201": {
+    "kind": "Compound",
+    "identifier": "DB00201",
+    "name": "Caffeine"
+  },
+  "N_Compound_DB00206": {
+    "kind": "Compound",
+    "identifier": "DB00206",
+    "name": "Reserpine"
+  },
+  "N_Compound_DB00214": {
+    "kind": "Compound",
+    "identifier": "DB00214",
+    "name": "Torasemide"
+  },
+  "N_Compound_DB00216": {
+    "kind": "Compound",
+    "identifier": "DB00216",
+    "name": "Eletriptan"
+  },
+  "N_Compound_DB00221": {
+    "kind": "Compound",
+    "identifier": "DB00221",
+    "name": "Isoetarine"
+  },
+  "N_Compound_DB00226": {
+    "kind": "Compound",
+    "identifier": "DB00226",
+    "name": "Guanadrel"
+  },
+  "N_Compound_DB00230": {
+    "kind": "Compound",
+    "identifier": "DB00230",
+    "name": "Pregabalin"
+  },
+  "N_Compound_DB00241": {
+    "kind": "Compound",
+    "identifier": "DB00241",
+    "name": "Butalbital"
+  },
+  "N_Compound_DB00252": {
+    "kind": "Compound",
+    "identifier": "DB00252",
+    "name": "Phenytoin"
+  },
+  "N_Compound_DB00264": {
+    "kind": "Compound",
+    "identifier": "DB00264",
+    "name": "Metoprolol"
+  },
+  "N_Compound_DB00270": {
+    "kind": "Compound",
+    "identifier": "DB00270",
+    "name": "Isradipine"
+  },
+  "N_Compound_DB00273": {
+    "kind": "Compound",
+    "identifier": "DB00273",
+    "name": "Topiramate"
+  },
+  "N_Compound_DB00275": {
+    "kind": "Compound",
+    "identifier": "DB00275",
+    "name": "Olmesartan"
+  },
+  "N_Compound_DB00277": {
+    "kind": "Compound",
+    "identifier": "DB00277",
+    "name": "Theophylline"
+  },
+  "N_Compound_DB00281": {
+    "kind": "Compound",
+    "identifier": "DB00281",
+    "name": "Lidocaine"
+  },
+  "N_Compound_DB00310": {
+    "kind": "Compound",
+    "identifier": "DB00310",
+    "name": "Chlorthalidone"
+  },
+  "N_Compound_DB00313": {
+    "kind": "Compound",
+    "identifier": "DB00313",
+    "name": "Valproic Acid"
+  },
+  "N_Compound_DB00315": {
+    "kind": "Compound",
+    "identifier": "DB00315",
+    "name": "Zolmitriptan"
+  },
+  "N_Compound_DB00316": {
+    "kind": "Compound",
+    "identifier": "DB00316",
+    "name": "Acetaminophen"
+  },
+  "N_Compound_DB00320": {
+    "kind": "Compound",
+    "identifier": "DB00320",
+    "name": "Dihydroergotamine"
+  },
+  "N_Compound_DB00321": {
+    "kind": "Compound",
+    "identifier": "DB00321",
+    "name": "Amitriptyline"
+  },
+  "N_Compound_DB00328": {
+    "kind": "Compound",
+    "identifier": "DB00328",
+    "name": "Indomethacin"
+  },
+  "N_Compound_DB00332": {
+    "kind": "Compound",
+    "identifier": "DB00332",
+    "name": "Ipratropium bromide"
+  },
+  "N_Compound_DB00343": {
+    "kind": "Compound",
+    "identifier": "DB00343",
+    "name": "Diltiazem"
+  },
+  "N_Compound_DB00347": {
+    "kind": "Compound",
+    "identifier": "DB00347",
+    "name": "Trimethadione"
+  },
+  "N_Compound_DB00349": {
+    "kind": "Compound",
+    "identifier": "DB00349",
+    "name": "Clobazam"
+  },
+  "N_Compound_DB00350": {
+    "kind": "Compound",
+    "identifier": "DB00350",
+    "name": "Minoxidil"
+  },
+  "N_Compound_DB00353": {
+    "kind": "Compound",
+    "identifier": "DB00353",
+    "name": "Methylergometrine"
+  },
+  "N_Compound_DB00373": {
+    "kind": "Compound",
+    "identifier": "DB00373",
+    "name": "Timolol"
+  },
+  "N_Compound_DB00381": {
+    "kind": "Compound",
+    "identifier": "DB00381",
+    "name": "Amlodipine"
+  },
+  "N_Compound_DB00384": {
+    "kind": "Compound",
+    "identifier": "DB00384",
+    "name": "Triamterene"
+  },
+  "N_Compound_DB00394": {
+    "kind": "Compound",
+    "identifier": "DB00394",
+    "name": "Beclomethasone"
+  },
+  "N_Compound_DB00401": {
+    "kind": "Compound",
+    "identifier": "DB00401",
+    "name": "Nisoldipine"
+  },
+  "N_Compound_DB00421": {
+    "kind": "Compound",
+    "identifier": "DB00421",
+    "name": "Spironolactone"
+  },
+  "N_Compound_DB00434": {
+    "kind": "Compound",
+    "identifier": "DB00434",
+    "name": "Cyproheptadine"
+  },
+  "N_Compound_DB00436": {
+    "kind": "Compound",
+    "identifier": "DB00436",
+    "name": "Bendroflumethiazide"
+  },
+  "N_Compound_DB00443": {
+    "kind": "Compound",
+    "identifier": "DB00443",
+    "name": "Betamethasone"
+  },
+  "N_Compound_DB00455": {
+    "kind": "Compound",
+    "identifier": "DB00455",
+    "name": "Loratadine"
+  },
+  "N_Compound_DB00457": {
+    "kind": "Compound",
+    "identifier": "DB00457",
+    "name": "Prazosin"
+  },
+  "N_Compound_DB00459": {
+    "kind": "Compound",
+    "identifier": "DB00459",
+    "name": "Acitretin"
+  },
+  "N_Compound_DB00461": {
+    "kind": "Compound",
+    "identifier": "DB00461",
+    "name": "Nabumetone"
+  },
+  "N_Compound_DB00471": {
+    "kind": "Compound",
+    "identifier": "DB00471",
+    "name": "Montelukast"
+  },
+  "N_Compound_DB00482": {
+    "kind": "Compound",
+    "identifier": "DB00482",
+    "name": "Celecoxib"
+  },
+  "N_Compound_DB00492": {
+    "kind": "Compound",
+    "identifier": "DB00492",
+    "name": "Fosinopril"
+  },
+  "N_Compound_DB00500": {
+    "kind": "Compound",
+    "identifier": "DB00500",
+    "name": "Tolmetin"
+  },
+  "N_Compound_DB00519": {
+    "kind": "Compound",
+    "identifier": "DB00519",
+    "name": "Trandolapril"
+  },
+  "N_Compound_DB00524": {
+    "kind": "Compound",
+    "identifier": "DB00524",
+    "name": "Metolazone"
+  },
+  "N_Compound_DB00542": {
+    "kind": "Compound",
+    "identifier": "DB00542",
+    "name": "Benazepril"
+  },
+  "N_Compound_DB00549": {
+    "kind": "Compound",
+    "identifier": "DB00549",
+    "name": "Zafirlukast"
+  },
+  "N_Compound_DB00553": {
+    "kind": "Compound",
+    "identifier": "DB00553",
+    "name": "Methoxsalen"
+  },
+  "N_Compound_DB00554": {
+    "kind": "Compound",
+    "identifier": "DB00554",
+    "name": "Piroxicam"
+  },
+  "N_Compound_DB00555": {
+    "kind": "Compound",
+    "identifier": "DB00555",
+    "name": "Lamotrigine"
+  },
+  "N_Compound_DB00563": {
+    "kind": "Compound",
+    "identifier": "DB00563",
+    "name": "Methotrexate"
+  },
+  "N_Compound_DB00564": {
+    "kind": "Compound",
+    "identifier": "DB00564",
+    "name": "Carbamazepine"
+  },
+  "N_Compound_DB00571": {
+    "kind": "Compound",
+    "identifier": "DB00571",
+    "name": "Propranolol"
+  },
+  "N_Compound_DB00575": {
+    "kind": "Compound",
+    "identifier": "DB00575",
+    "name": "Clonidine"
+  },
+  "N_Compound_DB00584": {
+    "kind": "Compound",
+    "identifier": "DB00584",
+    "name": "Enalapril"
+  },
+  "N_Compound_DB00586": {
+    "kind": "Compound",
+    "identifier": "DB00586",
+    "name": "Diclofenac"
+  },
+  "N_Compound_DB00588": {
+    "kind": "Compound",
+    "identifier": "DB00588",
+    "name": "Fluticasone Propionate"
+  },
+  "N_Compound_DB00590": {
+    "kind": "Compound",
+    "identifier": "DB00590",
+    "name": "Doxazosin"
+  },
+  "N_Compound_DB00591": {
+    "kind": "Compound",
+    "identifier": "DB00591",
+    "name": "Fluocinolone Acetonide"
+  },
+  "N_Compound_DB00594": {
+    "kind": "Compound",
+    "identifier": "DB00594",
+    "name": "Amiloride"
+  },
+  "N_Compound_DB00598": {
+    "kind": "Compound",
+    "identifier": "DB00598",
+    "name": "Labetalol"
+  },
+  "N_Compound_DB00620": {
+    "kind": "Compound",
+    "identifier": "DB00620",
+    "name": "Triamcinolone"
+  },
+  "N_Compound_DB00622": {
+    "kind": "Compound",
+    "identifier": "DB00622",
+    "name": "Nicardipine"
+  },
+  "N_Compound_DB00629": {
+    "kind": "Compound",
+    "identifier": "DB00629",
+    "name": "Guanabenz"
+  },
+  "N_Compound_DB00635": {
+    "kind": "Compound",
+    "identifier": "DB00635",
+    "name": "Prednisone"
+  },
+  "N_Compound_DB00651": {
+    "kind": "Compound",
+    "identifier": "DB00651",
+    "name": "Dyphylline"
+  },
+  "N_Compound_DB00657": {
+    "kind": "Compound",
+    "identifier": "DB00657",
+    "name": "Mecamylamine"
+  },
+  "N_Compound_DB00661": {
+    "kind": "Compound",
+    "identifier": "DB00661",
+    "name": "Verapamil"
+  },
+  "N_Compound_DB00668": {
+    "kind": "Compound",
+    "identifier": "DB00668",
+    "name": "Epinephrine"
+  },
+  "N_Compound_DB00669": {
+    "kind": "Compound",
+    "identifier": "DB00669",
+    "name": "Sumatriptan"
+  },
+  "N_Compound_DB00678": {
+    "kind": "Compound",
+    "identifier": "DB00678",
+    "name": "Losartan"
+  },
+  "N_Compound_DB00683": {
+    "kind": "Compound",
+    "identifier": "DB00683",
+    "name": "Midazolam"
+  },
+  "N_Compound_DB00688": {
+    "kind": "Compound",
+    "identifier": "DB00688",
+    "name": "Mycophenolate mofetil"
+  },
+  "N_Compound_DB00691": {
+    "kind": "Compound",
+    "identifier": "DB00691",
+    "name": "Moexipril"
+  },
+  "N_Compound_DB00692": {
+    "kind": "Compound",
+    "identifier": "DB00692",
+    "name": "Phentolamine"
+  },
+  "N_Compound_DB00695": {
+    "kind": "Compound",
+    "identifier": "DB00695",
+    "name": "Furosemide"
+  },
+  "N_Compound_DB00696": {
+    "kind": "Compound",
+    "identifier": "DB00696",
+    "name": "Ergotamine"
+  },
+  "N_Compound_DB00697": {
+    "kind": "Compound",
+    "identifier": "DB00697",
+    "name": "Tizanidine"
+  },
+  "N_Compound_DB00700": {
+    "kind": "Compound",
+    "identifier": "DB00700",
+    "name": "Eplerenone"
+  },
+  "N_Compound_DB00716": {
+    "kind": "Compound",
+    "identifier": "DB00716",
+    "name": "Nedocromil"
+  },
+  "N_Compound_DB00722": {
+    "kind": "Compound",
+    "identifier": "DB00722",
+    "name": "Lisinopril"
+  },
+  "N_Compound_DB00741": {
+    "kind": "Compound",
+    "identifier": "DB00741",
+    "name": "Hydrocortisone"
+  },
+  "N_Compound_DB00744": {
+    "kind": "Compound",
+    "identifier": "DB00744",
+    "name": "Zileuton"
+  },
+  "N_Compound_DB00764": {
+    "kind": "Compound",
+    "identifier": "DB00764",
+    "name": "Mometasone"
+  },
+  "N_Compound_DB00774": {
+    "kind": "Compound",
+    "identifier": "DB00774",
+    "name": "Hydroflumethiazide"
+  },
+  "N_Compound_DB00776": {
+    "kind": "Compound",
+    "identifier": "DB00776",
+    "name": "Oxcarbazepine"
+  },
+  "N_Compound_DB00788": {
+    "kind": "Compound",
+    "identifier": "DB00788",
+    "name": "Naproxen"
+  },
+  "N_Compound_DB00790": {
+    "kind": "Compound",
+    "identifier": "DB00790",
+    "name": "Perindopril"
+  },
+  "N_Compound_DB00794": {
+    "kind": "Compound",
+    "identifier": "DB00794",
+    "name": "Primidone"
+  },
+  "N_Compound_DB00795": {
+    "kind": "Compound",
+    "identifier": "DB00795",
+    "name": "Sulfasalazine"
+  },
+  "N_Compound_DB00796": {
+    "kind": "Compound",
+    "identifier": "DB00796",
+    "name": "Candesartan"
+  },
+  "N_Compound_DB00799": {
+    "kind": "Compound",
+    "identifier": "DB00799",
+    "name": "Tazarotene"
+  },
+  "N_Compound_DB00800": {
+    "kind": "Compound",
+    "identifier": "DB00800",
+    "name": "Fenoldopam"
+  },
+  "N_Compound_DB00808": {
+    "kind": "Compound",
+    "identifier": "DB00808",
+    "name": "Indapamide"
+  },
+  "N_Compound_DB00814": {
+    "kind": "Compound",
+    "identifier": "DB00814",
+    "name": "Meloxicam"
+  },
+  "N_Compound_DB00816": {
+    "kind": "Compound",
+    "identifier": "DB00816",
+    "name": "Orciprenaline"
+  },
+  "N_Compound_DB00818": {
+    "kind": "Compound",
+    "identifier": "DB00818",
+    "name": "Propofol"
+  },
+  "N_Compound_DB00819": {
+    "kind": "Compound",
+    "identifier": "DB00819",
+    "name": "Acetazolamide"
+  },
+  "N_Compound_DB00829": {
+    "kind": "Compound",
+    "identifier": "DB00829",
+    "name": "Diazepam"
+  },
+  "N_Compound_DB00852": {
+    "kind": "Compound",
+    "identifier": "DB00852",
+    "name": "Pseudoephedrine"
+  },
+  "N_Compound_DB00859": {
+    "kind": "Compound",
+    "identifier": "DB00859",
+    "name": "Penicillamine"
+  },
+  "N_Compound_DB00860": {
+    "kind": "Compound",
+    "identifier": "DB00860",
+    "name": "Prednisolone"
+  },
+  "N_Compound_DB00861": {
+    "kind": "Compound",
+    "identifier": "DB00861",
+    "name": "Diflunisal"
+  },
+  "N_Compound_DB00871": {
+    "kind": "Compound",
+    "identifier": "DB00871",
+    "name": "Terbutaline"
+  },
+  "N_Compound_DB00876": {
+    "kind": "Compound",
+    "identifier": "DB00876",
+    "name": "Eprosartan"
+  },
+  "N_Compound_DB00880": {
+    "kind": "Compound",
+    "identifier": "DB00880",
+    "name": "Chlorothiazide"
+  },
+  "N_Compound_DB00881": {
+    "kind": "Compound",
+    "identifier": "DB00881",
+    "name": "Quinapril"
+  },
+  "N_Compound_DB00887": {
+    "kind": "Compound",
+    "identifier": "DB00887",
+    "name": "Bumetanide"
+  },
+  "N_Compound_DB00903": {
+    "kind": "Compound",
+    "identifier": "DB00903",
+    "name": "Ethacrynic acid"
+  },
+  "N_Compound_DB00909": {
+    "kind": "Compound",
+    "identifier": "DB00909",
+    "name": "Zonisamide"
+  },
+  "N_Compound_DB00918": {
+    "kind": "Compound",
+    "identifier": "DB00918",
+    "name": "Almotriptan"
+  },
+  "N_Compound_DB00920": {
+    "kind": "Compound",
+    "identifier": "DB00920",
+    "name": "Ketotifen"
+  },
+  "N_Compound_DB00924": {
+    "kind": "Compound",
+    "identifier": "DB00924",
+    "name": "Cyclobenzaprine"
+  },
+  "N_Compound_DB00936": {
+    "kind": "Compound",
+    "identifier": "DB00936",
+    "name": "Salicylic acid"
+  },
+  "N_Compound_DB00938": {
+    "kind": "Compound",
+    "identifier": "DB00938",
+    "name": "Salmeterol"
+  },
+  "N_Compound_DB00945": {
+    "kind": "Compound",
+    "identifier": "DB00945",
+    "name": "Acetylsalicylic acid"
+  },
+  "N_Compound_DB00949": {
+    "kind": "Compound",
+    "identifier": "DB00949",
+    "name": "Felbamate"
+  },
+  "N_Compound_DB00952": {
+    "kind": "Compound",
+    "identifier": "DB00952",
+    "name": "Naratriptan"
+  },
+  "N_Compound_DB00953": {
+    "kind": "Compound",
+    "identifier": "DB00953",
+    "name": "Rizatriptan"
+  },
+  "N_Compound_DB00959": {
+    "kind": "Compound",
+    "identifier": "DB00959",
+    "name": "Methylprednisolone"
+  },
+  "N_Compound_DB00960": {
+    "kind": "Compound",
+    "identifier": "DB00960",
+    "name": "Pindolol"
+  },
+  "N_Compound_DB00966": {
+    "kind": "Compound",
+    "identifier": "DB00966",
+    "name": "Telmisartan"
+  },
+  "N_Compound_DB00968": {
+    "kind": "Compound",
+    "identifier": "DB00968",
+    "name": "Methyldopa"
+  },
+  "N_Compound_DB00983": {
+    "kind": "Compound",
+    "identifier": "DB00983",
+    "name": "Formoterol"
+  },
+  "N_Compound_DB00991": {
+    "kind": "Compound",
+    "identifier": "DB00991",
+    "name": "Oxaprozin"
+  },
+  "N_Compound_DB00993": {
+    "kind": "Compound",
+    "identifier": "DB00993",
+    "name": "Azathioprine"
+  },
+  "N_Compound_DB00995": {
+    "kind": "Compound",
+    "identifier": "DB00995",
+    "name": "Auranofin"
+  },
+  "N_Compound_DB00996": {
+    "kind": "Compound",
+    "identifier": "DB00996",
+    "name": "Gabapentin"
+  },
+  "N_Compound_DB00998": {
+    "kind": "Compound",
+    "identifier": "DB00998",
+    "name": "Frovatriptan"
+  },
+  "N_Compound_DB00999": {
+    "kind": "Compound",
+    "identifier": "DB00999",
+    "name": "Hydrochlorothiazide"
+  },
+  "N_Compound_DB01001": {
+    "kind": "Compound",
+    "identifier": "DB01001",
+    "name": "Salbutamol"
+  },
+  "N_Compound_DB01003": {
+    "kind": "Compound",
+    "identifier": "DB01003",
+    "name": "Cromoglicic acid"
+  },
+  "N_Compound_DB01005": {
+    "kind": "Compound",
+    "identifier": "DB01005",
+    "name": "Hydroxyurea"
+  },
+  "N_Compound_DB01013": {
+    "kind": "Compound",
+    "identifier": "DB01013",
+    "name": "Clobetasol propionate"
+  },
+  "N_Compound_DB01018": {
+    "kind": "Compound",
+    "identifier": "DB01018",
+    "name": "Guanfacine"
+  },
+  "N_Compound_DB01023": {
+    "kind": "Compound",
+    "identifier": "DB01023",
+    "name": "Felodipine"
+  },
+  "N_Compound_DB01024": {
+    "kind": "Compound",
+    "identifier": "DB01024",
+    "name": "Mycophenolic acid"
+  },
+  "N_Compound_DB01029": {
+    "kind": "Compound",
+    "identifier": "DB01029",
+    "name": "Irbesartan"
+  },
+  "N_Compound_DB01047": {
+    "kind": "Compound",
+    "identifier": "DB01047",
+    "name": "Fluocinonide"
+  },
+  "N_Compound_DB01064": {
+    "kind": "Compound",
+    "identifier": "DB01064",
+    "name": "Isoprenaline"
+  },
+  "N_Compound_DB01068": {
+    "kind": "Compound",
+    "identifier": "DB01068",
+    "name": "Clonazepam"
+  },
+  "N_Compound_DB01076": {
+    "kind": "Compound",
+    "identifier": "DB01076",
+    "name": "Atorvastatin"
+  },
+  "N_Compound_DB01080": {
+    "kind": "Compound",
+    "identifier": "DB01080",
+    "name": "Vigabatrin"
+  },
+  "N_Compound_DB01097": {
+    "kind": "Compound",
+    "identifier": "DB01097",
+    "name": "Leflunomide"
+  },
+  "N_Compound_DB01115": {
+    "kind": "Compound",
+    "identifier": "DB01115",
+    "name": "Nifedipine"
+  },
+  "N_Compound_DB01119": {
+    "kind": "Compound",
+    "identifier": "DB01119",
+    "name": "Diazoxide"
+  },
+  "N_Compound_DB01136": {
+    "kind": "Compound",
+    "identifier": "DB01136",
+    "name": "Carvedilol"
+  },
+  "N_Compound_DB01162": {
+    "kind": "Compound",
+    "identifier": "DB01162",
+    "name": "Terazosin"
+  },
+  "N_Compound_DB01170": {
+    "kind": "Compound",
+    "identifier": "DB01170",
+    "name": "Guanethidine"
+  },
+  "N_Compound_DB01173": {
+    "kind": "Compound",
+    "identifier": "DB01173",
+    "name": "Orphenadrine"
+  },
+  "N_Compound_DB01174": {
+    "kind": "Compound",
+    "identifier": "DB01174",
+    "name": "Phenobarbital"
+  },
+  "N_Compound_DB01193": {
+    "kind": "Compound",
+    "identifier": "DB01193",
+    "name": "Acebutolol"
+  },
+  "N_Compound_DB01197": {
+    "kind": "Compound",
+    "identifier": "DB01197",
+    "name": "Captopril"
+  },
+  "N_Compound_DB01202": {
+    "kind": "Compound",
+    "identifier": "DB01202",
+    "name": "Levetiracetam"
+  },
+  "N_Compound_DB01203": {
+    "kind": "Compound",
+    "identifier": "DB01203",
+    "name": "Nadolol"
+  },
+  "N_Compound_DB01222": {
+    "kind": "Compound",
+    "identifier": "DB01222",
+    "name": "Budesonide"
+  },
+  "N_Compound_DB01223": {
+    "kind": "Compound",
+    "identifier": "DB01223",
+    "name": "Aminophylline"
+  },
+  "N_Compound_DB01233": {
+    "kind": "Compound",
+    "identifier": "DB01233",
+    "name": "Metoclopramide"
+  },
+  "N_Compound_DB01234": {
+    "kind": "Compound",
+    "identifier": "DB01234",
+    "name": "Dexamethasone"
+  },
+  "N_Compound_DB01244": {
+    "kind": "Compound",
+    "identifier": "DB01244",
+    "name": "Bepridil"
+  },
+  "N_Compound_DB01274": {
+    "kind": "Compound",
+    "identifier": "DB01274",
+    "name": "Arformoterol"
+  },
+  "N_Compound_DB01275": {
+    "kind": "Compound",
+    "identifier": "DB01275",
+    "name": "Hydralazine"
+  },
+  "N_Compound_DB01291": {
+    "kind": "Compound",
+    "identifier": "DB01291",
+    "name": "Pirbuterol"
+  },
+  "N_Compound_DB01320": {
+    "kind": "Compound",
+    "identifier": "DB01320",
+    "name": "Fosphenytoin"
+  },
+  "N_Compound_DB01351": {
+    "kind": "Compound",
+    "identifier": "DB01351",
+    "name": "Amobarbital"
+  },
+  "N_Compound_DB01359": {
+    "kind": "Compound",
+    "identifier": "DB01359",
+    "name": "Penbutolol"
+  },
+  "N_Compound_DB01364": {
+    "kind": "Compound",
+    "identifier": "DB01364",
+    "name": "Ephedrine"
+  },
+  "N_Compound_DB01397": {
+    "kind": "Compound",
+    "identifier": "DB01397",
+    "name": "Magnesium salicylate"
+  },
+  "N_Compound_DB01398": {
+    "kind": "Compound",
+    "identifier": "DB01398",
+    "name": "Salicylate-sodium"
+  },
+  "N_Compound_DB01399": {
+    "kind": "Compound",
+    "identifier": "DB01399",
+    "name": "Salsalate"
+  },
+  "N_Compound_DB01401": {
+    "kind": "Compound",
+    "identifier": "DB01401",
+    "name": "Trisalicylate-choline"
+  },
+  "N_Compound_DB01409": {
+    "kind": "Compound",
+    "identifier": "DB01409",
+    "name": "Tiotropium"
+  },
+  "N_Compound_DB01410": {
+    "kind": "Compound",
+    "identifier": "DB01410",
+    "name": "Ciclesonide"
+  },
+  "N_Compound_DB01435": {
+    "kind": "Compound",
+    "identifier": "DB01435",
+    "name": "Antipyrine"
+  },
+  "N_Compound_DB02300": {
+    "kind": "Compound",
+    "identifier": "DB02300",
+    "name": "Calcipotriol"
+  },
+  "N_Compound_DB04861": {
+    "kind": "Compound",
+    "identifier": "DB04861",
+    "name": "Nebivolol"
+  },
+  "N_Compound_DB05039": {
+    "kind": "Compound",
+    "identifier": "DB05039",
+    "name": "Indacaterol"
+  },
+  "N_Compound_DB05389": {
+    "kind": "Compound",
+    "identifier": "DB05389",
+    "name": "WF10"
+  },
+  "N_Compound_DB06201": {
+    "kind": "Compound",
+    "identifier": "DB06201",
+    "name": "Rufinamide"
+  },
+  "N_Compound_DB06218": {
+    "kind": "Compound",
+    "identifier": "DB06218",
+    "name": "Lacosamide"
+  },
+  "N_Compound_DB08906": {
+    "kind": "Compound",
+    "identifier": "DB08906",
+    "name": "Fluticasone furoate"
+  },
+  "N_Disease_DOID_10763": {
+    "kind": "Disease",
+    "identifier": "DOID:10763",
+    "name": "hypertension"
+  },
+  "N_Disease_DOID_1826": {
+    "kind": "Disease",
+    "identifier": "DOID:1826",
+    "name": "epilepsy syndrome"
+  },
+  "N_Disease_DOID_2841": {
+    "kind": "Disease",
+    "identifier": "DOID:2841",
+    "name": "asthma"
+  },
+  "N_Disease_DOID_6364": {
+    "kind": "Disease",
+    "identifier": "DOID:6364",
+    "name": "migraine"
+  },
+  "N_Disease_DOID_7148": {
+    "kind": "Disease",
+    "identifier": "DOID:7148",
+    "name": "rheumatoid arthritis"
+  },
+  "N_Disease_DOID_8893": {
+    "kind": "Disease",
+    "identifier": "DOID:8893",
+    "name": "psoriasis"
+  },
+  "N_Gene_100": {
+    "kind": "Gene",
+    "identifier": "100",
+    "name": "ADA"
+  },
+  "N_Gene_10060": {
+    "kind": "Gene",
+    "identifier": "10060",
+    "name": "ABCC9"
+  },
+  "N_Gene_10800": {
+    "kind": "Gene",
+    "identifier": "10800",
+    "name": "CYSLTR1"
+  },
+  "N_Gene_10928": {
+    "kind": "Gene",
+    "identifier": "10928",
+    "name": "RALBP1"
+  },
+  "N_Gene_11188": {
+    "kind": "Gene",
+    "identifier": "11188",
+    "name": "NISCH"
+  },
+  "N_Gene_11251": {
+    "kind": "Gene",
+    "identifier": "11251",
+    "name": "PTGDR2"
+  },
+  "N_Gene_1128": {
+    "kind": "Gene",
+    "identifier": "1128",
+    "name": "CHRM1"
+  },
+  "N_Gene_1129": {
+    "kind": "Gene",
+    "identifier": "1129",
+    "name": "CHRM2"
+  },
+  "N_Gene_1131": {
+    "kind": "Gene",
+    "identifier": "1131",
+    "name": "CHRM3"
+  },
+  "N_Gene_1135": {
+    "kind": "Gene",
+    "identifier": "1135",
+    "name": "CHRNA2"
+  },
+  "N_Gene_1137": {
+    "kind": "Gene",
+    "identifier": "1137",
+    "name": "CHRNA4"
+  },
+  "N_Gene_1139": {
+    "kind": "Gene",
+    "identifier": "1139",
+    "name": "CHRNA7"
+  },
+  "N_Gene_1241": {
+    "kind": "Gene",
+    "identifier": "1241",
+    "name": "LTB4R"
+  },
+  "N_Gene_1244": {
+    "kind": "Gene",
+    "identifier": "1244",
+    "name": "ABCC2"
+  },
+  "N_Gene_1268": {
+    "kind": "Gene",
+    "identifier": "1268",
+    "name": "CNR1"
+  },
+  "N_Gene_1312": {
+    "kind": "Gene",
+    "identifier": "1312",
+    "name": "COMT"
+  },
+  "N_Gene_134": {
+    "kind": "Gene",
+    "identifier": "134",
+    "name": "ADORA1"
+  },
+  "N_Gene_148": {
+    "kind": "Gene",
+    "identifier": "148",
+    "name": "ADRA1A"
+  },
+  "N_Gene_150": {
+    "kind": "Gene",
+    "identifier": "150",
+    "name": "ADRA2A"
+  },
+  "N_Gene_151": {
+    "kind": "Gene",
+    "identifier": "151",
+    "name": "ADRA2B"
+  },
+  "N_Gene_153": {
+    "kind": "Gene",
+    "identifier": "153",
+    "name": "ADRB1"
+  },
+  "N_Gene_154": {
+    "kind": "Gene",
+    "identifier": "154",
+    "name": "ADRB2"
+  },
+  "N_Gene_1543": {
+    "kind": "Gene",
+    "identifier": "1543",
+    "name": "CYP1A1"
+  },
+  "N_Gene_1557": {
+    "kind": "Gene",
+    "identifier": "1557",
+    "name": "CYP2C19"
+  },
+  "N_Gene_156": {
+    "kind": "Gene",
+    "identifier": "156",
+    "name": "ADRBK1"
+  },
+  "N_Gene_1562": {
+    "kind": "Gene",
+    "identifier": "1562",
+    "name": "CYP2C18"
+  },
+  "N_Gene_1565": {
+    "kind": "Gene",
+    "identifier": "1565",
+    "name": "CYP2D6"
+  },
+  "N_Gene_1573": {
+    "kind": "Gene",
+    "identifier": "1573",
+    "name": "CYP2J2"
+  },
+  "N_Gene_1577": {
+    "kind": "Gene",
+    "identifier": "1577",
+    "name": "CYP3A5"
+  },
+  "N_Gene_1579": {
+    "kind": "Gene",
+    "identifier": "1579",
+    "name": "CYP4A11"
+  },
+  "N_Gene_1583": {
+    "kind": "Gene",
+    "identifier": "1583",
+    "name": "CYP11A1"
+  },
+  "N_Gene_1584": {
+    "kind": "Gene",
+    "identifier": "1584",
+    "name": "CYP11B1"
+  },
+  "N_Gene_1585": {
+    "kind": "Gene",
+    "identifier": "1585",
+    "name": "CYP11B2"
+  },
+  "N_Gene_1586": {
+    "kind": "Gene",
+    "identifier": "1586",
+    "name": "CYP17A1"
+  },
+  "N_Gene_1588": {
+    "kind": "Gene",
+    "identifier": "1588",
+    "name": "CYP19A1"
+  },
+  "N_Gene_1636": {
+    "kind": "Gene",
+    "identifier": "1636",
+    "name": "ACE"
+  },
+  "N_Gene_18": {
+    "kind": "Gene",
+    "identifier": "18",
+    "name": "ABAT"
+  },
+  "N_Gene_1803": {
+    "kind": "Gene",
+    "identifier": "1803",
+    "name": "DPP4"
+  },
+  "N_Gene_1813": {
+    "kind": "Gene",
+    "identifier": "1813",
+    "name": "DRD2"
+  },
+  "N_Gene_1814": {
+    "kind": "Gene",
+    "identifier": "1814",
+    "name": "DRD3"
+  },
+  "N_Gene_185": {
+    "kind": "Gene",
+    "identifier": "185",
+    "name": "AGTR1"
+  },
+  "N_Gene_1909": {
+    "kind": "Gene",
+    "identifier": "1909",
+    "name": "EDNRA"
+  },
+  "N_Gene_1956": {
+    "kind": "Gene",
+    "identifier": "1956",
+    "name": "EGFR"
+  },
+  "N_Gene_196": {
+    "kind": "Gene",
+    "identifier": "196",
+    "name": "AHR"
+  },
+  "N_Gene_2053": {
+    "kind": "Gene",
+    "identifier": "2053",
+    "name": "EPHX2"
+  },
+  "N_Gene_213": {
+    "kind": "Gene",
+    "identifier": "213",
+    "name": "ALB"
+  },
+  "N_Gene_2147": {
+    "kind": "Gene",
+    "identifier": "2147",
+    "name": "F2"
+  },
+  "N_Gene_2185": {
+    "kind": "Gene",
+    "identifier": "2185",
+    "name": "PTK2B"
+  },
+  "N_Gene_2348": {
+    "kind": "Gene",
+    "identifier": "2348",
+    "name": "FOLR1"
+  },
+  "N_Gene_240": {
+    "kind": "Gene",
+    "identifier": "240",
+    "name": "ALOX5"
+  },
+  "N_Gene_2550": {
+    "kind": "Gene",
+    "identifier": "2550",
+    "name": "GABBR1"
+  },
+  "N_Gene_2554": {
+    "kind": "Gene",
+    "identifier": "2554",
+    "name": "GABRA1"
+  },
+  "N_Gene_2558": {
+    "kind": "Gene",
+    "identifier": "2558",
+    "name": "GABRA5"
+  },
+  "N_Gene_2561": {
+    "kind": "Gene",
+    "identifier": "2561",
+    "name": "GABRB2"
+  },
+  "N_Gene_2562": {
+    "kind": "Gene",
+    "identifier": "2562",
+    "name": "GABRB3"
+  },
+  "N_Gene_2563": {
+    "kind": "Gene",
+    "identifier": "2563",
+    "name": "GABRD"
+  },
+  "N_Gene_2566": {
+    "kind": "Gene",
+    "identifier": "2566",
+    "name": "GABRG2"
+  },
+  "N_Gene_26": {
+    "kind": "Gene",
+    "identifier": "26",
+    "name": "AOC1"
+  },
+  "N_Gene_2638": {
+    "kind": "Gene",
+    "identifier": "2638",
+    "name": "GC"
+  },
+  "N_Gene_2697": {
+    "kind": "Gene",
+    "identifier": "2697",
+    "name": "GJA1"
+  },
+  "N_Gene_2752": {
+    "kind": "Gene",
+    "identifier": "2752",
+    "name": "GLUL"
+  },
+  "N_Gene_2890": {
+    "kind": "Gene",
+    "identifier": "2890",
+    "name": "GRIA1"
+  },
+  "N_Gene_2891": {
+    "kind": "Gene",
+    "identifier": "2891",
+    "name": "GRIA2"
+  },
+  "N_Gene_2893": {
+    "kind": "Gene",
+    "identifier": "2893",
+    "name": "GRIA4"
+  },
+  "N_Gene_2897": {
+    "kind": "Gene",
+    "identifier": "2897",
+    "name": "GRIK1"
+  },
+  "N_Gene_2898": {
+    "kind": "Gene",
+    "identifier": "2898",
+    "name": "GRIK2"
+  },
+  "N_Gene_2901": {
+    "kind": "Gene",
+    "identifier": "2901",
+    "name": "GRIK5"
+  },
+  "N_Gene_2903": {
+    "kind": "Gene",
+    "identifier": "2903",
+    "name": "GRIN2A"
+  },
+  "N_Gene_2904": {
+    "kind": "Gene",
+    "identifier": "2904",
+    "name": "GRIN2B"
+  },
+  "N_Gene_2908": {
+    "kind": "Gene",
+    "identifier": "2908",
+    "name": "NR3C1"
+  },
+  "N_Gene_2915": {
+    "kind": "Gene",
+    "identifier": "2915",
+    "name": "GRM5"
+  },
+  "N_Gene_2944": {
+    "kind": "Gene",
+    "identifier": "2944",
+    "name": "GSTM1"
+  },
+  "N_Gene_301": {
+    "kind": "Gene",
+    "identifier": "301",
+    "name": "ANXA1"
+  },
+  "N_Gene_3091": {
+    "kind": "Gene",
+    "identifier": "3091",
+    "name": "HIF1A"
+  },
+  "N_Gene_3156": {
+    "kind": "Gene",
+    "identifier": "3156",
+    "name": "HMGCR"
+  },
+  "N_Gene_3290": {
+    "kind": "Gene",
+    "identifier": "3290",
+    "name": "HSD11B1"
+  },
+  "N_Gene_3350": {
+    "kind": "Gene",
+    "identifier": "3350",
+    "name": "HTR1A"
+  },
+  "N_Gene_3351": {
+    "kind": "Gene",
+    "identifier": "3351",
+    "name": "HTR1B"
+  },
+  "N_Gene_3352": {
+    "kind": "Gene",
+    "identifier": "3352",
+    "name": "HTR1D"
+  },
+  "N_Gene_3356": {
+    "kind": "Gene",
+    "identifier": "3356",
+    "name": "HTR2A"
+  },
+  "N_Gene_3357": {
+    "kind": "Gene",
+    "identifier": "3357",
+    "name": "HTR2B"
+  },
+  "N_Gene_3358": {
+    "kind": "Gene",
+    "identifier": "3358",
+    "name": "HTR2C"
+  },
+  "N_Gene_3359": {
+    "kind": "Gene",
+    "identifier": "3359",
+    "name": "HTR3A"
+  },
+  "N_Gene_3363": {
+    "kind": "Gene",
+    "identifier": "3363",
+    "name": "HTR7"
+  },
+  "N_Gene_3551": {
+    "kind": "Gene",
+    "identifier": "3551",
+    "name": "IKBKB"
+  },
+  "N_Gene_3558": {
+    "kind": "Gene",
+    "identifier": "3558",
+    "name": "IL2"
+  },
+  "N_Gene_3576": {
+    "kind": "Gene",
+    "identifier": "3576",
+    "name": "CXCL8"
+  },
+  "N_Gene_358": {
+    "kind": "Gene",
+    "identifier": "358",
+    "name": "AQP1"
+  },
+  "N_Gene_367": {
+    "kind": "Gene",
+    "identifier": "367",
+    "name": "AR"
+  },
+  "N_Gene_3725": {
+    "kind": "Gene",
+    "identifier": "3725",
+    "name": "JUN"
+  },
+  "N_Gene_3751": {
+    "kind": "Gene",
+    "identifier": "3751",
+    "name": "KCND2"
+  },
+  "N_Gene_3758": {
+    "kind": "Gene",
+    "identifier": "3758",
+    "name": "KCNJ1"
+  },
+  "N_Gene_3767": {
+    "kind": "Gene",
+    "identifier": "3767",
+    "name": "KCNJ11"
+  },
+  "N_Gene_377677": {
+    "kind": "Gene",
+    "identifier": "377677",
+    "name": "CA13"
+  },
+  "N_Gene_3778": {
+    "kind": "Gene",
+    "identifier": "3778",
+    "name": "KCNMA1"
+  },
+  "N_Gene_3784": {
+    "kind": "Gene",
+    "identifier": "3784",
+    "name": "KCNQ1"
+  },
+  "N_Gene_3785": {
+    "kind": "Gene",
+    "identifier": "3785",
+    "name": "KCNQ2"
+  },
+  "N_Gene_3786": {
+    "kind": "Gene",
+    "identifier": "3786",
+    "name": "KCNQ3"
+  },
+  "N_Gene_4048": {
+    "kind": "Gene",
+    "identifier": "4048",
+    "name": "LTA4H"
+  },
+  "N_Gene_4306": {
+    "kind": "Gene",
+    "identifier": "4306",
+    "name": "NR3C2"
+  },
+  "N_Gene_4313": {
+    "kind": "Gene",
+    "identifier": "4313",
+    "name": "MMP2"
+  },
+  "N_Gene_4318": {
+    "kind": "Gene",
+    "identifier": "4318",
+    "name": "MMP9"
+  },
+  "N_Gene_4353": {
+    "kind": "Gene",
+    "identifier": "4353",
+    "name": "MPO"
+  },
+  "N_Gene_4363": {
+    "kind": "Gene",
+    "identifier": "4363",
+    "name": "ABCC1"
+  },
+  "N_Gene_4524": {
+    "kind": "Gene",
+    "identifier": "4524",
+    "name": "MTHFR"
+  },
+  "N_Gene_471": {
+    "kind": "Gene",
+    "identifier": "471",
+    "name": "ATIC"
+  },
+  "N_Gene_472": {
+    "kind": "Gene",
+    "identifier": "472",
+    "name": "ATM"
+  },
+  "N_Gene_476": {
+    "kind": "Gene",
+    "identifier": "476",
+    "name": "ATP1A1"
+  },
+  "N_Gene_4772": {
+    "kind": "Gene",
+    "identifier": "4772",
+    "name": "NFATC1"
+  },
+  "N_Gene_4792": {
+    "kind": "Gene",
+    "identifier": "4792",
+    "name": "NFKBIA"
+  },
+  "N_Gene_4843": {
+    "kind": "Gene",
+    "identifier": "4843",
+    "name": "NOS2"
+  },
+  "N_Gene_4879": {
+    "kind": "Gene",
+    "identifier": "4879",
+    "name": "NPPB"
+  },
+  "N_Gene_4914": {
+    "kind": "Gene",
+    "identifier": "4914",
+    "name": "NTRK1"
+  },
+  "N_Gene_4915": {
+    "kind": "Gene",
+    "identifier": "4915",
+    "name": "NTRK2"
+  },
+  "N_Gene_4985": {
+    "kind": "Gene",
+    "identifier": "4985",
+    "name": "OPRD1"
+  },
+  "N_Gene_4988": {
+    "kind": "Gene",
+    "identifier": "4988",
+    "name": "OPRM1"
+  },
+  "N_Gene_5139": {
+    "kind": "Gene",
+    "identifier": "5139",
+    "name": "PDE3A"
+  },
+  "N_Gene_5141": {
+    "kind": "Gene",
+    "identifier": "5141",
+    "name": "PDE4A"
+  },
+  "N_Gene_5142": {
+    "kind": "Gene",
+    "identifier": "5142",
+    "name": "PDE4B"
+  },
+  "N_Gene_5144": {
+    "kind": "Gene",
+    "identifier": "5144",
+    "name": "PDE4D"
+  },
+  "N_Gene_5241": {
+    "kind": "Gene",
+    "identifier": "5241",
+    "name": "PGR"
+  },
+  "N_Gene_5243": {
+    "kind": "Gene",
+    "identifier": "5243",
+    "name": "ABCB1"
+  },
+  "N_Gene_5295": {
+    "kind": "Gene",
+    "identifier": "5295",
+    "name": "PIK3R1"
+  },
+  "N_Gene_5321": {
+    "kind": "Gene",
+    "identifier": "5321",
+    "name": "PLA2G4A"
+  },
+  "N_Gene_5328": {
+    "kind": "Gene",
+    "identifier": "5328",
+    "name": "PLAU"
+  },
+  "N_Gene_5465": {
+    "kind": "Gene",
+    "identifier": "5465",
+    "name": "PPARA"
+  },
+  "N_Gene_5468": {
+    "kind": "Gene",
+    "identifier": "5468",
+    "name": "PPARG"
+  },
+  "N_Gene_5478": {
+    "kind": "Gene",
+    "identifier": "5478",
+    "name": "PPIA"
+  },
+  "N_Gene_57105": {
+    "kind": "Gene",
+    "identifier": "57105",
+    "name": "CYSLTR2"
+  },
+  "N_Gene_5729": {
+    "kind": "Gene",
+    "identifier": "5729",
+    "name": "PTGDR"
+  },
+  "N_Gene_5742": {
+    "kind": "Gene",
+    "identifier": "5742",
+    "name": "PTGS1"
+  },
+  "N_Gene_5743": {
+    "kind": "Gene",
+    "identifier": "5743",
+    "name": "PTGS2"
+  },
+  "N_Gene_57468": {
+    "kind": "Gene",
+    "identifier": "57468",
+    "name": "SLC12A5"
+  },
+  "N_Gene_590": {
+    "kind": "Gene",
+    "identifier": "590",
+    "name": "BCHE"
+  },
+  "N_Gene_59272": {
+    "kind": "Gene",
+    "identifier": "59272",
+    "name": "ACE2"
+  },
+  "N_Gene_59340": {
+    "kind": "Gene",
+    "identifier": "59340",
+    "name": "HRH4"
+  },
+  "N_Gene_5972": {
+    "kind": "Gene",
+    "identifier": "5972",
+    "name": "REN"
+  },
+  "N_Gene_6323": {
+    "kind": "Gene",
+    "identifier": "6323",
+    "name": "SCN1A"
+  },
+  "N_Gene_6324": {
+    "kind": "Gene",
+    "identifier": "6324",
+    "name": "SCN1B"
+  },
+  "N_Gene_6326": {
+    "kind": "Gene",
+    "identifier": "6326",
+    "name": "SCN2A"
+  },
+  "N_Gene_6328": {
+    "kind": "Gene",
+    "identifier": "6328",
+    "name": "SCN3A"
+  },
+  "N_Gene_6329": {
+    "kind": "Gene",
+    "identifier": "6329",
+    "name": "SCN4A"
+  },
+  "N_Gene_6334": {
+    "kind": "Gene",
+    "identifier": "6334",
+    "name": "SCN8A"
+  },
+  "N_Gene_6335": {
+    "kind": "Gene",
+    "identifier": "6335",
+    "name": "SCN9A"
+  },
+  "N_Gene_6337": {
+    "kind": "Gene",
+    "identifier": "6337",
+    "name": "SCNN1A"
+  },
+  "N_Gene_6338": {
+    "kind": "Gene",
+    "identifier": "6338",
+    "name": "SCNN1B"
+  },
+  "N_Gene_6340": {
+    "kind": "Gene",
+    "identifier": "6340",
+    "name": "SCNN1G"
+  },
+  "N_Gene_6401": {
+    "kind": "Gene",
+    "identifier": "6401",
+    "name": "SELE"
+  },
+  "N_Gene_6505": {
+    "kind": "Gene",
+    "identifier": "6505",
+    "name": "SLC1A1"
+  },
+  "N_Gene_6529": {
+    "kind": "Gene",
+    "identifier": "6529",
+    "name": "SLC6A1"
+  },
+  "N_Gene_6530": {
+    "kind": "Gene",
+    "identifier": "6530",
+    "name": "SLC6A2"
+  },
+  "N_Gene_6531": {
+    "kind": "Gene",
+    "identifier": "6531",
+    "name": "SLC6A3"
+  },
+  "N_Gene_6532": {
+    "kind": "Gene",
+    "identifier": "6532",
+    "name": "SLC6A4"
+  },
+  "N_Gene_6548": {
+    "kind": "Gene",
+    "identifier": "6548",
+    "name": "SLC9A1"
+  },
+  "N_Gene_6557": {
+    "kind": "Gene",
+    "identifier": "6557",
+    "name": "SLC12A1"
+  },
+  "N_Gene_6558": {
+    "kind": "Gene",
+    "identifier": "6558",
+    "name": "SLC12A2"
+  },
+  "N_Gene_6559": {
+    "kind": "Gene",
+    "identifier": "6559",
+    "name": "SLC12A3"
+  },
+  "N_Gene_6579": {
+    "kind": "Gene",
+    "identifier": "6579",
+    "name": "SLCO1A2"
+  },
+  "N_Gene_6583": {
+    "kind": "Gene",
+    "identifier": "6583",
+    "name": "SLC22A4"
+  },
+  "N_Gene_6916": {
+    "kind": "Gene",
+    "identifier": "6916",
+    "name": "TBXAS1"
+  },
+  "N_Gene_706": {
+    "kind": "Gene",
+    "identifier": "706",
+    "name": "TSPO"
+  },
+  "N_Gene_7124": {
+    "kind": "Gene",
+    "identifier": "7124",
+    "name": "TNF"
+  },
+  "N_Gene_7157": {
+    "kind": "Gene",
+    "identifier": "7157",
+    "name": "TP53"
+  },
+  "N_Gene_7412": {
+    "kind": "Gene",
+    "identifier": "7412",
+    "name": "VCAM1"
+  },
+  "N_Gene_7421": {
+    "kind": "Gene",
+    "identifier": "7421",
+    "name": "VDR"
+  },
+  "N_Gene_7422": {
+    "kind": "Gene",
+    "identifier": "7422",
+    "name": "VEGFA"
+  },
+  "N_Gene_7442": {
+    "kind": "Gene",
+    "identifier": "7442",
+    "name": "TRPV1"
+  },
+  "N_Gene_7498": {
+    "kind": "Gene",
+    "identifier": "7498",
+    "name": "XDH"
+  },
+  "N_Gene_762": {
+    "kind": "Gene",
+    "identifier": "762",
+    "name": "CA4"
+  },
+  "N_Gene_768": {
+    "kind": "Gene",
+    "identifier": "768",
+    "name": "CA9"
+  },
+  "N_Gene_773": {
+    "kind": "Gene",
+    "identifier": "773",
+    "name": "CACNA1A"
+  },
+  "N_Gene_776": {
+    "kind": "Gene",
+    "identifier": "776",
+    "name": "CACNA1D"
+  },
+  "N_Gene_785": {
+    "kind": "Gene",
+    "identifier": "785",
+    "name": "CACNB4"
+  },
+  "N_Gene_801": {
+    "kind": "Gene",
+    "identifier": "801",
+    "name": "CALM1"
+  },
+  "N_Gene_805": {
+    "kind": "Gene",
+    "identifier": "805",
+    "name": "CALM2"
+  },
+  "N_Gene_8654": {
+    "kind": "Gene",
+    "identifier": "8654",
+    "name": "PDE5A"
+  },
+  "N_Gene_8912": {
+    "kind": "Gene",
+    "identifier": "8912",
+    "name": "CACNA1H"
+  },
+  "N_Gene_8913": {
+    "kind": "Gene",
+    "identifier": "8913",
+    "name": "CACNA1G"
+  },
+  "N_Gene_8989": {
+    "kind": "Gene",
+    "identifier": "8989",
+    "name": "TRPA1"
+  },
+  "N_Gene_9254": {
+    "kind": "Gene",
+    "identifier": "9254",
+    "name": "CACNA2D2"
+  },
+  "N_Gene_9429": {
+    "kind": "Gene",
+    "identifier": "9429",
+    "name": "ABCG2"
+  },
+  "N_Gene_9900": {
+    "kind": "Gene",
+    "identifier": "9900",
+    "name": "SV2A"
+  },
+  "N_Pathway_PC7_1123": {
+    "kind": "Pathway",
+    "identifier": "PC7_1123",
+    "name": "AP-1 transcription factor network"
+  },
+  "N_Pathway_PC7_1178": {
+    "kind": "Pathway",
+    "identifier": "PC7_1178",
+    "name": "ATF-2 transcription factor network"
+  },
+  "N_Pathway_PC7_1529": {
+    "kind": "Pathway",
+    "identifier": "PC7_1529",
+    "name": "Activation of Ca-permeable Kainate Receptor"
+  },
+  "N_Pathway_PC7_1535": {
+    "kind": "Pathway",
+    "identifier": "PC7_1535",
+    "name": "Activation of Kainate Receptors upon glutamate binding"
+  },
+  "N_Pathway_PC7_1539": {
+    "kind": "Pathway",
+    "identifier": "PC7_1539",
+    "name": "Activation of NMDA receptor upon glutamate binding and postsynaptic events"
+  },
+  "N_Pathway_PC7_1563": {
+    "kind": "Pathway",
+    "identifier": "PC7_1563",
+    "name": "Adaptive Immune System"
+  },
+  "N_Pathway_PC7_1578": {
+    "kind": "Pathway",
+    "identifier": "PC7_1578",
+    "name": "Adrenoceptors"
+  },
+  "N_Pathway_PC7_1624": {
+    "kind": "Pathway",
+    "identifier": "PC7_1624",
+    "name": "Amine ligand-binding receptors"
+  },
+  "N_Pathway_PC7_1664": {
+    "kind": "Pathway",
+    "identifier": "PC7_1664",
+    "name": "Angiopoietin receptor Tie2-mediated signaling"
+  },
+  "N_Pathway_PC7_1693": {
+    "kind": "Pathway",
+    "identifier": "PC7_1693",
+    "name": "Arachidonic acid metabolism"
+  },
+  "N_Pathway_PC7_1863": {
+    "kind": "Pathway",
+    "identifier": "PC7_1863",
+    "name": "Axon guidance"
+  },
+  "N_Pathway_PC7_1877": {
+    "kind": "Pathway",
+    "identifier": "PC7_1877",
+    "name": "B Cell Activation"
+  },
+  "N_Pathway_PC7_1987": {
+    "kind": "Pathway",
+    "identifier": "PC7_1987",
+    "name": "BCR signaling pathway"
+  },
+  "N_Pathway_PC7_2098": {
+    "kind": "Pathway",
+    "identifier": "PC7_2098",
+    "name": "Biological oxidations"
+  },
+  "N_Pathway_PC7_2440": {
+    "kind": "Pathway",
+    "identifier": "PC7_2440",
+    "name": "Calcineurin-regulated NFAT-dependent transcription in lymphocytes"
+  },
+  "N_Pathway_PC7_2458": {
+    "kind": "Pathway",
+    "identifier": "PC7_2458",
+    "name": "Calcium signaling in the CD4+ TCR pathway"
+  },
+  "N_Pathway_PC7_2532": {
+    "kind": "Pathway",
+    "identifier": "PC7_2532",
+    "name": "Cellular responses to stress"
+  },
+  "N_Pathway_PC7_2533": {
+    "kind": "Pathway",
+    "identifier": "PC7_2533",
+    "name": "Cellular roles of Anthrax toxin"
+  },
+  "N_Pathway_PC7_2620": {
+    "kind": "Pathway",
+    "identifier": "PC7_2620",
+    "name": "Class A/1 (Rhodopsin-like receptors)"
+  },
+  "N_Pathway_PC7_2905": {
+    "kind": "Pathway",
+    "identifier": "PC7_2905",
+    "name": "Cytochrome P450 - arranged by substrate type"
+  },
+  "N_Pathway_PC7_2907": {
+    "kind": "Pathway",
+    "identifier": "PC7_2907",
+    "name": "Cytokine Signaling in Immune system"
+  },
+  "N_Pathway_PC7_2925": {
+    "kind": "Pathway",
+    "identifier": "PC7_2925",
+    "name": "DAP12 interactions"
+  },
+  "N_Pathway_PC7_2926": {
+    "kind": "Pathway",
+    "identifier": "PC7_2926",
+    "name": "DAP12 signaling"
+  },
+  "N_Pathway_PC7_2927": {
+    "kind": "Pathway",
+    "identifier": "PC7_2927",
+    "name": "DARPP-32 events"
+  },
+  "N_Pathway_PC7_3084": {
+    "kind": "Pathway",
+    "identifier": "PC7_3084",
+    "name": "Developmental Biology"
+  },
+  "N_Pathway_PC7_3277": {
+    "kind": "Pathway",
+    "identifier": "PC7_3277",
+    "name": "Direct p53 effectors"
+  },
+  "N_Pathway_PC7_3278": {
+    "kind": "Pathway",
+    "identifier": "PC7_3278",
+    "name": "Disease"
+  },
+  "N_Pathway_PC7_3325": {
+    "kind": "Pathway",
+    "identifier": "PC7_3325",
+    "name": "Downstream signal transduction"
+  },
+  "N_Pathway_PC7_3327": {
+    "kind": "Pathway",
+    "identifier": "PC7_3327",
+    "name": "Downstream signaling in na\u00efve CD8+ T cells"
+  },
+  "N_Pathway_PC7_3328": {
+    "kind": "Pathway",
+    "identifier": "PC7_3328",
+    "name": "Downstream signaling of activated FGFR"
+  },
+  "N_Pathway_PC7_3646": {
+    "kind": "Pathway",
+    "identifier": "PC7_3646",
+    "name": "Eicosanoid ligand-binding receptors"
+  },
+  "N_Pathway_PC7_3664": {
+    "kind": "Pathway",
+    "identifier": "PC7_3664",
+    "name": "Endogenous sterols"
+  },
+  "N_Pathway_PC7_3670": {
+    "kind": "Pathway",
+    "identifier": "PC7_3670",
+    "name": "Endothelins"
+  },
+  "N_Pathway_PC7_3698": {
+    "kind": "Pathway",
+    "identifier": "PC7_3698",
+    "name": "ErbB1 downstream signaling"
+  },
+  "N_Pathway_PC7_3811": {
+    "kind": "Pathway",
+    "identifier": "PC7_3811",
+    "name": "FGF signaling pathway"
+  },
+  "N_Pathway_PC7_3882": {
+    "kind": "Pathway",
+    "identifier": "PC7_3882",
+    "name": "Fatty acid, triacylglycerol, and ketone body metabolism"
+  },
+  "N_Pathway_PC7_3884": {
+    "kind": "Pathway",
+    "identifier": "PC7_3884",
+    "name": "Fc epsilon receptor (FCERI) signaling"
+  },
+  "N_Pathway_PC7_3992": {
+    "kind": "Pathway",
+    "identifier": "PC7_3992",
+    "name": "G alpha (i) signalling events"
+  },
+  "N_Pathway_PC7_3993": {
+    "kind": "Pathway",
+    "identifier": "PC7_3993",
+    "name": "G alpha (q) signalling events"
+  },
+  "N_Pathway_PC7_3994": {
+    "kind": "Pathway",
+    "identifier": "PC7_3994",
+    "name": "G alpha (s) signalling events"
+  },
+  "N_Pathway_PC7_4014": {
+    "kind": "Pathway",
+    "identifier": "PC7_4014",
+    "name": "GABA A receptor activation"
+  },
+  "N_Pathway_PC7_4016": {
+    "kind": "Pathway",
+    "identifier": "PC7_4016",
+    "name": "GABA receptor activation"
+  },
+  "N_Pathway_PC7_4043": {
+    "kind": "Pathway",
+    "identifier": "PC7_4043",
+    "name": "GPCR downstream signaling"
+  },
+  "N_Pathway_PC7_4044": {
+    "kind": "Pathway",
+    "identifier": "PC7_4044",
+    "name": "GPCR ligand binding"
+  },
+  "N_Pathway_PC7_4107": {
+    "kind": "Pathway",
+    "identifier": "PC7_4107",
+    "name": "Gastrin-CREB signalling pathway via PKC and MAPK"
+  },
+  "N_Pathway_PC7_4112": {
+    "kind": "Pathway",
+    "identifier": "PC7_4112",
+    "name": "Gene Expression"
+  },
+  "N_Pathway_PC7_4116": {
+    "kind": "Pathway",
+    "identifier": "PC7_4116",
+    "name": "Generic Transcription Pathway"
+  },
+  "N_Pathway_PC7_4161": {
+    "kind": "Pathway",
+    "identifier": "PC7_4161",
+    "name": "Glucocorticoid receptor regulatory network"
+  },
+  "N_Pathway_PC7_4340": {
+    "kind": "Pathway",
+    "identifier": "PC7_4340",
+    "name": "HIF-1-alpha transcription factor network"
+  },
+  "N_Pathway_PC7_4449": {
+    "kind": "Pathway",
+    "identifier": "PC7_4449",
+    "name": "Hemostasis"
+  },
+  "N_Pathway_PC7_4614": {
+    "kind": "Pathway",
+    "identifier": "PC7_4614",
+    "name": "IL23-mediated signaling events"
+  },
+  "N_Pathway_PC7_4688": {
+    "kind": "Pathway",
+    "identifier": "PC7_4688",
+    "name": "Immune System"
+  },
+  "N_Pathway_PC7_4741": {
+    "kind": "Pathway",
+    "identifier": "PC7_4741",
+    "name": "Innate Immune System"
+  },
+  "N_Pathway_PC7_4754": {
+    "kind": "Pathway",
+    "identifier": "PC7_4754",
+    "name": "Integration of energy metabolism"
+  },
+  "N_Pathway_PC7_4765": {
+    "kind": "Pathway",
+    "identifier": "PC7_4765",
+    "name": "Interaction between L1 and Ankyrins"
+  },
+  "N_Pathway_PC7_4791": {
+    "kind": "Pathway",
+    "identifier": "PC7_4791",
+    "name": "Ion channel transport"
+  },
+  "N_Pathway_PC7_4917": {
+    "kind": "Pathway",
+    "identifier": "PC7_4917",
+    "name": "L1CAM interactions"
+  },
+  "N_Pathway_PC7_4940": {
+    "kind": "Pathway",
+    "identifier": "PC7_4940",
+    "name": "LPA receptor mediated events"
+  },
+  "N_Pathway_PC7_4965": {
+    "kind": "Pathway",
+    "identifier": "PC7_4965",
+    "name": "Ligand-gated ion channel transport"
+  },
+  "N_Pathway_PC7_5322": {
+    "kind": "Pathway",
+    "identifier": "PC7_5322",
+    "name": "Metabolism"
+  },
+  "N_Pathway_PC7_5326": {
+    "kind": "Pathway",
+    "identifier": "PC7_5326",
+    "name": "Metabolism of lipids and lipoproteins"
+  },
+  "N_Pathway_PC7_5330": {
+    "kind": "Pathway",
+    "identifier": "PC7_5330",
+    "name": "Metabolism of proteins"
+  },
+  "N_Pathway_PC7_5332": {
+    "kind": "Pathway",
+    "identifier": "PC7_5332",
+    "name": "Metabolism of steroid hormones and vitamin D"
+  },
+  "N_Pathway_PC7_5673": {
+    "kind": "Pathway",
+    "identifier": "PC7_5673",
+    "name": "N-cadherin signaling events"
+  },
+  "N_Pathway_PC7_5772": {
+    "kind": "Pathway",
+    "identifier": "PC7_5772",
+    "name": "NGF signalling via TRKA from the plasma membrane"
+  },
+  "N_Pathway_PC7_5887": {
+    "kind": "Pathway",
+    "identifier": "PC7_5887",
+    "name": "Neuronal System"
+  },
+  "N_Pathway_PC7_5890": {
+    "kind": "Pathway",
+    "identifier": "PC7_5890",
+    "name": "Neurotransmitter Receptor Binding And Downstream Transmission In The Postsynaptic Cell"
+  },
+  "N_Pathway_PC7_5989": {
+    "kind": "Pathway",
+    "identifier": "PC7_5989",
+    "name": "Nuclear Receptor transcription pathway"
+  },
+  "N_Pathway_PC7_6050": {
+    "kind": "Pathway",
+    "identifier": "PC7_6050",
+    "name": "Opioid Signalling"
+  },
+  "N_Pathway_PC7_6065": {
+    "kind": "Pathway",
+    "identifier": "PC7_6065",
+    "name": "Orphan transporters"
+  },
+  "N_Pathway_PC7_6066": {
+    "kind": "Pathway",
+    "identifier": "PC7_6066",
+    "name": "Osteopontin-mediated events"
+  },
+  "N_Pathway_PC7_6203": {
+    "kind": "Pathway",
+    "identifier": "PC7_6203",
+    "name": "PPARA activates gene expression"
+  },
+  "N_Pathway_PC7_6395": {
+    "kind": "Pathway",
+    "identifier": "PC7_6395",
+    "name": "Peptide hormone metabolism"
+  },
+  "N_Pathway_PC7_6396": {
+    "kind": "Pathway",
+    "identifier": "PC7_6396",
+    "name": "Peptide ligand-binding receptors"
+  },
+  "N_Pathway_PC7_6432": {
+    "kind": "Pathway",
+    "identifier": "PC7_6432",
+    "name": "Phase 1 - Functionalization of compounds"
+  },
+  "N_Pathway_PC7_6512": {
+    "kind": "Pathway",
+    "identifier": "PC7_6512",
+    "name": "Platelet activation, signaling and aggregation"
+  },
+  "N_Pathway_PC7_6514": {
+    "kind": "Pathway",
+    "identifier": "PC7_6514",
+    "name": "Platelet degranulation"
+  },
+  "N_Pathway_PC7_6515": {
+    "kind": "Pathway",
+    "identifier": "PC7_6515",
+    "name": "Platelet homeostasis"
+  },
+  "N_Pathway_PC7_6543": {
+    "kind": "Pathway",
+    "identifier": "PC7_6543",
+    "name": "Potassium Channels"
+  },
+  "N_Pathway_PC7_6909": {
+    "kind": "Pathway",
+    "identifier": "PC7_6909",
+    "name": "Regulation of insulin secretion"
+  },
+  "N_Pathway_PC7_6910": {
+    "kind": "Pathway",
+    "identifier": "PC7_6910",
+    "name": "Regulation of lipid metabolism by Peroxisome proliferator-activated receptor alpha (PPARalpha)"
+  },
+  "N_Pathway_PC7_6914": {
+    "kind": "Pathway",
+    "identifier": "PC7_6914",
+    "name": "Regulation of nuclear beta catenin signaling and target gene transcription"
+  },
+  "N_Pathway_PC7_6945": {
+    "kind": "Pathway",
+    "identifier": "PC7_6945",
+    "name": "Response to elevated platelet cytosolic Ca2+"
+  },
+  "N_Pathway_PC7_7269": {
+    "kind": "Pathway",
+    "identifier": "PC7_7269",
+    "name": "SHP2 signaling"
+  },
+  "N_Pathway_PC7_7290": {
+    "kind": "Pathway",
+    "identifier": "PC7_7290",
+    "name": "SLC-mediated transmembrane transport"
+  },
+  "N_Pathway_PC7_7432": {
+    "kind": "Pathway",
+    "identifier": "PC7_7432",
+    "name": "Serotonin receptors"
+  },
+  "N_Pathway_PC7_7439": {
+    "kind": "Pathway",
+    "identifier": "PC7_7439",
+    "name": "Signaling Pathways"
+  },
+  "N_Pathway_PC7_7443": {
+    "kind": "Pathway",
+    "identifier": "PC7_7443",
+    "name": "Signaling by EGFR"
+  },
+  "N_Pathway_PC7_7444": {
+    "kind": "Pathway",
+    "identifier": "PC7_7444",
+    "name": "Signaling by EGFR in Cancer"
+  },
+  "N_Pathway_PC7_7445": {
+    "kind": "Pathway",
+    "identifier": "PC7_7445",
+    "name": "Signaling by ERBB2"
+  },
+  "N_Pathway_PC7_7447": {
+    "kind": "Pathway",
+    "identifier": "PC7_7447",
+    "name": "Signaling by FGFR"
+  },
+  "N_Pathway_PC7_7448": {
+    "kind": "Pathway",
+    "identifier": "PC7_7448",
+    "name": "Signaling by FGFR in disease"
+  },
+  "N_Pathway_PC7_7457": {
+    "kind": "Pathway",
+    "identifier": "PC7_7457",
+    "name": "Signaling by GPCR"
+  },
+  "N_Pathway_PC7_7463": {
+    "kind": "Pathway",
+    "identifier": "PC7_7463",
+    "name": "Signaling by NGF"
+  },
+  "N_Pathway_PC7_7475": {
+    "kind": "Pathway",
+    "identifier": "PC7_7475",
+    "name": "Signaling by PDGF"
+  },
+  "N_Pathway_PC7_7482": {
+    "kind": "Pathway",
+    "identifier": "PC7_7482",
+    "name": "Signaling by VEGF"
+  },
+  "N_Pathway_PC7_7496": {
+    "kind": "Pathway",
+    "identifier": "PC7_7496",
+    "name": "Signaling events mediated by VEGFR1 and VEGFR2"
+  },
+  "N_Pathway_PC7_7500": {
+    "kind": "Pathway",
+    "identifier": "PC7_7500",
+    "name": "Signaling mediated by p38-alpha and p38-beta"
+  },
+  "N_Pathway_PC7_7681": {
+    "kind": "Pathway",
+    "identifier": "PC7_7681",
+    "name": "Stimuli-sensing channels"
+  },
+  "N_Pathway_PC7_8266": {
+    "kind": "Pathway",
+    "identifier": "PC7_8266",
+    "name": "Thromboxane A2 receptor signaling"
+  },
+  "N_Pathway_PC7_8339": {
+    "kind": "Pathway",
+    "identifier": "PC7_8339",
+    "name": "Transmembrane transport of small molecules"
+  },
+  "N_Pathway_PC7_8340": {
+    "kind": "Pathway",
+    "identifier": "PC7_8340",
+    "name": "Transmission across Chemical Synapses"
+  },
+  "N_Pathway_PC7_8354": {
+    "kind": "Pathway",
+    "identifier": "PC7_8354",
+    "name": "Transport of inorganic cations/anions and amino acids/oligopeptides"
+  },
+  "N_Pathway_PC7_8629": {
+    "kind": "Pathway",
+    "identifier": "PC7_8629",
+    "name": "Unblocking of NMDA receptor, glutamate binding and activation"
+  },
+  "N_Pathway_PC7_8664": {
+    "kind": "Pathway",
+    "identifier": "PC7_8664",
+    "name": "VEGFA-VEGFR2 Pathway"
+  },
+  "N_Pathway_PC7_8665": {
+    "kind": "Pathway",
+    "identifier": "PC7_8665",
+    "name": "VEGFR1 specific signals"
+  },
+  "N_Pathway_PC7_8679": {
+    "kind": "Pathway",
+    "identifier": "PC7_8679",
+    "name": "Validated transcriptional targets of AP1 family members Fra1 and Fra2"
+  },
+  "N_Pathway_PC7_8790": {
+    "kind": "Pathway",
+    "identifier": "PC7_8790",
+    "name": "Xenobiotics"
+  },
+  "N_Pathway_WP117_r82985": {
+    "kind": "Pathway",
+    "identifier": "WP117_r82985",
+    "name": "GPCRs, Other"
+  },
+  "N_Pathway_WP1449_r81172": {
+    "kind": "Pathway",
+    "identifier": "WP1449_r81172",
+    "name": "Regulation of toll-like receptor signaling pathway"
+  },
+  "N_Pathway_WP1533_r82707": {
+    "kind": "Pathway",
+    "identifier": "WP1533_r82707",
+    "name": "Vitamin B12 Metabolism"
+  },
+  "N_Pathway_WP1544_r84696": {
+    "kind": "Pathway",
+    "identifier": "WP1544_r84696",
+    "name": "MicroRNAs in cardiomyocyte hypertrophy"
+  },
+  "N_Pathway_WP15_r82705": {
+    "kind": "Pathway",
+    "identifier": "WP15_r82705",
+    "name": "Selenium Micronutrient Network"
+  },
+  "N_Pathway_WP167_r82702": {
+    "kind": "Pathway",
+    "identifier": "WP167_r82702",
+    "name": "Eicosanoid Synthesis"
+  },
+  "N_Pathway_WP170_r71083": {
+    "kind": "Pathway",
+    "identifier": "WP170_r71083",
+    "name": "Nuclear Receptors"
+  },
+  "N_Pathway_WP176_r82704": {
+    "kind": "Pathway",
+    "identifier": "WP176_r82704",
+    "name": "Folate Metabolism"
+  },
+  "N_Pathway_WP1984_r82941": {
+    "kind": "Pathway",
+    "identifier": "WP1984_r82941",
+    "name": "Integrated Breast Cancer Pathway"
+  },
+  "N_Pathway_WP2018_r79959": {
+    "kind": "Pathway",
+    "identifier": "WP2018_r79959",
+    "name": "RANKL/RANK Signaling Pathway"
+  },
+  "N_Pathway_WP2036_r84527": {
+    "kind": "Pathway",
+    "identifier": "WP2036_r84527",
+    "name": "TWEAK Signaling Pathway"
+  },
+  "N_Pathway_WP2059_r82906": {
+    "kind": "Pathway",
+    "identifier": "WP2059_r82906",
+    "name": "Alzheimers Disease"
+  },
+  "N_Pathway_WP2197_r74852": {
+    "kind": "Pathway",
+    "identifier": "WP2197_r74852",
+    "name": "Endothelin Pathways"
+  },
+  "N_Pathway_WP229_r68389": {
+    "kind": "Pathway",
+    "identifier": "WP229_r68389",
+    "name": "Irinotecan Pathway"
+  },
+  "N_Pathway_WP231_r81070": {
+    "kind": "Pathway",
+    "identifier": "WP231_r81070",
+    "name": "TNF alpha Signaling Pathway"
+  },
+  "N_Pathway_WP2324_r78487": {
+    "kind": "Pathway",
+    "identifier": "WP2324_r78487",
+    "name": "AGE/RAGE pathway"
+  },
+  "N_Pathway_WP2328_r84648": {
+    "kind": "Pathway",
+    "identifier": "WP2328_r84648",
+    "name": "Allograft Rejection"
+  },
+  "N_Pathway_WP2355_r79973": {
+    "kind": "Pathway",
+    "identifier": "WP2355_r79973",
+    "name": "Corticotropin-releasing hormone"
+  },
+  "N_Pathway_WP236_r80209": {
+    "kind": "Pathway",
+    "identifier": "WP236_r80209",
+    "name": "Adipogenesis"
+  },
+  "N_Pathway_WP2374_r73668": {
+    "kind": "Pathway",
+    "identifier": "WP2374_r73668",
+    "name": "Oncostatin M Signaling Pathway"
+  },
+  "N_Pathway_WP2377_r80437": {
+    "kind": "Pathway",
+    "identifier": "WP2377_r80437",
+    "name": "Integrated Pancreatic Cancer Pathway"
+  },
+  "N_Pathway_WP2380_r79953": {
+    "kind": "Pathway",
+    "identifier": "WP2380_r79953",
+    "name": "BDNF signaling pathway"
+  },
+  "N_Pathway_WP2431_r84650": {
+    "kind": "Pathway",
+    "identifier": "WP2431_r84650",
+    "name": "Spinal Cord Injury"
+  },
+  "N_Pathway_WP2435_r80008": {
+    "kind": "Pathway",
+    "identifier": "WP2435_r80008",
+    "name": "Quercetin and Nf-kB/ AP-1 Induced Cell Apoptosis"
+  },
+  "N_Pathway_WP254_r84652": {
+    "kind": "Pathway",
+    "identifier": "WP254_r84652",
+    "name": "Apoptosis"
+  },
+  "N_Pathway_WP2586_r79995": {
+    "kind": "Pathway",
+    "identifier": "WP2586_r79995",
+    "name": "Aryl Hydrocarbon Receptor"
+  },
+  "N_Pathway_WP2828_r79529": {
+    "kind": "Pathway",
+    "identifier": "WP2828_r79529",
+    "name": "Bladder Cancer"
+  },
+  "N_Pathway_WP2873_r79696": {
+    "kind": "Pathway",
+    "identifier": "WP2873_r79696",
+    "name": "Aryl Hydrocarbon Receptor Pathway"
+  },
+  "N_Pathway_WP2875_r79890": {
+    "kind": "Pathway",
+    "identifier": "WP2875_r79890",
+    "name": "Constitutive Androstane Receptor Pathway"
+  },
+  "N_Pathway_WP2884_r83041": {
+    "kind": "Pathway",
+    "identifier": "WP2884_r83041",
+    "name": "NRF2 pathway"
+  },
+  "N_Pathway_WP289_r81078": {
+    "kind": "Pathway",
+    "identifier": "WP289_r81078",
+    "name": "Myometrial Relaxation and Contraction Pathways"
+  },
+  "N_Pathway_WP299_r78587": {
+    "kind": "Pathway",
+    "identifier": "WP299_r78587",
+    "name": "Nuclear Receptors in Lipid Metabolism and Toxicity"
+  },
+  "N_Pathway_WP3298_r84382": {
+    "kind": "Pathway",
+    "identifier": "WP3298_r84382",
+    "name": "Melatonin metabolism and effects"
+  },
+  "N_Pathway_WP3303_r83781": {
+    "kind": "Pathway",
+    "identifier": "WP3303_r83781",
+    "name": "Rac1/Pak1/p38/MMP-2 pathway"
+  },
+  "N_Pathway_WP3594_r84573": {
+    "kind": "Pathway",
+    "identifier": "WP3594_r84573",
+    "name": "Circadian rythm related genes"
+  },
+  "N_Pathway_WP35_r79952": {
+    "kind": "Pathway",
+    "identifier": "WP35_r79952",
+    "name": "G Protein Signaling Pathways"
+  },
+  "N_Pathway_WP382_r79951": {
+    "kind": "Pathway",
+    "identifier": "WP382_r79951",
+    "name": "MAPK Signaling Pathway"
+  },
+  "N_Pathway_WP437_r79266": {
+    "kind": "Pathway",
+    "identifier": "WP437_r79266",
+    "name": "EGF/EGFR Signaling Pathway"
+  },
+  "N_Pathway_WP43_r84102": {
+    "kind": "Pathway",
+    "identifier": "WP43_r84102",
+    "name": "Oxidation by Cytochrome P450"
+  },
+  "N_Pathway_WP455_r81793": {
+    "kind": "Pathway",
+    "identifier": "WP455_r81793",
+    "name": "GPCRs, Class A Rhodopsin-like"
+  },
+  "N_Pathway_WP465_r79226": {
+    "kind": "Pathway",
+    "identifier": "WP465_r79226",
+    "name": "Tryptophan metabolism"
+  },
+  "N_Pathway_WP474_r80208": {
+    "kind": "Pathway",
+    "identifier": "WP474_r80208",
+    "name": "Endochondral Ossification"
+  },
+  "N_Pathway_WP51_r79977": {
+    "kind": "Pathway",
+    "identifier": "WP51_r79977",
+    "name": "Regulation of Actin Cytoskeleton"
+  },
+  "N_Pathway_WP536_r80211": {
+    "kind": "Pathway",
+    "identifier": "WP536_r80211",
+    "name": "Calcium Regulation in the Cardiac Cell"
+  },
+  "N_Pathway_WP554_r84372": {
+    "kind": "Pathway",
+    "identifier": "WP554_r84372",
+    "name": "ACE Inhibitor Pathway"
+  },
+  "N_Pathway_WP58_r80015": {
+    "kind": "Pathway",
+    "identifier": "WP58_r80015",
+    "name": "Monoamine GPCRs"
+  },
+  "N_Pathway_WP666_r68893": {
+    "kind": "Pathway",
+    "identifier": "WP666_r68893",
+    "name": "Hypothetical Network for Drug Addiction"
+  },
+  "N_Pathway_WP69_r79955": {
+    "kind": "Pathway",
+    "identifier": "WP69_r79955",
+    "name": "TCR Signaling Pathway"
+  },
+  "N_Pathway_WP702_r73516": {
+    "kind": "Pathway",
+    "identifier": "WP702_r73516",
+    "name": "Metapathway biotransformation"
+  },
+  "N_Pathway_WP706_r80056": {
+    "kind": "Pathway",
+    "identifier": "WP706_r80056",
+    "name": "SIDS Susceptibility Pathways"
+  },
+  "N_Pathway_WP710_r79974": {
+    "kind": "Pathway",
+    "identifier": "WP710_r79974",
+    "name": "DNA Damage Response (only ATM dependent)"
+  },
+  "N_Pathway_WP727_r79969": {
+    "kind": "Pathway",
+    "identifier": "WP727_r79969",
+    "name": "Monoamine Transport"
+  },
+  "N_Pathway_WP75_r83867": {
+    "kind": "Pathway",
+    "identifier": "WP75_r83867",
+    "name": "Toll-like Receptor Signaling Pathway"
+  },
+  "N_Pathway_WP98_r72088": {
+    "kind": "Pathway",
+    "identifier": "WP98_r72088",
+    "name": "Prostaglandin Synthesis and Regulation"
+  },
+  "N_PharmClass_N0000000069": {
+    "kind": "PharmClass",
+    "identifier": "N0000000069",
+    "name": "Calcium Channel Antagonists"
+  },
+  "N_PharmClass_N0000000070": {
+    "kind": "PharmClass",
+    "identifier": "N0000000070",
+    "name": "Angiotensin 2 Receptor Antagonists"
+  },
+  "N_PharmClass_N0000000083": {
+    "kind": "PharmClass",
+    "identifier": "N0000000083",
+    "name": "Leukotriene Receptor Antagonists"
+  },
+  "N_PharmClass_N0000000111": {
+    "kind": "PharmClass",
+    "identifier": "N0000000111",
+    "name": "Folic Acid Metabolism Inhibitors"
+  },
+  "N_PharmClass_N0000000160": {
+    "kind": "PharmClass",
+    "identifier": "N0000000160",
+    "name": "Cyclooxygenase Inhibitors"
+  },
+  "N_PharmClass_N0000000190": {
+    "kind": "PharmClass",
+    "identifier": "N0000000190",
+    "name": "Histamine H1 Receptor Antagonists"
+  },
+  "N_PharmClass_N0000000209": {
+    "kind": "PharmClass",
+    "identifier": "N0000000209",
+    "name": "Adrenergic alpha-Agonists"
+  },
+  "N_PharmClass_N0000000233": {
+    "kind": "PharmClass",
+    "identifier": "N0000000233",
+    "name": "Nucleic Acid Synthesis Inhibitors"
+  },
+  "N_PharmClass_N0000000235": {
+    "kind": "PharmClass",
+    "identifier": "N0000000235",
+    "name": "Carbonic Anhydrase Inhibitors"
+  },
+  "N_PharmClass_N0000005760": {
+    "kind": "PharmClass",
+    "identifier": "N0000005760",
+    "name": "Aminosalicylic Acids"
+  },
+  "N_PharmClass_N0000006277": {
+    "kind": "PharmClass",
+    "identifier": "N0000006277",
+    "name": "Vitamin D"
+  },
+  "N_PharmClass_N0000006337": {
+    "kind": "PharmClass",
+    "identifier": "N0000006337",
+    "name": "Ergocalciferols"
+  },
+  "N_PharmClass_N0000006996": {
+    "kind": "PharmClass",
+    "identifier": "N0000006996",
+    "name": "Cholecalciferol"
+  },
+  "N_PharmClass_N0000006999": {
+    "kind": "PharmClass",
+    "identifier": "N0000006999",
+    "name": "Urea"
+  },
+  "N_PharmClass_N0000007542": {
+    "kind": "PharmClass",
+    "identifier": "N0000007542",
+    "name": "Benzodiazepines"
+  },
+  "N_PharmClass_N0000007556": {
+    "kind": "PharmClass",
+    "identifier": "N0000007556",
+    "name": "Dihydropyridines"
+  },
+  "N_PharmClass_N0000007618": {
+    "kind": "PharmClass",
+    "identifier": "N0000007618",
+    "name": "Ergolines"
+  },
+  "N_PharmClass_N0000007621": {
+    "kind": "PharmClass",
+    "identifier": "N0000007621",
+    "name": "Ergotamines"
+  },
+  "N_PharmClass_N0000007681": {
+    "kind": "PharmClass",
+    "identifier": "N0000007681",
+    "name": "Amides"
+  },
+  "N_PharmClass_N0000007700": {
+    "kind": "PharmClass",
+    "identifier": "N0000007700",
+    "name": "Retinoids"
+  },
+  "N_PharmClass_N0000007715": {
+    "kind": "PharmClass",
+    "identifier": "N0000007715",
+    "name": "Catecholamines"
+  },
+  "N_PharmClass_N0000007909": {
+    "kind": "PharmClass",
+    "identifier": "N0000007909",
+    "name": "Psoralens"
+  },
+  "N_PharmClass_N0000008016": {
+    "kind": "PharmClass",
+    "identifier": "N0000008016",
+    "name": "Barbiturates"
+  },
+  "N_PharmClass_N0000008048": {
+    "kind": "PharmClass",
+    "identifier": "N0000008048",
+    "name": "Sulfonamides"
+  },
+  "N_PharmClass_N0000008065": {
+    "kind": "PharmClass",
+    "identifier": "N0000008065",
+    "name": "Purines"
+  },
+  "N_PharmClass_N0000008118": {
+    "kind": "PharmClass",
+    "identifier": "N0000008118",
+    "name": "Xanthines"
+  },
+  "N_PharmClass_N0000008486": {
+    "kind": "PharmClass",
+    "identifier": "N0000008486",
+    "name": "Decreased Central Nervous System Disorganized Electrical Activity"
+  },
+  "N_PharmClass_N0000008683": {
+    "kind": "PharmClass",
+    "identifier": "N0000008683",
+    "name": "Decreased Leukotriene Production"
+  },
+  "N_PharmClass_N0000008836": {
+    "kind": "PharmClass",
+    "identifier": "N0000008836",
+    "name": "Decreased Prostaglandin Production"
+  },
+  "N_PharmClass_N0000008859": {
+    "kind": "PharmClass",
+    "identifier": "N0000008859",
+    "name": "Decreased Renal K+ Excretion"
+  },
+  "N_PharmClass_N0000009801": {
+    "kind": "PharmClass",
+    "identifier": "N0000009801",
+    "name": "Photosensitizing Activity"
+  },
+  "N_PharmClass_N0000009918": {
+    "kind": "PharmClass",
+    "identifier": "N0000009918",
+    "name": "Adrenergic alpha2-Agonists"
+  },
+  "N_PharmClass_N0000009922": {
+    "kind": "PharmClass",
+    "identifier": "N0000009922",
+    "name": "Adrenergic beta2-Agonists"
+  },
+  "N_PharmClass_N0000009923": {
+    "kind": "PharmClass",
+    "identifier": "N0000009923",
+    "name": "Adrenergic beta1-Antagonists"
+  },
+  "N_PharmClass_N0000009924": {
+    "kind": "PharmClass",
+    "identifier": "N0000009924",
+    "name": "Adrenergic beta2-Antagonists"
+  },
+  "N_PharmClass_N0000010217": {
+    "kind": "PharmClass",
+    "identifier": "N0000010217",
+    "name": "Photoabsorption"
+  },
+  "N_PharmClass_N0000011310": {
+    "kind": "PharmClass",
+    "identifier": "N0000011310",
+    "name": "Aldosterone Antagonists"
+  },
+  "N_PharmClass_N0000166469": {
+    "kind": "PharmClass",
+    "identifier": "N0000166469",
+    "name": "Thiazides"
+  },
+  "N_PharmClass_N0000175359": {
+    "kind": "PharmClass",
+    "identifier": "N0000175359",
+    "name": "Increased Diuresis"
+  },
+  "N_PharmClass_N0000175366": {
+    "kind": "PharmClass",
+    "identifier": "N0000175366",
+    "name": "Increased Diuresis at Loop of Henle"
+  },
+  "N_PharmClass_N0000175379": {
+    "kind": "PharmClass",
+    "identifier": "N0000175379",
+    "name": "Arteriolar Vasodilation"
+  },
+  "N_PharmClass_N0000175450": {
+    "kind": "PharmClass",
+    "identifier": "N0000175450",
+    "name": "Corticosteroid Hormone Receptor Agonists"
+  },
+  "N_PharmClass_N0000175459": {
+    "kind": "PharmClass",
+    "identifier": "N0000175459",
+    "name": "Nucleoside Analog"
+  },
+  "N_PharmClass_N0000175628": {
+    "kind": "PharmClass",
+    "identifier": "N0000175628",
+    "name": "Decreased Histamine Release"
+  },
+  "N_PharmClass_N0000175644": {
+    "kind": "PharmClass",
+    "identifier": "N0000175644",
+    "name": "Decreased Autonomic Ganglionic Activity"
+  },
+  "N_PharmClass_N0000175650": {
+    "kind": "PharmClass",
+    "identifier": "N0000175650",
+    "name": "Decreased Sympathetic Activity"
+  },
+  "N_PharmClass_N0000175721": {
+    "kind": "PharmClass",
+    "identifier": "N0000175721",
+    "name": "Nonsteroidal Anti-inflammatory Compounds"
+  },
+  "N_PharmClass_N0000175729": {
+    "kind": "PharmClass",
+    "identifier": "N0000175729",
+    "name": "Central Nervous System Stimulation"
+  },
+  "N_PharmClass_N0000175730": {
+    "kind": "PharmClass",
+    "identifier": "N0000175730",
+    "name": "Centrally-mediated Muscle Relaxation"
+  },
+  "N_PharmClass_N0000175763": {
+    "kind": "PharmClass",
+    "identifier": "N0000175763",
+    "name": "Serotonin 1b Receptor Agonists"
+  },
+  "N_PharmClass_N0000175764": {
+    "kind": "PharmClass",
+    "identifier": "N0000175764",
+    "name": "Serotonin 1d Receptor Agonists"
+  },
+  "N_PharmClass_N0000175799": {
+    "kind": "PharmClass",
+    "identifier": "N0000175799",
+    "name": "Dopamine D2 Antagonists"
+  },
+  "N_PharmClass_N0000175955": {
+    "kind": "PharmClass",
+    "identifier": "N0000175955",
+    "name": "5-Lipoxygenase Inhibitors"
+  },
+  "N_PharmClass_N0000175975": {
+    "kind": "PharmClass",
+    "identifier": "N0000175975",
+    "name": "General Anesthesia"
+  },
+  "N_PharmClass_N0000175976": {
+    "kind": "PharmClass",
+    "identifier": "N0000175976",
+    "name": "Local Anesthesia"
+  },
+  "N_PharmClass_N0000178477": {
+    "kind": "PharmClass",
+    "identifier": "N0000178477",
+    "name": "Decreased Blood Pressure"
+  },
+  "N_PharmClass_N0000182137": {
+    "kind": "PharmClass",
+    "identifier": "N0000182137",
+    "name": "Cytochrome P450 2D6 Inhibitors"
+  },
+  "N_PharmClass_N0000182140": {
+    "kind": "PharmClass",
+    "identifier": "N0000182140",
+    "name": "Cytochrome P450 2C19 Inhibitors"
+  },
+  "N_PharmClass_N0000182141": {
+    "kind": "PharmClass",
+    "identifier": "N0000182141",
+    "name": "Cytochrome P450 3A4 Inhibitors"
+  },
+  "N_PharmClass_N0000185503": {
+    "kind": "PharmClass",
+    "identifier": "N0000185503",
+    "name": "P-Glycoprotein Inhibitors"
+  },
+  "N_PharmClass_N0000185504": {
+    "kind": "PharmClass",
+    "identifier": "N0000185504",
+    "name": "Cytochrome P450 2C9 Inhibitors"
+  },
+  "N_PharmClass_N0000185506": {
+    "kind": "PharmClass",
+    "identifier": "N0000185506",
+    "name": "Cytochrome P450 3A4 Inducers"
+  },
+  "N_PharmClass_N0000185507": {
+    "kind": "PharmClass",
+    "identifier": "N0000185507",
+    "name": "Cytochrome P450 2C9 Inducers"
+  },
+  "N_PharmClass_N0000185607": {
+    "kind": "PharmClass",
+    "identifier": "N0000185607",
+    "name": "Cytochrome P450 2C19 Inducers"
+  },
+  "N_PharmClass_N0000187063": {
+    "kind": "PharmClass",
+    "identifier": "N0000187063",
+    "name": "Cytochrome P450 2C8 Inducers"
+  },
+  "N_PharmClass_N0000187064": {
+    "kind": "PharmClass",
+    "identifier": "N0000187064",
+    "name": "Cytochrome P450 2B6 Inducers"
+  },
+  "N_PharmClass_N0000190118": {
+    "kind": "PharmClass",
+    "identifier": "N0000190118",
+    "name": "Cytochrome P450 3A Inducers"
+  },
+  "N_PharmClass_N0000191266": {
+    "kind": "PharmClass",
+    "identifier": "N0000191266",
+    "name": "Cytochrome P450 1A2 Inducers"
+  },
+  "N_PharmClass_N0000191267": {
+    "kind": "PharmClass",
+    "identifier": "N0000191267",
+    "name": "Cytochrome P450 2D6 Inducers"
+  },
+  "N_Symptom_D000270": {
+    "kind": "Symptom",
+    "identifier": "D000270",
+    "name": "Adie Syndrome"
+  },
+  "N_Symptom_D000647": {
+    "kind": "Symptom",
+    "identifier": "D000647",
+    "name": "Amnesia"
+  },
+  "N_Symptom_D000860": {
+    "kind": "Symptom",
+    "identifier": "D000860",
+    "name": "Anoxia"
+  },
+  "N_Symptom_D001037": {
+    "kind": "Symptom",
+    "identifier": "D001037",
+    "name": "Aphasia"
+  },
+  "N_Symptom_D001049": {
+    "kind": "Symptom",
+    "identifier": "D001049",
+    "name": "Apnea"
+  },
+  "N_Symptom_D001259": {
+    "kind": "Symptom",
+    "identifier": "D001259",
+    "name": "Ataxia"
+  },
+  "N_Symptom_D001416": {
+    "kind": "Symptom",
+    "identifier": "D001416",
+    "name": "Back Pain"
+  },
+  "N_Symptom_D001724": {
+    "kind": "Symptom",
+    "identifier": "D001724",
+    "name": "Birth Weight"
+  },
+  "N_Symptom_D002524": {
+    "kind": "Symptom",
+    "identifier": "D002524",
+    "name": "Cerebellar Ataxia"
+  },
+  "N_Symptom_D002819": {
+    "kind": "Symptom",
+    "identifier": "D002819",
+    "name": "Chorea"
+  },
+  "N_Symptom_D003221": {
+    "kind": "Symptom",
+    "identifier": "D003221",
+    "name": "Confusion"
+  },
+  "N_Symptom_D003244": {
+    "kind": "Symptom",
+    "identifier": "D003244",
+    "name": "Consciousness Disorders"
+  },
+  "N_Symptom_D003655": {
+    "kind": "Symptom",
+    "identifier": "D003655",
+    "name": "Decerebrate State"
+  },
+  "N_Symptom_D004244": {
+    "kind": "Symptom",
+    "identifier": "D004244",
+    "name": "Dizziness"
+  },
+  "N_Symptom_D004487": {
+    "kind": "Symptom",
+    "identifier": "D004487",
+    "name": "Edema"
+  },
+  "N_Symptom_D005132": {
+    "kind": "Symptom",
+    "identifier": "D005132",
+    "name": "Eye Manifestations"
+  },
+  "N_Symptom_D005157": {
+    "kind": "Symptom",
+    "identifier": "D005157",
+    "name": "Facial Pain"
+  },
+  "N_Symptom_D005221": {
+    "kind": "Symptom",
+    "identifier": "D005221",
+    "name": "Fatigue"
+  },
+  "N_Symptom_D005311": {
+    "kind": "Symptom",
+    "identifier": "D005311",
+    "name": "Fetal Hypoxia"
+  },
+  "N_Symptom_D005334": {
+    "kind": "Symptom",
+    "identifier": "D005334",
+    "name": "Fever"
+  },
+  "N_Symptom_D006261": {
+    "kind": "Symptom",
+    "identifier": "D006261",
+    "name": "Headache"
+  },
+  "N_Symptom_D006429": {
+    "kind": "Symptom",
+    "identifier": "D006429",
+    "name": "Hemiplegia"
+  },
+  "N_Symptom_D006685": {
+    "kind": "Symptom",
+    "identifier": "D006685",
+    "name": "Hoarseness"
+  },
+  "N_Symptom_D006930": {
+    "kind": "Symptom",
+    "identifier": "D006930",
+    "name": "Hyperalgesia"
+  },
+  "N_Symptom_D006942": {
+    "kind": "Symptom",
+    "identifier": "D006942",
+    "name": "Hypergammaglobulinemia"
+  },
+  "N_Symptom_D006985": {
+    "kind": "Symptom",
+    "identifier": "D006985",
+    "name": "Hyperventilation"
+  },
+  "N_Symptom_D007088": {
+    "kind": "Symptom",
+    "identifier": "D007088",
+    "name": "Illusions"
+  },
+  "N_Symptom_D008998": {
+    "kind": "Symptom",
+    "identifier": "D008998",
+    "name": "Monoclonal Gammopathy of Undetermined Significance"
+  },
+  "N_Symptom_D009325": {
+    "kind": "Symptom",
+    "identifier": "D009325",
+    "name": "Nausea"
+  },
+  "N_Symptom_D009437": {
+    "kind": "Symptom",
+    "identifier": "D009437",
+    "name": "Neuralgia"
+  },
+  "N_Symptom_D009912": {
+    "kind": "Symptom",
+    "identifier": "D009912",
+    "name": "Oral Manifestations"
+  },
+  "N_Symptom_D010146": {
+    "kind": "Symptom",
+    "identifier": "D010146",
+    "name": "Pain"
+  },
+  "N_Symptom_D010291": {
+    "kind": "Symptom",
+    "identifier": "D010291",
+    "name": "Paresis"
+  },
+  "N_Symptom_D010292": {
+    "kind": "Symptom",
+    "identifier": "D010292",
+    "name": "Paresthesia"
+  },
+  "N_Symptom_D011507": {
+    "kind": "Symptom",
+    "identifier": "D011507",
+    "name": "Proteinuria"
+  },
+  "N_Symptom_D011602": {
+    "kind": "Symptom",
+    "identifier": "D011602",
+    "name": "Psychophysiologic Disorders"
+  },
+  "N_Symptom_D011693": {
+    "kind": "Symptom",
+    "identifier": "D011693",
+    "name": "Purpura"
+  },
+  "N_Symptom_D012678": {
+    "kind": "Symptom",
+    "identifier": "D012678",
+    "name": "Sensation Disorders"
+  },
+  "N_Symptom_D012877": {
+    "kind": "Symptom",
+    "identifier": "D012877",
+    "name": "Skin Manifestations"
+  },
+  "N_Symptom_D012893": {
+    "kind": "Symptom",
+    "identifier": "D012893",
+    "name": "Sleep Disorders"
+  },
+  "N_Symptom_D012913": {
+    "kind": "Symptom",
+    "identifier": "D012913",
+    "name": "Snoring"
+  },
+  "N_Symptom_D013009": {
+    "kind": "Symptom",
+    "identifier": "D013009",
+    "name": "Somnambulism"
+  },
+  "N_Symptom_D013035": {
+    "kind": "Symptom",
+    "identifier": "D013035",
+    "name": "Spasm"
+  },
+  "N_Symptom_D013575": {
+    "kind": "Symptom",
+    "identifier": "D013575",
+    "name": "Syncope"
+  },
+  "N_Symptom_D013746": {
+    "kind": "Symptom",
+    "identifier": "D013746",
+    "name": "Tetany"
+  },
+  "N_Symptom_D015845": {
+    "kind": "Symptom",
+    "identifier": "D015845",
+    "name": "Tonic Pupil"
+  },
+  "N_Symptom_D017288": {
+    "kind": "Symptom",
+    "identifier": "D017288",
+    "name": "Pain Threshold"
+  },
+  "N_Symptom_D018771": {
+    "kind": "Symptom",
+    "identifier": "D018771",
+    "name": "Arthralgia"
+  },
+  "N_Symptom_D019547": {
+    "kind": "Symptom",
+    "identifier": "D019547",
+    "name": "Neck Pain"
+  },
+  "N_Symptom_D020078": {
+    "kind": "Symptom",
+    "identifier": "D020078",
+    "name": "Neurogenic Inflammation"
+  },
+  "N_Symptom_D020181": {
+    "kind": "Symptom",
+    "identifier": "D020181",
+    "name": "Sleep Apnea, Obstructive"
+  },
+  "N_Symptom_D020236": {
+    "kind": "Symptom",
+    "identifier": "D020236",
+    "name": "Amnesia, Transient Global"
+  },
+  "N_Symptom_D020238": {
+    "kind": "Symptom",
+    "identifier": "D020238",
+    "name": "Prosopagnosia"
+  }
+}
