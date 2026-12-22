@@ -580,11 +580,14 @@ def main() -> None:
     )
     train_edges, holdout_labeled = split_treats_holdout(kept_edges, args.holdout_frac, args.seed)
 
-    # Collect all nodes referenced by kept edges (train + holdout so node metadata covers eval targets)
-    used_node_keys = set()
-    for e in kept_edges:
-        used_node_keys.add(tuple(e["source_id"]))
-        used_node_keys.add(tuple(e["target_id"]))
+    # Collect all nodes (all 47,031 nodes for --slice full; edge-referenced nodes for sub-slices)
+    if args.slice == "full":
+        used_node_keys = set(node_by_key.keys())
+    else:
+        used_node_keys = set()
+        for e in kept_edges:
+            used_node_keys.add(tuple(e["source_id"]))
+            used_node_keys.add(tuple(e["target_id"]))
     nodes_used = sorted(
         (node_by_key[k] for k in used_node_keys),
         key=lambda n: (n["kind"], str(n["identifier"])),

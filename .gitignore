@@ -1,4 +1,20 @@
 **/__pycache__/
 *.pyc
 
-data/hetionet/*/*.metta
+# Regenerable Hetionet KB exports, mined rules, and experiment/benchmark outputs
+# (Note: data/hetionet/hetionet-v1.0.json.bz2 remains tracked as raw source data)
+data/hetionet/processed/
+data/hetionet/rules/
+data/hetionet/benchmarks/
+data/hetionet/runs/
+
+# Other local exploratory raw corpora
+data/atomic2020/
+data/causenet/
+data/conceptnet/
+
+# Binary MORK/PathMap indexes and packaged Colab upload bundles
+**/*.act
+**/*.paths
+**/*.upaths
+notebooks/*.tar.gz
